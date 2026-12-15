@@ -64,6 +64,105 @@ $fig-words: (
   overflow-x: auto;
 }
 
+// Tenth Legion team figure (tools/figures/make_tenth_legion_team.py): wide, and stacked on phones.
+.team-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-ui, var(--font-body));
+
+  text {
+    fill: var(--muted);
+    font-size: 18px;
+  }
+  .title,
+  .agent {
+    fill: var(--ink);
+    font-size: 23px;
+    font-weight: 600;
+  }
+  .tag {
+    font-size: 16.5px;
+  }
+  .box {
+    fill: var(--surface);
+    stroke: var(--rule-strong);
+    stroke-width: 2;
+  }
+  .chip {
+    fill: var(--bg);
+  }
+  .rule {
+    stroke: var(--rule);
+    stroke-width: 1.5;
+  }
+  .line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .line.soft {
+    stroke: var(--muted);
+  }
+  .line.hot,
+  .box.hot,
+  .wire.hot {
+    stroke: var(--accent);
+  }
+  .solid {
+    fill: var(--ink);
+  }
+  .star,
+  .tip.hot,
+  text.hot {
+    fill: var(--accent);
+  }
+  .chip.hot {
+    fill: var(--accent-soft);
+  }
+  .wire {
+    fill: none;
+    stroke: var(--muted);
+    stroke-linejoin: round;
+  }
+  .tip {
+    fill: var(--muted);
+  }
+  .tick {
+    fill: none;
+    stroke: var(--surface);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.team-narrow {
+  display: none;
+
+  text {
+    font-size: 12px;
+  }
+  .title {
+    font-size: 13.5px;
+  }
+  .tag {
+    font-size: 11.5px;
+  }
+  .box {
+    stroke-width: 1.3;
+  }
+}
+
+@media (max-width: 640px) {
+  .team-wide {
+    display: none;
+  }
+  .team-narrow {
+    display: block;
+  }
+}
+
 .fig-svg {
   display: block;
   width: 100%;
