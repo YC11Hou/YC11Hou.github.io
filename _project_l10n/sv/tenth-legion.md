@@ -2,7 +2,7 @@
 lang: sv
 project: tenth-legion
 title: "Tenth Legion: en befälhavare och agenterna den leder"
-source_hash: fcb17a0f803d
+source_hash: 7c2618dc84a3
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -50,7 +50,7 @@ Minne, swap och belastning avgör hur många agenter som körs samtidigt, så at
 
 ## 2. Den tar initiativet {#initiative}
 
-**Den håller sig informerad.** Nya mejl, sms och iMessage läses inom ungefär en minut. Varje timme går en hel runda igenom alla dina anslutna källor. Lägg till fler via MCP, så ingår de i samma runda. Du får slutsatsen, tidsfristen i din egen tidszon och nästa steg utan att fråga.
+**Den håller sig informerad.** Nya mejl, sms och iMessage läses inom ungefär en minut. Varje timme utanför de tysta timmarna går en hel runda igenom mejl, meddelanden och påminnelser. Anslut fler källor via MCP, skriv in dem i den dagliga kontrollen, så ingår de i samma runda. Du får slutsatsen, tidsfristen i din egen tidszon och nästa steg utan att fråga.
 
 **Den hittar arbete som är värt att göra.** När du är borta och datorn har utrymme använder den det den har lärt sig för att välja något som är värdefullt för dig, arbetar med det och lägger resultatet i din morgonrapport. Arbetet stannar i en avskild mapp: den skickar ingenting och spenderar ingenting.
 

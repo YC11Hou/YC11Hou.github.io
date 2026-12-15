@@ -2,7 +2,7 @@
 lang: fr
 project: tenth-legion
 title: "Tenth Legion : un commandant et les agents qu'il dirige"
-source_hash: fcb17a0f803d
+source_hash: 7c2618dc84a3
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -50,7 +50,7 @@ La mémoire, le swap et la charge déterminent combien d'agents tournent à la f
 
 ## 2. Il prend l'initiative {#initiative}
 
-**Il reste informé.** Les nouveaux e-mails, SMS et iMessages sont lus en une minute environ. Chaque heure, un tour complet passe par toutes vos sources connectées. Ajoutez-en d'autres par MCP, et elles rejoignent le même tour. Vous recevez la conclusion, l'échéance dans votre fuseau horaire et la prochaine étape, sans rien demander.
+**Il reste informé.** Les nouveaux e-mails, SMS et iMessages sont lus en une minute environ. Chaque heure, hors plages de silence, un tour complet passe par les e-mails, les messages et les rappels. Connectez d'autres sources par MCP, inscrivez-les dans la vérification quotidienne, et elles rejoignent le même tour. Vous recevez la conclusion, l'échéance dans votre fuseau horaire et la prochaine étape, sans rien demander.
 
 **Il trouve un travail utile.** Quand vous êtes absent et que le Mac a de la marge, il se sert de ce qu'il a appris pour choisir quelque chose de précieux pour vous, y travaille et place le résultat dans votre rapport du matin. Ce travail reste dans un dossier isolé : il n'envoie rien et ne dépense rien.
 

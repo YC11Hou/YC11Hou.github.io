@@ -2,7 +2,7 @@
 lang: pt
 project: tenth-legion
 title: "Tenth Legion: um comandante e os agentes que lidera"
-source_hash: fcb17a0f803d
+source_hash: 7c2618dc84a3
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -50,7 +50,7 @@ Memória, swap e carga decidem quantos agentes correm ao mesmo tempo, para que o
 
 ## 2. Toma a iniciativa {#initiative}
 
-**Mantém-se informado.** Novos e-mails, SMS e iMessages são lidos em cerca de um minuto. De hora a hora, uma ronda completa percorre todas as fontes ligadas. Acrescente mais através de MCP e entram na mesma ronda. Recebe a conclusão, o prazo no seu fuso horário e o próximo passo, sem perguntar.
+**Mantém-se informado.** Novos e-mails, SMS e iMessages são lidos em cerca de um minuto. De hora a hora, fora do período de silêncio, uma ronda completa percorre o e-mail, as mensagens e os lembretes. Ligue mais fontes através de MCP, inclua-as na verificação diária e entram na mesma ronda. Recebe a conclusão, o prazo no seu fuso horário e o próximo passo, sem perguntar.
 
 **Encontra trabalho que vale a pena.** Quando não está presente e o Mac tem folga, usa o que aprendeu para escolher algo valioso para si, trabalha nisso e coloca o resultado no seu relatório matinal. Este trabalho fica numa pasta isolada: não envia nada e não gasta nada.
 

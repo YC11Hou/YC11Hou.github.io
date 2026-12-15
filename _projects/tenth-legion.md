@@ -59,7 +59,7 @@ Memory, swap and load decide how many agents run at once, so the Mac stays yours
 
 ## 2. It takes the initiative {#initiative}
 
-**It stays informed.** New mail, SMS and iMessages are read within about a minute. Every hour, a full round goes through all your connected sources. Add more through MCP, and they join the same round. You get the conclusion, the deadline in your own time zone, and the next step, without asking.
+**It stays informed.** New mail, SMS and iMessages are read within about a minute. Every hour outside quiet hours, a full round goes through mail, messages and reminders. Connect more through MCP, list them in the daily check, and they join the same round. You get the conclusion, the deadline in your own time zone, and the next step, without asking.
 
 **It finds work worth doing.** When you are away and the Mac has room to spare, it uses what it has learned to choose something valuable to you, works on it, and puts the result in your morning report. This work stays in one sealed folder: it sends nothing and spends nothing.
 

@@ -2,7 +2,7 @@
 lang: pl
 project: tenth-legion
 title: "Tenth Legion: jeden dowódca i agenci, którymi kieruje"
-source_hash: fcb17a0f803d
+source_hash: 7c2618dc84a3
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -50,7 +50,7 @@ Pamięć, swap i obciążenie decydują, ilu agentów działa naraz, więc Mac p
 
 ## 2. Przejmuje inicjatywę {#initiative}
 
-**Jest na bieżąco.** Nowe e-maile, SMS-y i iMessage są czytane w ciągu około minuty. Co godzinę pełny obchód przechodzi przez wszystkie podłączone źródła. Dodaj kolejne przez MCP, a dołączą do tego samego obchodu. Bez pytania dostajesz wniosek, termin w Twojej strefie czasowej i następny krok.
+**Jest na bieżąco.** Nowe e-maile, SMS-y i iMessage są czytane w ciągu około minuty. Co godzinę, poza godzinami ciszy, pełny obchód przechodzi przez pocztę, wiadomości i przypomnienia. Podłącz kolejne źródła przez MCP, dopisz je do codziennego przeglądu, a dołączą do tego samego obchodu. Bez pytania dostajesz wniosek, termin w Twojej strefie czasowej i następny krok.
 
 **Znajduje pracę wartą wykonania.** Gdy Cię nie ma, a Mac ma zapas mocy, wykorzystuje to, czego się nauczył, by wybrać coś dla Ciebie cennego, pracuje nad tym i umieszcza wynik w porannym raporcie. Ta praca pozostaje w jednym odizolowanym folderze: niczego nie wysyła i niczego nie wydaje.
 

@@ -2,7 +2,7 @@
 lang: de
 project: tenth-legion
 title: "Tenth Legion: ein Kommandant und die Agenten, die er führt"
-source_hash: fcb17a0f803d
+source_hash: 7c2618dc84a3
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -50,7 +50,7 @@ Arbeitsspeicher, Swap und Last bestimmen, wie viele Agenten gleichzeitig laufen,
 
 ## 2. Er ergreift die Initiative {#initiative}
 
-**Er bleibt informiert.** Neue E-Mails, SMS und iMessages werden innerhalb von etwa einer Minute gelesen. Jede Stunde geht ein vollständiger Durchgang durch alle verbundenen Quellen. Füge über MCP weitere hinzu, und sie gehören zum selben Durchgang. Du erhältst ungefragt das Fazit, die Frist in deiner Zeitzone und den nächsten Schritt.
+**Er bleibt informiert.** Neue E-Mails, SMS und iMessages werden innerhalb von etwa einer Minute gelesen. Außerhalb der Ruhezeiten geht jede Stunde ein vollständiger Durchgang durch E-Mails, Nachrichten und Erinnerungen. Binde über MCP weitere Quellen an, trage sie in die tägliche Prüfung ein, und sie gehören zum selben Durchgang. Du erhältst ungefragt das Fazit, die Frist in deiner Zeitzone und den nächsten Schritt.
 
 **Er findet lohnende Arbeit.** Wenn du nicht da bist und der Mac Reserven hat, nutzt er, was er gelernt hat, um etwas Wertvolles für dich auszuwählen, arbeitet daran und legt das Ergebnis in deinen Morgenbericht. Diese Arbeit bleibt in einem abgeschotteten Ordner: Er verschickt nichts und gibt nichts aus.
 

@@ -2,7 +2,7 @@
 lang: nl
 project: tenth-legion
 title: "Tenth Legion: één commandant en de agents die hij leidt"
-source_hash: fcb17a0f803d
+source_hash: 7c2618dc84a3
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -50,7 +50,7 @@ Geheugen, swap en belasting bepalen hoeveel agents tegelijk draaien, zodat de Ma
 
 ## 2. Hij neemt het initiatief {#initiative}
 
-**Hij blijft op de hoogte.** Nieuwe e-mails, sms'en en iMessages worden binnen ongeveer een minuut gelezen. Elk uur gaat een volledige ronde langs al je verbonden bronnen. Voeg er meer toe via MCP en ze draaien mee in dezelfde ronde. Je krijgt ongevraagd de conclusie, de deadline in je eigen tijdzone en de volgende stap.
+**Hij blijft op de hoogte.** Nieuwe e-mails, sms'en en iMessages worden binnen ongeveer een minuut gelezen. Elk uur, buiten de stille uren, gaat een volledige ronde langs mail, berichten en herinneringen. Verbind meer bronnen via MCP, zet ze in de dagelijkse controle en ze draaien mee in dezelfde ronde. Je krijgt ongevraagd de conclusie, de deadline in je eigen tijdzone en de volgende stap.
 
 **Hij vindt werk dat de moeite waard is.** Als je weg bent en de Mac ruimte over heeft, gebruikt hij wat hij heeft geleerd om iets te kiezen dat voor jou waardevol is, werkt eraan en zet het resultaat in je ochtendrapport. Dit werk blijft in één afgesloten map: hij verstuurt niets en geeft niets uit.
 

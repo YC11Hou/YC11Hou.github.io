@@ -2,7 +2,7 @@
 lang: zh
 project: tenth-legion
 title: "Tenth Legion：一位指挥官和它率领的 agent"
-source_hash: fcb17a0f803d
+source_hash: 7c2618dc84a3
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -50,7 +50,7 @@ source_hash: fcb17a0f803d
 
 ## 2. 主动 {#initiative}
 
-**掌握情况。** 新邮件、短信和 iMessage 大约一分钟内读到；每小时再把接入的所有来源完整查一遍。通过 MCP 可以继续接入更多来源，一起检查。你直接看到结论、按你所在时区换算好的截止时间和下一步，不用开口问。
+**掌握情况。** 新邮件、短信和 iMessage 大约一分钟内读到；静默时段以外，每小时再把邮件、消息和提醒完整查一遍。通过 MCP 可以接入更多来源，写进检查清单后就一起查。你直接看到结论、按你所在时区换算好的截止时间和下一步，不用开口问。
 
 **自己找事做。** 你不在、电脑也有余力时，它会根据掌握的信息，挑一件对你有价值的事去做，把结果放进晨报。这些工作只在一个隔离的文件夹里进行，不对外发送，也不花钱。
 

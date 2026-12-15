@@ -2,7 +2,7 @@
 lang: it
 project: tenth-legion
 title: "Tenth Legion: un comandante e gli agenti che guida"
-source_hash: fcb17a0f803d
+source_hash: 7c2618dc84a3
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -50,7 +50,7 @@ Memoria, swap e carico decidono quanti agenti lavorano insieme, così il Mac res
 
 ## 2. Prende l'iniziativa {#initiative}
 
-**Resta informato.** Nuove e-mail, SMS e iMessage vengono letti entro circa un minuto. Ogni ora un giro completo passa per tutte le fonti collegate. Aggiungine altre tramite MCP ed entrano nello stesso giro. Ricevi la conclusione, la scadenza nel tuo fuso orario e il passo successivo, senza chiedere.
+**Resta informato.** Nuove e-mail, SMS e iMessage vengono letti entro circa un minuto. Ogni ora, fuori dalle ore di silenzio, un giro completo passa per e-mail, messaggi e promemoria. Collega altre fonti tramite MCP, inseriscile nel controllo quotidiano ed entrano nello stesso giro. Ricevi la conclusione, la scadenza nel tuo fuso orario e il passo successivo, senza chiedere.
 
 **Trova un lavoro che vale la pena.** Quando non ci sei e il Mac ha margine, usa ciò che ha imparato per scegliere qualcosa di prezioso per te, ci lavora e mette il risultato nel tuo rapporto mattutino. Questo lavoro resta in una cartella isolata: non invia nulla e non spende nulla.
 
