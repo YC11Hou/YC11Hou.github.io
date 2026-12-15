@@ -721,6 +721,10 @@ html[data-theme="dark"] .home-banner img {
     grid-column: 1 / -1;
     padding-top: 0;
     line-height: 1.4;
+
+    br {
+      display: none;
+    }
   }
 
   .xp-logo {

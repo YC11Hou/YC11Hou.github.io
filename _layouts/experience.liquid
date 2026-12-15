@@ -48,7 +48,7 @@ layout: default
               {% if entry.date_label %}
                 {{ entry.date_label }}
               {% else %}
-                {{ start_disp | strip -}}
+                {{ start_disp | strip }}
                 <br>
                 — {{ end_disp | strip }}
               {% endif %}
@@ -105,7 +105,7 @@ layout: default
           {% capture end_disp %}{% if is_present %}Present{% elsif ed contains '-' %}{{ ed | date: '%b %Y' }}{% else %}{{ ed }}{% endif %}{% endcapture %}
           <div class="xp-entry">
             <div class="xp-when mono" data-start="{{ sd }}" data-end="{% if is_present %}present{% else %}{{ ed }}{% endif %}">
-              {{ start_disp | strip -}}
+              {{ start_disp | strip }}
               <br>
               — {{ end_disp | strip }}
             </div>
