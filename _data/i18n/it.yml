@@ -95,7 +95,7 @@ projects:
 proj:
   tenth_legion:
     meta: "Claude Code · Python · macOS"
-    desc: "Tu dai l'ordine, la legione lo porta a termine. Tenth Legion è una squadra di agenti IA che vive sul tuo Mac. Di' cosa ti serve in un messaggio: l'agente principale divide il lavoro e ci mette più agenti insieme. Va fino in fondo: ogni risultato viene controllato e rimandato indietro se non basta, i messaggi urgenti ti arrivano senza chiedere, e una correzione fatta una volta resta per sempre."
+    desc: "Tu dai l'ordine, la legione lo porta a termine. Tenth Legion è una squadra di agenti IA che vive sul tuo Mac, guidata da un solo comandante, l'unico con cui parli. Di' a grandi linee che cosa vuoi. Trova il progetto giusto, dà istruzioni agli agenti, ne mette al lavoro diversi insieme, li segue fino in fondo e considera il lavoro finito solo quando il risultato supera i suoi controlli. Quando non dici nulla, controlla comunque i tuoi messaggi e usa il tempo libero per un lavoro che vale la pena. Con memoria ed evoluzione autonoma, ti conosce meglio quanto più lo usi."
     cover_alt: "Copertina di Tenth Legion: tu dai l'ordine, la legione lo porta a termine. Le app per Mac e iPhone, con le icone di iPhone, Mac, web, voce, Discord e Telegram"
   honor:
     meta: Honor Device Co., Ltd. · Stage estivo
