@@ -68,6 +68,11 @@ ninja.data = [{
           description: "Led a team to develop an autonomous exploration system using ROS2 and LiDAR. Implemented SLAM algorithms including Cartographer and Navigation2 for real-time mapping and path planning. Integrated YOLOv11 for object detection and deployed the complete system on embedded hardware.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/4_exploration_vehicle/";
+            },},{id: "projects-tenth-legion-one-commander-and-the-agents-it-leads",
+          title: 'Tenth Legion: One Commander and the Agents It Leads',
+          description: "You give the order. The legion gets it done. One commander on your Mac watches what comes in, plans the work, sends agents out, judges what they bring back and plans again, until the order is done or it needs you.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/tenth-legion/";
             },},{
         id: 'social-email',
         title: 'email',

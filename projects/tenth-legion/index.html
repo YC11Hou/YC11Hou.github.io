@@ -1,0 +1,1158 @@
+<!DOCTYPE html> <html lang="en" data-baseurl="" data-languages="en,zh,fr,de,es,it,pt,nl,pl,sv,ru" data-likes-api="https://yuchenhou-likes.yuchenhou.workers.dev" data-build="1797319357"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Tenth Legion: One Commander and the Agents It Leads | Yuchen Hou </title> <meta name="author" content="Yuchen Hou"> <meta name="description" content="You give the order. The legion gets it done. One commander on your Mac watches what comes in, plans the work, sends agents out, judges what they bring back and plans again, until the order is done or it needs you."> <meta name="keywords" content="embodied-ai, robotics, reinforcement-learning, vision-language-navigation, NUS"> <meta property="og:site_name" content="Yuchen Hou"> <meta property="og:type" content="website"> <meta property="og:title" content="Yuchen Hou | Tenth Legion: One Commander and the Agents It Leads"> <meta property="og:url" content="https://yuchenhou.me/projects/tenth-legion/"> <meta property="og:description" content="You give the order. The legion gets it done. One commander on your Mac watches what comes in, plans the work, sends agents out, judges what they bring back and plans again, until the order is done or it needs you."> <meta property="og:image" content="https://yuchenhou.me/assets/img/prof_pic_web.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Tenth Legion: One Commander and the Agents It Leads"> <meta name="twitter:description" content="You give the order. The legion gets it done. One commander on your Mac watches what comes in, plans the work, sends agents out, judges what they bring back and plans again, until the order is done or it needs you."> <meta name="twitter:image" content="https://yuchenhou.me/assets/img/prof_pic_web.jpg"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Yuchen Hou"
+        },
+        "url": "https://yuchenhou.me/projects/tenth-legion/",
+        "@type": "WebSite",
+        "description": "You give the order. The legion gets it done. One commander on your Mac watches what comes in, plans the work, sends agents out, judges what they bring back and plans again, until the order is done or it needs you.",
+        "headline": "Tenth Legion: One Commander and the Agents It Leads",
+        
+        "sameAs": ["https://github.com/YC11Hou","https://www.linkedin.com/in/yuchen-hou-115025355","https://scholar.google.com/citations?user=4oFdrl8AAAAJ"],
+        
+        "name": "Yuchen Hou",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <link rel="stylesheet" href="/assets/css/bootstrap.min.css?v=a4b3f509e79c54a512b890d73235ef04"> <link rel="stylesheet" href="/assets/libs/mdb/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="/assets/css/academicons.min.css?v=f0b7046b84e425c55f3463ac249818f5"> <link defer rel="stylesheet" href="/assets/css/scholar-icons.css?v=62b2ac103a88034e6882a5be5f3e2772"> <link rel="stylesheet" href="/assets/css/fonts.css?v=c1ab9296bb7935e8271c39498d9dec32"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=1797319357"> <link rel="canonical" href="https://yuchenhou.me/projects/tenth-legion/"> <script>
+// Has to be in the head tag, otherwise a flicker effect will occur.
+
+// Toggle through light, dark, and system theme settings.
+let toggleThemeSetting = () => {
+  let themeSetting = determineThemeSetting();
+  if (themeSetting == "system") {
+    setThemeSetting("light");
+  } else if (themeSetting == "light") {
+    setThemeSetting("dark");
+  } else {
+    setThemeSetting("system");
+  }
+};
+
+// Change the theme setting and apply the theme.
+let setThemeSetting = (themeSetting) => {
+  localStorage.setItem("theme", themeSetting);
+
+  document.documentElement.setAttribute("data-theme-setting", themeSetting);
+
+  applyTheme();
+};
+
+// Apply the computed dark or light theme to the website.
+let applyTheme = () => {
+  let theme = determineComputedTheme();
+
+  transTheme();
+  setHighlight(theme);
+  setGiscusTheme(theme);
+  setSearchTheme(theme);
+  setCookieConsentTheme(theme);
+  updateCalendarUrl();
+
+  // if mermaid is not defined, do nothing
+  if (typeof mermaid !== "undefined") {
+    setMermaidTheme(theme);
+  }
+
+  // if diff2html is not defined, do nothing
+  if (typeof Diff2HtmlUI !== "undefined") {
+    setDiff2htmlTheme(theme);
+  }
+
+  // if echarts is not defined, do nothing
+  if (typeof echarts !== "undefined") {
+    setEchartsTheme(theme);
+  }
+
+  // if Plotly is not defined, do nothing
+  if (typeof Plotly !== "undefined") {
+    setPlotlyTheme(theme);
+  }
+
+  // if vegaEmbed is not defined, do nothing
+  if (typeof vegaEmbed !== "undefined") {
+    setVegaLiteTheme(theme);
+  }
+
+  document.documentElement.setAttribute("data-theme", theme);
+
+  // Add class to tables.
+  let tables = document.getElementsByTagName("table");
+  for (let i = 0; i < tables.length; i++) {
+    if (theme == "dark") {
+      tables[i].classList.add("table-dark");
+    } else {
+      tables[i].classList.remove("table-dark");
+    }
+  }
+
+  // Set jupyter notebooks themes.
+  let jupyterNotebooks = document.getElementsByClassName("jupyter-notebook-iframe-container");
+  for (let i = 0; i < jupyterNotebooks.length; i++) {
+    let bodyElement = jupyterNotebooks[i].getElementsByTagName("iframe")[0].contentWindow.document.body;
+    if (theme == "dark") {
+      bodyElement.setAttribute("data-jp-theme-light", "false");
+      bodyElement.setAttribute("data-jp-theme-name", "JupyterLab Dark");
+    } else {
+      bodyElement.setAttribute("data-jp-theme-light", "true");
+      bodyElement.setAttribute("data-jp-theme-name", "JupyterLab Light");
+    }
+  }
+
+  // Updates the background of medium-zoom overlay.
+  if (typeof medium_zoom !== "undefined") {
+    medium_zoom.update({
+      background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee", // + 'ee' for trasparency.
+    });
+  }
+};
+
+let setHighlight = (theme) => {
+  if (theme == "dark") {
+    document.getElementById("highlight_theme_light").media = "none";
+    document.getElementById("highlight_theme_dark").media = "";
+  } else {
+    document.getElementById("highlight_theme_dark").media = "none";
+    document.getElementById("highlight_theme_light").media = "";
+  }
+};
+
+let setGiscusTheme = (theme) => {
+  function sendMessage(message) {
+    const iframe = document.querySelector("iframe.giscus-frame");
+    if (!iframe) return;
+    iframe.contentWindow.postMessage({ giscus: message }, "https://giscus.app");
+  }
+
+  sendMessage({
+    setConfig: {
+      theme: theme,
+    },
+  });
+};
+
+let addMermaidZoom = (records, observer) => {
+  var svgs = d3.selectAll(".mermaid svg");
+  svgs.each(function () {
+    var svg = d3.select(this);
+    svg.html("<g>" + svg.html() + "</g>");
+    var inner = svg.select("g");
+    var zoom = d3.zoom().on("zoom", function (event) {
+      inner.attr("transform", event.transform);
+    });
+    svg.call(zoom);
+  });
+  observer.disconnect();
+};
+
+let setMermaidTheme = (theme) => {
+  if (theme == "light") {
+    // light theme name in mermaid is 'default'
+    // https://mermaid.js.org/config/theming.html#available-themes
+    theme = "default";
+  }
+
+  /* Re-render the SVG, based on https://github.com/cotes2020/jekyll-theme-chirpy/blob/master/_includes/mermaid.html */
+  document.querySelectorAll(".mermaid").forEach((elem) => {
+    // Get the code block content from previous element, since it is the mermaid code itself as defined in Markdown, but it is hidden
+    let svgCode = elem.previousSibling.childNodes[0].innerHTML;
+    elem.removeAttribute("data-processed");
+    elem.innerHTML = svgCode;
+  });
+
+  mermaid.initialize({ theme: theme });
+  window.mermaid.init(undefined, document.querySelectorAll(".mermaid"));
+
+  const observable = document.querySelector(".mermaid svg");
+  if (observable !== null) {
+    var observer = new MutationObserver(addMermaidZoom);
+    const observerOptions = { childList: true };
+    observer.observe(observable, observerOptions);
+  }
+};
+
+let setDiff2htmlTheme = (theme) => {
+  document.querySelectorAll(".diff2html").forEach((elem) => {
+    // Get the code block content from previous element, since it is the diff code itself as defined in Markdown, but it is hidden
+    let textData = elem.previousSibling.childNodes[0].innerHTML;
+    elem.innerHTML = "";
+    const configuration = { colorScheme: theme, drawFileList: true, highlight: true, matching: "lines" };
+    const diff2htmlUi = new Diff2HtmlUI(elem, textData, configuration);
+    diff2htmlUi.draw();
+  });
+};
+
+let setEchartsTheme = (theme) => {
+  document.querySelectorAll(".echarts").forEach((elem) => {
+    // Get the code block content from previous element, since it is the echarts code itself as defined in Markdown, but it is hidden
+    let jsonData = elem.previousSibling.childNodes[0].innerHTML;
+    echarts.dispose(elem);
+
+    if (theme === "dark") {
+      var chart = echarts.init(elem, "dark-fresh-cut");
+    } else {
+      var chart = echarts.init(elem);
+    }
+
+    chart.setOption(JSON.parse(jsonData));
+  });
+};
+
+let setPlotlyTheme = (theme) => {
+  document.querySelectorAll(".js-plotly-plot").forEach((elem) => {
+    // Get the code block content from previous element, since it is the plotly code itself as defined in Markdown, but it is hidden
+    let jsonData = JSON.parse(elem.previousSibling.childNodes[0].innerHTML);
+
+    if (theme === "dark") {
+      // dark theme extracted from https://github.com/plotly/plotly.py/blob/main/plotly/package_data/templates/plotly_dark.json?raw=true
+      // prettier-ignore
+      const plotlyDarkLayout = {"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"bgcolor":"rgb(17,17,17)","angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"ternary":{"bgcolor":"rgb(17,17,17)","aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3","gridwidth":2},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3","gridwidth":2},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3","gridwidth":2}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","subunitcolor":"#506784","showland":true,"showlakes":true,"lakecolor":"rgb(17,17,17)"},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"sliderdefaults":{"bgcolor":"#C8D4E3","borderwidth":1,"bordercolor":"rgb(17,17,17)","tickwidth":0},"mapbox":{"style":"dark"}},"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]}};
+
+      // if jsonData.layout exists, then update the theme
+      if (jsonData.layout) {
+        if (jsonData.layout.template) {
+          jsonData.layout.template = { ...plotlyDarkLayout, ...jsonData.layout.template };
+        } else {
+          jsonData.layout.template = plotlyDarkLayout;
+        }
+      } else {
+        jsonData.layout = { template: plotlyDarkLayout };
+      }
+    } else {
+      // light theme extracted from https://github.com/plotly/plotly.py/blob/main/plotly/package_data/templates/plotly_white.json?raw=true
+      // prettier-ignore
+      const plotlyLightLayout = {"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"bgcolor":"white","angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"ternary":{"bgcolor":"white","aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8","gridwidth":2},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8","gridwidth":2},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"white","subunitcolor":"#C8D4E3","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}},"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]}};
+
+      // if jsonData.layout exists, then update the theme
+      if (jsonData.layout) {
+        if (jsonData.layout.template) {
+          jsonData.layout.template = { ...plotlyLightLayout, ...jsonData.layout.template };
+        } else {
+          jsonData.layout.template = plotlyLightLayout;
+        }
+      } else {
+        jsonData.layout = { template: plotlyLightLayout };
+      }
+    }
+
+    Plotly.relayout(elem, jsonData.layout);
+  });
+};
+
+let setVegaLiteTheme = (theme) => {
+  document.querySelectorAll(".vega-lite").forEach((elem) => {
+    // Get the code block content from previous element, since it is the vega lite code itself as defined in Markdown, but it is hidden
+    let jsonData = elem.previousSibling.childNodes[0].innerHTML;
+    elem.innerHTML = "";
+    if (theme === "dark") {
+      vegaEmbed(elem, JSON.parse(jsonData), { theme: "dark" });
+    } else {
+      vegaEmbed(elem, JSON.parse(jsonData));
+    }
+  });
+};
+
+let setSearchTheme = (theme) => {
+  const ninjaKeys = document.querySelector("ninja-keys");
+  if (!ninjaKeys) return;
+
+  if (theme === "dark") {
+    ninjaKeys.classList.add("dark");
+  } else {
+    ninjaKeys.classList.remove("dark");
+  }
+};
+
+let setCookieConsentTheme = (theme) => {
+  // Sync cookie consent modal with site's theme
+  // The cookie consent library supports dark mode via the cc--darkmode class
+  var htmlElement = document.documentElement;
+
+  if (theme === "dark") {
+    htmlElement.classList.add("cc--darkmode");
+  } else {
+    htmlElement.classList.remove("cc--darkmode");
+  }
+};
+
+let transTheme = () => {
+  document.documentElement.classList.add("transition");
+  window.setTimeout(() => {
+    document.documentElement.classList.remove("transition");
+  }, 500);
+};
+
+// Determine the expected state of the theme toggle, which can be "dark", "light", or
+// "system". Default is "system".
+let determineThemeSetting = () => {
+  let themeSetting = localStorage.getItem("theme");
+  if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
+    themeSetting = "system";
+  }
+  return themeSetting;
+};
+
+// Determine the computed theme, which can be "dark" or "light". If the theme setting is
+// "system", the computed theme is determined based on the user's system preference.
+let determineComputedTheme = () => {
+  let themeSetting = determineThemeSetting();
+  if (themeSetting == "system") {
+    const userPref = window.matchMedia;
+    if (userPref && userPref("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    } else {
+      return "light";
+    }
+  } else {
+    return themeSetting;
+  }
+};
+
+let initTheme = () => {
+  let themeSetting = determineThemeSetting();
+
+  setThemeSetting(themeSetting);
+
+  // Add event listener to the theme toggle button.
+  document.addEventListener("DOMContentLoaded", function () {
+    const mode_toggle = document.getElementById("light-toggle");
+
+    mode_toggle.addEventListener("click", function () {
+      toggleThemeSetting();
+    });
+  });
+
+  // Add event listener to the system theme preference change.
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+    applyTheme();
+  });
+};
+
+// Get the appropriate background color for Google Calendar based on current theme
+let getCalendarBgColor = () => {
+  let theme = determineComputedTheme();
+  return theme === "dark" ? "333333" : "f9f9f9";
+};
+
+// Get the Google Calendar embed URL with the correct background color
+let getCalendarUrl = (calendarId, timezone = "UTC") => {
+  const baseUrl = "https://calendar.google.com/calendar/embed";
+  const params = new URLSearchParams({
+    src: calendarId,
+    ctz: timezone,
+    mode: "WEEK",
+    showTitle: "0",
+    showPrint: "0",
+    showCalendars: "0",
+    showTabs: "0",
+    bgcolor: getCalendarBgColor(),
+  });
+  return `${baseUrl}?${params.toString()}`;
+};
+
+// Update the calendar iframe src to apply theme changes
+let updateCalendarUrl = () => {
+  const iframe = document.getElementById("calendar-iframe");
+  if (iframe && iframe.dataset.calendarId) {
+    iframe.src = getCalendarUrl(iframe.dataset.calendarId, iframe.dataset.timezone || "UTC");
+  }
+};
+
+  </script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <script>
+// Sidebar collapse (ChatGPT-style): expanded = icons + labels, collapsed = icons only.
+// Runs in <head> so the saved state is applied before first paint.
+(function () {
+  var html = document.documentElement;
+  var KEY = "rail";
+  function read() {
+    try {
+      return localStorage.getItem(KEY);
+    } catch (e) {
+      return null;
+    }
+  }
+  function store(v) {
+    try {
+      localStorage.setItem(KEY, v);
+    } catch (e) {
+      /* private mode */
+    }
+  }
+  function apply(state) {
+    html.setAttribute("data-rail", state);
+    var btn = document.querySelector(".rail-collapse");
+    if (btn) btn.setAttribute("aria-expanded", state === "expanded" ? "true" : "false");
+  }
+  apply(read() === "collapsed" ? "collapsed" : "expanded");
+
+  function wire() {
+    var btn = document.querySelector(".rail-collapse");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var next = html.getAttribute("data-rail") === "collapsed" ? "expanded" : "collapsed";
+      html.classList.add("rail-animating");
+      apply(next);
+      store(next);
+      setTimeout(function () {
+        html.classList.remove("rail-animating");
+      }, 260);
+    });
+    // ⌘/Ctrl + B toggles, like most sidebars
+    document.addEventListener("keydown", function (e) {
+      if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "b") {
+        var tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        e.preventDefault();
+        btn.click();
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+
+</script> <script>
+// Cross-document view transitions: tag the incoming transition with where it
+// came from, so the stylesheet can pick a direction-aware animation.
+(function () {
+  if (!("navigation" in window)) return;
+  window.addEventListener("pagereveal", function (e) {
+    if (!e.viewTransition) return;
+    var from = navigation.activation && navigation.activation.from;
+    if (!from || !from.url) return;
+    var path = new URL(from.url).pathname.replace(/index\.html$/, "");
+    if (path === "/" || path === "") e.viewTransition.types.add("from-home");
+  });
+})();
+
+</script> <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/assets/*" } },
+            { "not": { "selector_matches": "[target=_blank]" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+</script> <script>
+// Client-side localisation.
+//
+// The HTML is authored in English. Every translatable node carries
+// data-i18n="dotted.key"; this script picks a language, fetches
+// /assets/i18n/<lang>.json (generated from _data/i18n/<lang>.yml) and swaps
+// the text in place. Dates carry ISO values in data attributes and are
+// re-rendered with Intl for the chosen locale.
+//
+// Language choice, in order:
+//   1. a language the visitor picked in the switcher (localStorage)
+//   2. the browser's preferred languages (navigator.languages)
+//   3. if that yields nothing, or only English: the visitor's country by IP
+//      (mainland China → 中文, France → français, …), cached per session
+//   4. English
+(function () {
+  var html = document.documentElement;
+  var BASE = html.getAttribute("data-baseurl") || "";
+  var LANGS = (html.getAttribute("data-languages") || "en").split(",");
+  var DEFAULT = "en";
+
+  // Country → language, for the IP fallback. Only countries whose dominant
+  // language we actually ship; everyone else gets English.
+  var COUNTRY = {
+    CN: "zh",
+    HK: "zh",
+    MO: "zh",
+    TW: "zh",
+    FR: "fr",
+    BE: "fr",
+    LU: "fr",
+    MC: "fr",
+    DE: "de",
+    AT: "de",
+    CH: "de",
+    LI: "de",
+    ES: "es",
+    MX: "es",
+    AR: "es",
+    CO: "es",
+    CL: "es",
+    PE: "es",
+    UY: "es",
+    VE: "es",
+    EC: "es",
+    IT: "it",
+    SM: "it",
+    VA: "it",
+    PT: "pt",
+    BR: "pt",
+    AO: "pt",
+    MZ: "pt",
+    NL: "nl",
+    PL: "pl",
+    SE: "sv",
+    RU: "ru",
+    BY: "ru",
+    KZ: "ru",
+    KG: "ru",
+  };
+
+  // IP → country services. Free, keyless, CORS-enabled, and — importantly —
+  // reachable from mainland China. First to answer wins; 2.5 s budget.
+  var GEO_ENDPOINTS = [
+    {
+      url: "https://get.geojs.io/v1/ip/country.json",
+      pick: function (j) {
+        return j.country;
+      },
+    },
+    {
+      url: "https://ipwho.is/?fields=country_code",
+      pick: function (j) {
+        return j.country_code;
+      },
+    },
+    {
+      url: "https://api.ip.sb/geoip",
+      pick: function (j) {
+        return j.country_code;
+      },
+    },
+  ];
+
+  var dicts = {};
+  var current = DEFAULT;
+
+  function store(k, v) {
+    try {
+      localStorage.setItem(k, v);
+    } catch (e) {
+      /* private mode */
+    }
+  }
+  function read(k) {
+    try {
+      return localStorage.getItem(k);
+    } catch (e) {
+      return null;
+    }
+  }
+  function sread(k) {
+    try {
+      return sessionStorage.getItem(k);
+    } catch (e) {
+      return null;
+    }
+  }
+  function sstore(k, v) {
+    try {
+      sessionStorage.setItem(k, v);
+    } catch (e) {
+      /* private mode */
+    }
+  }
+
+  function supported(code) {
+    if (!code) return null;
+    code = String(code).toLowerCase();
+    var base = code.split("-")[0];
+    return LANGS.indexOf(base) >= 0 ? base : null;
+  }
+
+  function fromBrowser() {
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (var i = 0; i < list.length; i++) {
+      var s = supported(list[i]);
+      if (s) return s;
+    }
+    return null;
+  }
+
+  function fetchJSON(url, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var t = setTimeout(function () {
+        if (ctrl) ctrl.abort();
+        reject(new Error("timeout"));
+      }, timeoutMs);
+      fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: "no-store" })
+        .then(function (r) {
+          return r.ok ? r.json() : Promise.reject(new Error(r.status));
+        })
+        .then(
+          function (j) {
+            clearTimeout(t);
+            resolve(j);
+          },
+          function (e) {
+            clearTimeout(t);
+            reject(e);
+          }
+        );
+    });
+  }
+
+  function geoLanguage() {
+    var cached = read("geo-lang");
+    if (cached) return Promise.resolve(cached === "none" ? null : cached);
+    var attempts = GEO_ENDPOINTS.map(function (ep) {
+      return fetchJSON(ep.url, 2500).then(function (j) {
+        var cc = ep.pick(j);
+        if (!cc) throw new Error("no country");
+        return String(cc).toUpperCase();
+      });
+    });
+    // first successful answer wins
+    return new Promise(function (resolve) {
+      var pending = attempts.length;
+      var done = false;
+      attempts.forEach(function (p) {
+        p.then(
+          function (cc) {
+            if (done) return;
+            done = true;
+            var lang = COUNTRY[cc] || null;
+            store("geo-lang", lang || "none");
+            resolve(lang);
+          },
+          function () {
+            if (--pending === 0 && !done) {
+              done = true;
+              // don't persist a failure: try again next visit
+
+              resolve(null);
+            }
+          }
+        );
+      });
+    });
+  }
+
+  function getPath(obj, path) {
+    var parts = path.split(".");
+    var cur = obj;
+    for (var i = 0; i < parts.length; i++) {
+      if (cur == null) return undefined;
+      cur = cur[parts[i]];
+    }
+    return cur;
+  }
+
+  var BUILD = html.getAttribute("data-build") || "0";
+
+  function cachedDict(lang) {
+    if (dicts[lang]) return dicts[lang];
+    try {
+      var raw = localStorage.getItem("i18n:" + lang);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (obj.build !== BUILD) return null;
+      dicts[lang] = obj.dict;
+      return obj.dict;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function loadDict(lang) {
+    var hit = cachedDict(lang);
+    if (hit) return Promise.resolve(hit);
+    return fetchJSON(BASE + "/assets/i18n/" + lang + ".json", 6000).then(function (d) {
+      dicts[lang] = d;
+      try {
+        localStorage.setItem("i18n:" + lang, JSON.stringify({ build: BUILD, dict: d }));
+      } catch (e) {
+        /* quota / private mode */
+      }
+      return d;
+    });
+  }
+
+  function fmtDate(iso, lang, withDay) {
+    var parts = iso.split("-").map(Number);
+    var d = new Date(Date.UTC(parts[0], (parts[1] || 1) - 1, parts[2] || 1));
+    var opts = withDay ? { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" } : { year: "numeric", month: "short", timeZone: "UTC" };
+    try {
+      return new Intl.DateTimeFormat(lang === "zh" ? "zh-CN" : lang, opts).format(d);
+    } catch (e) {
+      return iso;
+    }
+  }
+
+  function applyDates(lang, dict) {
+    var nodes = document.querySelectorAll("[data-date]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = fmtDate(nodes[i].getAttribute("data-date"), lang, true);
+    }
+    var spans = document.querySelectorAll("[data-start]");
+    var present = (dict && getPath(dict, "ui.present")) || "Present";
+    for (var j = 0; j < spans.length; j++) {
+      var el = spans[j];
+      var withDay = el.hasAttribute("data-day");
+      var s = fmtDate(el.getAttribute("data-start"), lang, withDay);
+      var endIso = el.getAttribute("data-end");
+      var e = !endIso || endIso === "present" ? present : fmtDate(endIso, lang, withDay);
+      el.innerHTML = el.hasAttribute("data-inline") ? s + " – " + e : s + "<br>— " + e;
+    }
+  }
+
+  function translateTree(root, dict) {
+    var nodes = root.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var val = getPath(dict, nodes[i].getAttribute("data-i18n"));
+      if (typeof val === "string") nodes[i].innerHTML = val;
+    }
+    var attrNodes = root.querySelectorAll("[data-i18n-attr]");
+    for (var k = 0; k < attrNodes.length; k++) {
+      var spec = attrNodes[k].getAttribute("data-i18n-attr").split(";");
+      for (var m = 0; m < spec.length; m++) {
+        var pair = spec[m].split(":");
+        if (pair.length !== 2) continue;
+        var v = getPath(dict, pair[1].trim());
+        if (typeof v === "string") attrNodes[k].setAttribute(pair[0].trim(), v.replace(/<[^>]+>/g, ""));
+      }
+    }
+  }
+
+  function applyDict(lang, dict) {
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var key = el.getAttribute("data-i18n");
+      var val = getPath(dict, key);
+      if (typeof val === "string") el.innerHTML = val;
+    }
+    var attrNodes = document.querySelectorAll("[data-i18n-attr]");
+    for (var k = 0; k < attrNodes.length; k++) {
+      var spec = attrNodes[k].getAttribute("data-i18n-attr").split(";");
+      for (var m = 0; m < spec.length; m++) {
+        var pair = spec[m].split(":");
+        if (pair.length !== 2) continue;
+        var v = getPath(dict, pair[1].trim());
+        if (typeof v === "string") attrNodes[k].setAttribute(pair[0].trim(), v.replace(/<[^>]+>/g, ""));
+      }
+    }
+    applyDates(lang, dict);
+    html.setAttribute("lang", lang === "zh" ? "zh-CN" : lang);
+    html.setAttribute("data-lang", lang);
+    var labels = document.querySelectorAll(".lang-current");
+    for (var n = 0; n < labels.length; n++) labels[n].textContent = lang.toUpperCase();
+    var opts = document.querySelectorAll(".lang-list [data-lang]");
+    for (var o = 0; o < opts.length; o++) {
+      var on = opts[o].getAttribute("data-lang") === lang;
+      opts[o].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    current = lang;
+    document.dispatchEvent(new CustomEvent("i18n:applied", { detail: { lang: lang } }));
+  }
+
+  // ---- translated project bodies -------------------------------------------
+  // A project page lists its translated bodies in .prose[data-l10n] ("lang:url;lang:url").
+  // The English body in the HTML is the source; on a language change we fetch the
+  // matching fragment once, swap it in, and announce it with "l10n:body" so the
+  // page index and video wiring can rebuild. No translation → English stays.
+  var bodyCache = {};
+  var bodyLang = DEFAULT;
+  var bodyOrig = null;
+
+  function fetchText(url, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () {
+        reject(new Error("timeout"));
+      }, timeoutMs);
+      fetch(url)
+        .then(function (r) {
+          return r.ok ? r.text() : Promise.reject(new Error(r.status));
+        })
+        .then(
+          function (txt) {
+            clearTimeout(t);
+            resolve(txt);
+          },
+          function (e) {
+            clearTimeout(t);
+            reject(e);
+          }
+        );
+    });
+  }
+
+  function localizeBody(lang) {
+    var prose = document.querySelector(".prose[data-l10n]");
+    if (!prose) return Promise.resolve();
+    var title = document.querySelector(".page-head .page-title");
+    if (!bodyOrig) bodyOrig = { html: prose.innerHTML, title: title ? title.textContent : "" };
+    var map = {};
+    prose
+      .getAttribute("data-l10n")
+      .split(";")
+      .forEach(function (pair) {
+        var i = pair.indexOf(":");
+        if (i > 0) map[pair.slice(0, i).trim()] = pair.slice(i + 1).trim();
+      });
+    var url = map[lang];
+    var target = url ? lang : DEFAULT;
+    if (target === bodyLang) return Promise.resolve();
+    var load = url ? bodyCache[url] || (bodyCache[url] = fetchText(url, 8000)) : Promise.resolve(null);
+    return load.then(
+      function (txt) {
+        var html = bodyOrig.html;
+        var heading = bodyOrig.title;
+        if (txt) {
+          var doc = new DOMParser().parseFromString(txt, "text/html");
+          var art = doc.querySelector("article[data-title]");
+          if (!art) return;
+          html = art.innerHTML;
+          heading = art.getAttribute("data-title") || heading;
+        }
+        prose.innerHTML = html;
+        if (title) title.textContent = heading;
+        prose.setAttribute("lang", target === "zh" ? "zh-CN" : target);
+        bodyLang = target;
+        document.dispatchEvent(new CustomEvent("l10n:body", { detail: { lang: target } }));
+        if (location.hash) {
+          var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (el) el.scrollIntoView();
+        }
+      },
+      function () {
+        delete bodyCache[url];
+      }
+    );
+  }
+
+  function reveal() {
+    html.removeAttribute("data-i18n-pending");
+  }
+
+  function setLanguage(lang, persist) {
+    lang = supported(lang) || DEFAULT;
+    if (persist) store("lang", lang);
+    return loadDict(lang).then(
+      function (d) {
+        applyDict(lang, d);
+        return localizeBody(lang).then(reveal, reveal);
+      },
+      function () {
+        // dictionary missing or offline: stay with whatever is on the page
+        reveal();
+      }
+    );
+  }
+
+  // ---- switcher UI -------------------------------------------------------
+  function wireSwitcher() {
+    var menus = document.querySelectorAll(".lang-menu");
+    Array.prototype.forEach.call(menus, function (menu) {
+      var btn = menu.querySelector(".lang-btn");
+      var list = menu.querySelector(".lang-list");
+      if (!btn || !list) return;
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = !list.hidden;
+        closeAll();
+        if (!open) {
+          list.hidden = false;
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+      list.addEventListener("click", function (e) {
+        var opt = e.target.closest("[data-lang]");
+        if (!opt) return;
+        setLanguage(opt.getAttribute("data-lang"), true);
+        closeAll();
+      });
+    });
+    function closeAll() {
+      Array.prototype.forEach.call(document.querySelectorAll(".lang-list"), function (l) {
+        l.hidden = true;
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function (b) {
+        b.setAttribute("aria-expanded", "false");
+      });
+    }
+    document.addEventListener("click", closeAll);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeAll();
+    });
+  }
+
+  // ---- boot --------------------------------------------------------------
+  // Order of authority: the visitor's explicit pick → the browser's language
+  // list (what the person configured on their device — the professional
+  // standard, and the only signal that is right for expats and multilingual
+  // countries) → the country by IP, used only when the browser lists none of
+  // the languages we ship → English.
+  var picked = supported(read("lang"));
+  var browser = fromBrowser();
+  var geoKnown = read("geo-lang");
+  var initial = picked || browser || (geoKnown && geoKnown !== "none" ? geoKnown : null);
+
+  // Keep content hidden until the dictionary is applied so nothing flashes in
+  // English first. With the dictionary cached this happens before first paint;
+  // a 1.6 s valve guarantees the page never stays hidden.
+  if (initial && initial !== DEFAULT) html.setAttribute("data-i18n-pending", "");
+  setTimeout(reveal, 1600);
+
+  function boot() {
+    wireSwitcher();
+    if (initial) {
+      setLanguage(initial, false);
+      return;
+    }
+    // The browser lists no language we ship: fall back to the country, once.
+    reveal();
+    geoLanguage().then(function (geo) {
+      if (geo && geo !== DEFAULT) setLanguage(geo, false);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
+  window.siteI18n = {
+    t: function (key) {
+      var d = dicts[current];
+      var v = d ? getPath(d, key) : undefined;
+      return typeof v === "string" ? v : null;
+    },
+    translate: function (el) {
+      var d = dicts[current];
+      if (d && el) translateTree(el, d);
+    },
+    set: function (l) {
+      return setLanguage(l, true);
+    },
+    current: function () {
+      return current;
+    },
+  };
+})();
+
+</script> </head> <body class="site-body"> <aside class="site-rail" aria-label="Site navigation"> <a class="rail-identity" href="/"> <img class="rail-avatar" src="/assets/img/prof_pic_web.jpg" alt="Yuchen Hou" data-i18n-attr="alt:ui.name" width="40" height="40"> <span class="rail-id-text"> <span class="rail-name" data-i18n="ui.name">Yuchen Hou</span> <span class="rail-role" data-i18n="ui.role">M.Sc. ECE · NUS<br>Embodied AI · Robot learning</span> </span> </a> <button type="button" class="rail-collapse" title="Collapse sidebar (⌘B)" aria-expanded="true" aria-label="Toggle sidebar"> <i class="fa-solid fa-table-columns"></i> </button> <nav class="rail-group rail-nav"> <p class="rail-label" data-i18n="ui.navigate">Navigate</p> <ul> <li class=""> <a href="/"> <i class="fa-solid fa-house"></i><span data-i18n="ui.home">Home</span> </a> </li> <li class=""> <a href="/about/"> <i class="fa-solid fa-user"></i><span data-i18n="ui.about">About</span> </a> </li> <li class=""> <a href="/publications/"> <i class="fa-solid fa-book"></i><span data-i18n="ui.publications">Publications</span> </a> </li> <li class="active"> <a href="/projects/" aria-current="page"> <i class="fa-solid fa-diagram-project"></i><span data-i18n="ui.projects">Projects</span> </a> </li> <li class=""> <a href="/experience/"> <i class="fa-solid fa-file-lines"></i><span data-i18n="ui.experience">Experience</span> </a> </li> </ul> </nav> <div class="rail-group rail-links"> <p class="rail-label" data-i18n="ui.links">Links</p> <ul> <li> <a href="mailto:yuchenhou287@outlook.com" title="Email" data-i18n-attr="title:ui.email"> <i class="fa-solid fa-envelope"></i><span data-i18n="ui.email">Email</span> </a> </li> <li> <a href="https://github.com/YC11Hou" target="_blank" rel="noopener" title="GitHub"> <i class="fa-brands fa-github"></i><span>GitHub</span><i class="rail-ext fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> </a> </li> <li> <a href="https://www.linkedin.com/in/yuchen-hou-115025355" target="_blank" rel="noopener" title="LinkedIn"> <i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span><i class="rail-ext fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> </a> </li> <li> <a href="https://scholar.google.com/citations?user=4oFdrl8AAAAJ" target="_blank" rel="noopener" title="Google Scholar"> <i class="ai ai-google-scholar"></i><span>Google Scholar</span><i class="rail-ext fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> </a> </li> <li> <a href="/assets/pdf/CV_Yuchen_Hou.pdf" target="_blank" rel="noopener" title="CV (PDF)" data-i18n-attr="title:ui.cv"> <i class="fa-solid fa-file-arrow-down"></i><span><span data-i18n="ui.cv">CV</span> · PDF</span> </a> </li> </ul> </div> <div class="rail-foot"> <div class="rail-tools"> <button id="search-toggle" class="rail-tool rail-tool-search" title="Search (⌘K)" data-i18n-attr="title:ui.search" onclick="openSearchModal()"> <i class="fa-solid fa-magnifying-glass"></i><span data-i18n="ui.search">Search</span><kbd class="mono">⌘K</kbd> </button> <button id="light-toggle" class="rail-tool" title="Change theme" data-i18n-attr="title:ui.theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> <div class="lang-menu"> <button type="button" class="lang-btn rail-tool" aria-haspopup="listbox" aria-expanded="false" title="Language" data-i18n-attr="title:ui.language"> <i class="fa-solid fa-globe"></i><span class="mono lang-current">EN</span> </button> <ul class="lang-list" role="listbox" hidden> <li> <button type="button" role="option" data-lang="en" aria-selected="true" lang="en"> <span class="lang-code mono">EN</span>English </button> </li> <li> <button type="button" role="option" data-lang="zh" aria-selected="false" lang="zh"> <span class="lang-code mono">ZH</span>简体中文 </button> </li> <li> <button type="button" role="option" data-lang="fr" aria-selected="false" lang="fr"> <span class="lang-code mono">FR</span>Français </button> </li> <li> <button type="button" role="option" data-lang="de" aria-selected="false" lang="de"> <span class="lang-code mono">DE</span>Deutsch </button> </li> <li> <button type="button" role="option" data-lang="es" aria-selected="false" lang="es"> <span class="lang-code mono">ES</span>Español </button> </li> <li> <button type="button" role="option" data-lang="it" aria-selected="false" lang="it"> <span class="lang-code mono">IT</span>Italiano </button> </li> <li> <button type="button" role="option" data-lang="pt" aria-selected="false" lang="pt"> <span class="lang-code mono">PT</span>Português </button> </li> <li> <button type="button" role="option" data-lang="nl" aria-selected="false" lang="nl"> <span class="lang-code mono">NL</span>Nederlands </button> </li> <li> <button type="button" role="option" data-lang="pl" aria-selected="false" lang="pl"> <span class="lang-code mono">PL</span>Polski </button> </li> <li> <button type="button" role="option" data-lang="sv" aria-selected="false" lang="sv"> <span class="lang-code mono">SV</span>Svenska </button> </li> <li> <button type="button" role="option" data-lang="ru" aria-selected="false" lang="ru"> <span class="lang-code mono">RU</span>Русский </button> </li> </ul> </div> </div> <p class="rail-colophon"> <span data-i18n="ui.colophon">Singapore</span> · 2026 </p> </div> </aside> <header class="site-topbar"> <a class="topbar-name" href="/" data-i18n="ui.name">Yuchen Hou</a> <div class="topbar-tools"> <div class="lang-menu"> <button type="button" class="lang-btn topbar-tool" aria-haspopup="listbox" aria-expanded="false" title="Language" data-i18n-attr="title:ui.language"> <i class="fa-solid fa-globe"></i><span class="mono lang-current">EN</span> </button> <ul class="lang-list" role="listbox" hidden> <li> <button type="button" role="option" data-lang="en" aria-selected="true" lang="en"> <span class="lang-code mono">EN</span>English </button> </li> <li> <button type="button" role="option" data-lang="zh" aria-selected="false" lang="zh"> <span class="lang-code mono">ZH</span>简体中文 </button> </li> <li> <button type="button" role="option" data-lang="fr" aria-selected="false" lang="fr"> <span class="lang-code mono">FR</span>Français </button> </li> <li> <button type="button" role="option" data-lang="de" aria-selected="false" lang="de"> <span class="lang-code mono">DE</span>Deutsch </button> </li> <li> <button type="button" role="option" data-lang="es" aria-selected="false" lang="es"> <span class="lang-code mono">ES</span>Español </button> </li> <li> <button type="button" role="option" data-lang="it" aria-selected="false" lang="it"> <span class="lang-code mono">IT</span>Italiano </button> </li> <li> <button type="button" role="option" data-lang="pt" aria-selected="false" lang="pt"> <span class="lang-code mono">PT</span>Português </button> </li> <li> <button type="button" role="option" data-lang="nl" aria-selected="false" lang="nl"> <span class="lang-code mono">NL</span>Nederlands </button> </li> <li> <button type="button" role="option" data-lang="pl" aria-selected="false" lang="pl"> <span class="lang-code mono">PL</span>Polski </button> </li> <li> <button type="button" role="option" data-lang="sv" aria-selected="false" lang="sv"> <span class="lang-code mono">SV</span>Svenska </button> </li> <li> <button type="button" role="option" data-lang="ru" aria-selected="false" lang="ru"> <span class="lang-code mono">RU</span>Русский </button> </li> </ul> </div> <button class="topbar-tool" title="Search" data-i18n-attr="title:ui.search" onclick="openSearchModal()" aria-label="Search"> <i class="fa-solid fa-magnifying-glass"></i> </button> </div> </header> <main class="site-main" role="main"> <div class="site-sheet"> <div class="site-content"> <article class="page"> <header class="page-head"> <p class="eyebrow mono"> <span class="eyebrow-dates mono" data-start="2026-03-01" data-end="present" data-inline>Mar 2026 – Present</span> · <span data-i18n="proj.tenth_legion.meta">Claude Code · Python · macOS</span> </p> <h1 class="page-title">Tenth Legion: One Commander and the Agents It Leads</h1> <p class="page-desc" data-i18n="proj.tenth_legion.desc">You give the order. The legion gets it done. One commander on your Mac watches what comes in, plans the work, sends agents out, judges what they bring back and plans again, until the order is done or it needs you.</p> </header> <div class="prose" data-pagenav="h2" data-l10n="de:/assets/l10n/de/tenth-legion.html;es:/assets/l10n/es/tenth-legion.html;fr:/assets/l10n/fr/tenth-legion.html;it:/assets/l10n/it/tenth-legion.html;nl:/assets/l10n/nl/tenth-legion.html;pl:/assets/l10n/pl/tenth-legion.html;pt:/assets/l10n/pt/tenth-legion.html;ru:/assets/l10n/ru/tenth-legion.html;sv:/assets/l10n/sv/tenth-legion.html;zh:/assets/l10n/zh/tenth-legion.html"> <nav class="contrib"> <p>What I built · click a card to jump</p> <ol> <li><a href="#watch"><strong>It keeps watch</strong><span>Reads what comes in, speaks first</span></a></li> <li><a href="#command"><strong>It commands</strong><span>Sends agents out, judges, plans again</span></a></li> <li><a href="#learn"><strong>It learns your ways</strong><span>Every correction becomes a standing order</span></a></li> </ol> </nav> <h2 id="overview">Overview</h2> <p><strong>You give the order. The legion gets it done.</strong> Tenth Legion is one commander and the agents it leads. The commander is a service that stays on duty on a Mac. It watches what comes in, plans the work, sends the agents out, judges what they bring back, and plans again, until the order is done or it needs you. The commander and every agent are Claude Code sessions; the routing, checking, gates, scheduling and memory around them, and the apps, are what this project adds.</p> <figure class="fig"><div class="fig-scroll"> <svg class="fig-svg" viewbox="0 6.8 780 262.5" role="img" aria-label="An order goes to the commander, which sends out three agents at once, judges each result, sends one back, plans again and reports" xmlns="http://www.w3.org/2000/svg"> <defs><marker id="tenth_legion_team-ah" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="ah"></path></marker><marker id="tenth_legion_team-ahacc" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="ah k-acc"></path></marker><marker id="tenth_legion_team-ahblue" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="ah k-blue"></path></marker><marker id="tenth_legion_team-ahmut" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="ah k-mut"></path></marker></defs> <rect x="0.0" y="92.0" width="84.0" height="64.0" rx="5" class="box"></rect> <text x="42.0" y="128.2" class="t" text-anchor="middle">You</text> <rect x="136.0" y="86.0" width="146.0" height="76.0" rx="5" class="box k-acc"></rect> <text x="209.0" y="121.2" class="t" text-anchor="middle">Tenth Legion</text> <text x="209.0" y="135.6" class="m" text-anchor="middle">the commander</text> <path d="M87.0,116.0 L133.0,116.0" class="ln" marker-end="url(#tenth_legion_team-ah)"></path> <path d="M133.0,132.0 L87.0,132.0" class="ln" marker-end="url(#tenth_legion_team-ah)"></path> <text x="110.0" y="108.0" class="m" text-anchor="middle">order</text> <text x="110.0" y="148.0" class="m" text-anchor="middle">report</text> <text x="430.0" y="18.0" class="cap" text-anchor="middle">WORKING AT THE SAME TIME</text> <text x="700.0" y="18.0" class="cap" text-anchor="middle">JUDGED ON A CHECKLIST</text> <rect x="620.0" y="30.0" width="160.0" height="188.0" rx="5" class="box"></rect> <rect x="332.0" y="30.0" width="196.0" height="52.0" rx="5" class="box"></rect> <text x="430.0" y="53.2" class="t" text-anchor="middle">Website agent</text> <text x="430.0" y="67.6" class="m" text-anchor="middle">in the website folder</text> <path d="M285.0,124.0 L307.0,124.0 L307.0,56.0 L329.0,56.0" class="ln" marker-end="url(#tenth_legion_team-ah)"></path> <path d="M531.0,56.0 L617.0,56.0" class="ln" marker-end="url(#tenth_legion_team-ah)"></path> <text x="700.0" y="60.0" class="t" text-anchor="middle">Passed</text> <rect x="332.0" y="98.0" width="196.0" height="52.0" rx="5" class="box"></rect> <text x="430.0" y="121.2" class="t" text-anchor="middle">Research agent</text> <text x="430.0" y="135.6" class="m" text-anchor="middle">in the research folder</text> <path d="M285.0,124.0 L329.0,124.0" class="ln" marker-end="url(#tenth_legion_team-ah)"></path> <path d="M531.0,116.0 L617.0,116.0" class="ln" marker-end="url(#tenth_legion_team-ah)"></path> <text x="700.0" y="122.0" class="t" text-anchor="middle">Passed</text> <rect x="332.0" y="166.0" width="196.0" height="52.0" rx="5" class="box"></rect> <text x="430.0" y="189.2" class="t" text-anchor="middle">Budget agent</text> <text x="430.0" y="203.6" class="m" text-anchor="middle">in the budget folder</text> <path d="M285.0,124.0 L307.0,124.0 L307.0,192.0 L329.0,192.0" class="ln" marker-end="url(#tenth_legion_team-ah)"></path> <path d="M531.0,192.0 L617.0,192.0" class="ln" marker-end="url(#tenth_legion_team-ah)"></path> <text x="700.0" y="196.0" class="t" text-anchor="middle">Passed</text> <path d="M617.0,132.0 L531.0,132.0" class="ln k-acc" marker-end="url(#tenth_legion_team-ahacc)"></path> <text x="574.0" y="148.0" class="m acc" text-anchor="middle">sent back</text> <text x="700.0" y="137.0" class="m acc" text-anchor="middle">after one fix</text> <path d="M700.0,221.0 L700.0,244.0 L209.0,244.0 L209.0,165.0" class="ln" marker-end="url(#tenth_legion_team-ah)"></path> <text x="454.0" y="262.0" class="serif" text-anchor="middle">judges what comes back, then plans again</text> </svg> </div> <figcaption>One order, three agents at once. Each works in its own project folder; the commander judges each result against a checklist, sends back what falls short, plans again and reports.</figcaption></figure> <h2 id="watch">1. It keeps watch</h2> <p>The commander does not wait for a window to be opened. New mail, SMS and iMessages are read within about a minute. Newsletters, promotions and codes are dropped; for the rest you get the conclusion, the deadline in your own time zone, and the next step.</p> <p>A morning report says what is worth your time, what is due, and what the agents did overnight. Replies are written when you ask and go out only on your order.</p> <figure class="fig"> <img class="only-light" src="/assets/img/tenth-legion/watch-light.jpg" alt="A chat in which the commander opens with a morning report, an urgent mail and a finished task" loading="lazy"> <img class="only-dark" src="/assets/img/tenth-legion/watch-dark.jpg" alt="A chat in which the commander opens with a morning report, an urgent mail and a finished task" loading="lazy"> <figcaption>A day in one chat: the morning report, a mail that cannot wait, and a finished task, each opened by the commander. Real interface, demo data.</figcaption> </figure> <h2 id="command">2. It commands</h2> <p>An order becomes an acceptance checklist before the work starts. Each agent runs in the project folder it belongs to, under that folder’s own instructions, and unrelated jobs run at the same time. Results are judged on evidence: files, command output, screenshots that show the finished state. What falls short goes back with the gaps named. After four plans without progress the commander stops and tells you what it tried.</p> <p>Memory, swap and load decide how many agents run at once, so the Mac stays yours to use. Sending, cancelling, declining and force-pushing stop at a gate that checks you gave the order.</p> <figure class="fig"> <img class="only-light" src="/assets/img/tenth-legion/command-light.jpg" alt="One message becomes two jobs in two projects, with a panel listing every agent" loading="lazy"> <img class="only-dark" src="/assets/img/tenth-legion/command-dark.jpg" alt="One message becomes two jobs in two projects, with a panel listing every agent" loading="lazy"> <figcaption>One message becomes two jobs in two projects. The panel shows every agent, its checklist and what waits for you. Real interface, demo data.</figcaption> </figure> <h2 id="learn">3. It learns your ways</h2> <p>Say a correction once. It is kept, dated, and followed by the commander and every agent from then on, and you can read, edit and retire each one. The agents work in the projects you already have, with the apps and MCP servers you already use. Orders come from a web page, an iPhone app, a Mac app, Discord, Telegram or voice, in one conversation with one memory.</p> <figure class="fig"> <img class="only-light" src="/assets/img/tenth-legion/learn-light.jpg" alt="Standing orders learned from corrections, each with its date and scope" loading="lazy"> <img class="only-dark" src="/assets/img/tenth-legion/learn-dark.jpg" alt="Standing orders learned from corrections, each with its date and scope" loading="lazy"> <figcaption>Standing orders learned from corrections, each with its date and where it applies. Real interface, demo data.</figcaption> </figure> </div> <div class="likes-row" data-like-id="proj:tenth_legion"></div> </article> </div> <footer class="site-footer" role="contentinfo"> <span class="mono">© 2026 <span data-i18n="ui.name">Yuchen Hou</span> </span> <span class="mono" data-i18n="ui.footer">Embodied AI · Robot learning · Singapore</span> </footer> </div> </main> <div id="mobile-bottom-nav" class="mobile-bottom-nav"> <nav class="mobile-bottom-nav-bar" role="navigation" aria-label="Mobile navigation"> <div class="mobile-nav-glass-indicator" aria-hidden="true"></div> <a href="/" class="mobile-bottom-nav-item mobile-nav-home "> <i class="fa-solid fa-house"></i> <span data-i18n="ui.home">Home</span> </a> <a href="/about/" class="mobile-bottom-nav-item "> <i class="fa-solid fa-user"></i> <span data-i18n="ui.about">About</span> </a> <a href="/publications/" class="mobile-bottom-nav-item "> <i class="fa-solid fa-book"></i> <span data-i18n="ui.publications">Publications</span> </a> <a href="/projects/" class="mobile-bottom-nav-item active"> <i class="fa-solid fa-diagram-project"></i> <span data-i18n="ui.projects">Projects</span> </a> <a href="/experience/" class="mobile-bottom-nav-item "> <i class="fa-solid fa-file-lines"></i> <span data-i18n="ui.experience">Experience</span> </a> <div class="mobile-bottom-nav-divider"></div> <button class="mobile-bottom-nav-item mobile-bottom-nav-theme-btn" id="mobile-theme-toggle" title="Change theme" onclick="document.getElementById('light-toggle').click()"> <i class="fa-solid fa-circle-half-stroke"></i> <span data-i18n="ui.theme">Theme</span> </button> </nav> </div> <script>
+  // Liquid glass dock — drag-to-select.
+  //
+  // The resting pill is pure CSS (`.mobile-bottom-nav-item.active::before`), so
+  // nothing is measured or animated on page load: the pill is simply there.
+  // Pressing and sliding on the dock lifts a floating glass blob that follows the
+  // finger; on release it snaps to the nearest tab and navigates. The landing
+  // page then paints its own resting pill in place — no cross-page animation.
+  (function () {
+    var bar = document.querySelector('.mobile-bottom-nav-bar');
+    if (!bar) return;
+    var glass = bar.querySelector('.mobile-nav-glass-indicator');
+    var links = Array.prototype.slice.call(bar.querySelectorAll('a.mobile-bottom-nav-item'));
+    var active = bar.querySelector('a.mobile-bottom-nav-item.active');
+    if (!glass || !links.length) return;
+    var activeIndex = links.indexOf(active);
+
+    var dragging = false;
+    var moved = false;
+    var suppressClick = false;
+    var pointerId = null;
+    var startX = 0;
+    var lastX = 0;
+    var barRect = null;
+    var rects = null;
+    var rafPending = false;
+
+    function centers() {
+      return rects.map(function (r) {
+        return r.left + r.width / 2;
+      });
+    }
+
+    function nearestIndex(cx) {
+      var cs = centers();
+      var best = 0;
+      var bd = Infinity;
+      for (var i = 0; i < cs.length; i++) {
+        var d = Math.abs(cs[i] - cx);
+        if (d < bd) {
+          bd = d;
+          best = i;
+        }
+      }
+      return best;
+    }
+
+    function setGlass(cx, width, animate) {
+      glass.style.transition = animate ? 'transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), width 0.26s cubic-bezier(0.32, 0.72, 0, 1)' : 'none';
+      glass.style.width = width + 'px';
+      glass.style.transform = 'translateX(' + (cx - barRect.left - width / 2) + 'px)';
+    }
+
+    function followFinger(clientX) {
+      var cs = centers();
+      var cx = Math.min(Math.max(clientX, cs[0]), cs[cs.length - 1]);
+      var i = nearestIndex(cx);
+      // Stretch the glass a little when travelling fast between tabs
+      var stretch = 1 + Math.min(Math.abs(clientX - lastX) / 120, 0.18);
+      setGlass(cx, rects[i].width * stretch, false);
+      links.forEach(function (el, j) {
+        el.classList.toggle('drag-hover', j === i);
+      });
+      return i;
+    }
+
+    function liftGlass(fromIndex) {
+      var r = rects[fromIndex];
+      bar.classList.add('dragging');
+      glass.style.opacity = '1';
+      setGlass(r.left + r.width / 2, r.width, false);
+      // force a style flush so the swell animates from the resting size
+      void glass.offsetWidth;
+      glass.classList.add('lifted');
+    }
+
+    function dropGlass() {
+      bar.classList.remove('dragging');
+      glass.classList.remove('lifted');
+      glass.style.opacity = '0';
+      links.forEach(function (el) {
+        el.classList.remove('drag-hover');
+      });
+    }
+
+    function beginDrag(clientX, id) {
+      dragging = true;
+      moved = false;
+      suppressClick = false;
+      pointerId = id;
+      startX = clientX;
+      lastX = clientX;
+      barRect = bar.getBoundingClientRect();
+      rects = links.map(function (el) {
+        return el.getBoundingClientRect();
+      });
+    }
+
+    function moveDrag(clientX) {
+      if (!dragging) return;
+      if (!moved && Math.abs(clientX - startX) < 6) return;
+      if (!moved) {
+        moved = true;
+        liftGlass(activeIndex >= 0 ? activeIndex : 0);
+      }
+      var x = clientX;
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(function () {
+          rafPending = false;
+          if (dragging) {
+            followFinger(x);
+            lastX = x;
+          }
+        });
+      }
+      lastX = clientX;
+    }
+
+    function endDrag(clientX) {
+      if (!dragging) return;
+      dragging = false;
+      pointerId = null;
+      if (!moved) return; // plain tap — the link's own click handles it
+      suppressClick = true;
+      setTimeout(function () {
+        suppressClick = false;
+      }, 400);
+      var i = followFinger(clientX);
+      var r = rects[i];
+      glass.classList.remove('lifted');
+      setGlass(r.left + r.width / 2, r.width, true); // settle onto the chosen tab
+      if (i === activeIndex) {
+        setTimeout(dropGlass, 260);
+        return;
+      }
+      var href = links[i].getAttribute('href');
+      setTimeout(function () {
+        window.location.href = href;
+      }, 200); // let the settle read before the page turns
+    }
+
+    function cancelDrag() {
+      if (!dragging) return;
+      dragging = false;
+      pointerId = null;
+      dropGlass();
+    }
+
+    // Links are natively draggable — that would hijack the pointer stream
+    bar.addEventListener('dragstart', function (e) {
+      e.preventDefault();
+    });
+
+    links.forEach(function (item) {
+      item.addEventListener('click', function (e) {
+        if (suppressClick) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      });
+    });
+
+    if (window.PointerEvent) {
+      bar.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('.mobile-bottom-nav-theme-btn')) return;
+        if (dragging) return;
+        beginDrag(e.clientX, e.pointerId);
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!dragging || e.pointerId !== pointerId) return;
+        moveDrag(e.clientX);
+      });
+      window.addEventListener('pointerup', function (e) {
+        if (!dragging || e.pointerId !== pointerId) return;
+        endDrag(e.clientX);
+      });
+      window.addEventListener('pointercancel', function (e) {
+        if (!dragging || e.pointerId !== pointerId) return;
+        if (moved) {
+          endDrag(lastX);
+        } else {
+          cancelDrag();
+        }
+      });
+    } else {
+      bar.addEventListener('touchstart', function (e) {
+        if (e.target.closest('.mobile-bottom-nav-theme-btn')) return;
+        beginDrag(e.touches[0].clientX, 't');
+      });
+      window.addEventListener(
+        'touchmove',
+        function (e) {
+          if (!dragging) return;
+          moveDrag(e.touches[0].clientX);
+        },
+        { passive: false }
+      );
+      window.addEventListener('touchend', function () {
+        if (!dragging) return;
+        endDrag(lastX);
+      });
+    }
+
+    // While a drag is active, own the touch gesture so iOS never turns it into
+    // a scroll, text selection, or link preview.
+    bar.addEventListener(
+      'touchmove',
+      function (e) {
+        if (dragging) e.preventDefault();
+      },
+      { passive: false }
+    );
+  })();
+</script> <script src="/assets/libs/jquery/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> <script src="/assets/js/bootstrap.bundle.min.js"></script> <script src="/assets/libs/mdb/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script> <script defer src="/assets/libs/medium_zoom/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/js/zoom.js?v=85ddb88934d28b74e78031fd54cf8308"></script> <script src="/assets/js/no_defer.js?v=2781658a0a2b13ed609542042a859126"></script> <script defer src="/assets/js/common.js?v=c15de51d4bb57887caa2c21988d97279"></script> <script defer src="/assets/js/pagenav.js?v=954be18d3d01a05ef67dae986ff77b2c"></script> <script defer src="/assets/js/likes.js?v=2f79511e4fe02f90b9c8e82cbd3f1c3e"></script> <script defer src="/assets/js/scholar.js?v=6033df4d67cd82b48b3770a9a8b81bab"></script> <script defer src="/assets/js/video.js?v=bced4427f4eec3e09eb632d71168b27f"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=d9f17b6adc2311cbabd747f4538bb15f"></script> <script defer type="text/javascript" id="MathJax-script" src="/assets/libs/mathjax/tex-mml-chtml.js" crossorigin="anonymous"></script> <script src="/assets/js/mathjax-setup.js?v=bb550e4772ca9fa8304dde59dcb76192"></script> <script defer src="/assets/libs/polyfill/polyfill.min.js" crossorigin="anonymous"></script> <script src="/assets/js/vanilla-back-to-top.min.js?v=f40d453793ff4f64e238e420181a1d17"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/js/search/ninja-keys.min.js?v=a3446f084dcaecc5f75aa1757d087dcf"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/js/search-setup.js?v=6c304f7b1992d4b60f7a07956e52f04a"></script> <script src="/assets/js/search-data.js"></script> <script src="/assets/js/shortcut-key.js?v=ccc841c459bfc0e64c1c2b5acd10df02"></script> </body> </html>
