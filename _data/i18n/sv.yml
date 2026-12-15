@@ -95,7 +95,17 @@ projects:
 proj:
   tenth_legion:
     meta: "Claude Code · Python · macOS"
-    desc: "Du ger ordern, legionen får den utförd. Tenth Legion är ett team av AI-agenter som bor på din Mac och leds av en enda befälhavare, och det är bara den du talar med. Säg ungefär vad du vill. Den hittar rätt projekt, instruerar agenterna, sätter flera i arbete samtidigt, följer dem hela vägen och kallar jobbet klart först när resultatet klarar kontrollerna. När du inget säger går den ändå igenom dina meddelanden och använder ledig tid till arbete som är värt att göra. Med minne och självutveckling känner den dig bättre ju mer du använder den."
+    desc: "Du ger ordern, legionen får den utförd. Tenth Legion är ett team av AI-agenter som bor på din Mac och leds av en enda befälhavare, och det är bara den du talar med."
+    points:
+      p1:
+        t: "Den för befälet."
+        d: "Säg ungefär vad du vill. Den hittar rätt projekt, instruerar agenterna, sätter flera i arbete samtidigt, följer dem hela vägen och kallar jobbet klart först när resultatet klarar kontrollerna."
+      p2:
+        t: "Den tar initiativet."
+        d: "När du inget säger går den ändå igenom dina meddelanden och använder ledig tid till arbete som är värt att göra."
+      p3:
+        t: "Den lär sig hur du arbetar."
+        d: "Den har ett minne och utvecklar sig själv."
     cover_alt: "Omslag för Tenth Legion: du ger ordern, legionen får den utförd. Apparna för Mac och iPhone, med ikoner för iPhone, Mac, webb, röst, Discord och Telegram"
   honor:
     meta: Honor Device Co., Ltd. · Sommarpraktik

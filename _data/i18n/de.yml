@@ -95,7 +95,17 @@ projects:
 proj:
   tenth_legion:
     meta: "Claude Code · Python · macOS"
-    desc: "Du gibst den Befehl, die Legion führt ihn aus. Tenth Legion ist ein Team von KI-Agenten, das auf deinem Mac lebt, geführt von einem Kommandanten, und nur mit ihm sprichst du. Sag ungefähr, was du willst. Er findet das richtige Projekt, weist die Agenten ein, lässt mehrere gleichzeitig arbeiten, begleitet sie bis zum Ende und erklärt die Arbeit erst für erledigt, wenn das Ergebnis seine Prüfungen besteht. Wenn du nichts sagst, sieht er trotzdem deine Nachrichten durch und nutzt freie Zeit für Arbeit, die sich lohnt. Mit Gedächtnis und Selbstentwicklung kennt er dich umso besser, je mehr du ihn nutzt."
+    desc: "Du gibst den Befehl, die Legion führt ihn aus. Tenth Legion ist ein Team von KI-Agenten, das auf deinem Mac lebt, geführt von einem Kommandanten, und nur mit ihm sprichst du."
+    points:
+      p1:
+        t: "Er führt."
+        d: "Sag ungefähr, was du willst. Er findet das richtige Projekt, weist die Agenten ein, lässt mehrere gleichzeitig arbeiten, begleitet sie bis zum Ende und erklärt die Arbeit erst für erledigt, wenn das Ergebnis seine Prüfungen besteht."
+      p2:
+        t: "Er ergreift die Initiative."
+        d: "Wenn du nichts sagst, sieht er trotzdem deine Nachrichten durch und nutzt freie Zeit für Arbeit, die sich lohnt."
+      p3:
+        t: "Er lernt, wie du arbeitest."
+        d: "Er hat ein Gedächtnis und entwickelt sich selbst weiter."
     cover_alt: "Titelbild von Tenth Legion: Du gibst den Befehl, die Legion führt ihn aus. Die Mac- und iPhone-App, mit Symbolen für iPhone, Mac, Web, Sprache, Discord und Telegram"
   honor:
     meta: Honor Device Co., Ltd. · Sommerpraktikum

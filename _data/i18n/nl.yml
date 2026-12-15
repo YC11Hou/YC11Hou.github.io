@@ -95,7 +95,17 @@ projects:
 proj:
   tenth_legion:
     meta: "Claude Code · Python · macOS"
-    desc: "Jij geeft het bevel, het legioen voert het uit. Tenth Legion is een team van AI-agents dat op je Mac leeft, geleid door één commandant, en alleen met hem praat je. Zeg ongeveer wat je wilt. Hij vindt het juiste project, geeft de agents hun instructies, zet er meerdere tegelijk aan het werk, volgt ze tot het eind en noemt het werk pas klaar als het resultaat zijn controles doorstaat. Als je niets zegt, bekijkt hij toch je berichten en gebruikt hij vrije tijd voor werk dat de moeite waard is. Met geheugen en zelfontwikkeling kent hij je beter naarmate je hem meer gebruikt."
+    desc: "Jij geeft het bevel, het legioen voert het uit. Tenth Legion is een team van AI-agents dat op je Mac leeft, geleid door één commandant, en alleen met hem praat je."
+    points:
+      p1:
+        t: "Hij voert het bevel."
+        d: "Zeg ongeveer wat je wilt. Hij vindt het juiste project, geeft de agents hun instructies, zet er meerdere tegelijk aan het werk, volgt ze tot het eind en noemt het werk pas klaar als het resultaat zijn controles doorstaat."
+      p2:
+        t: "Hij neemt het initiatief."
+        d: "Als je niets zegt, bekijkt hij toch je berichten en gebruikt hij vrije tijd voor werk dat de moeite waard is."
+      p3:
+        t: "Hij leert hoe jij werkt."
+        d: "Hij heeft een geheugen en ontwikkelt zichzelf."
     cover_alt: "Omslag van Tenth Legion: jij geeft het bevel, het legioen voert het uit. De Mac- en iPhone-app, met pictogrammen voor iPhone, Mac, web, spraak, Discord en Telegram"
   honor:
     meta: Honor Device Co., Ltd. · Zomerstage

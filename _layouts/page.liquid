@@ -38,6 +38,15 @@ layout: default
       {% if page.description %}
         <p class="page-desc" data-i18n="proj.{{ page.i18n_key }}.desc">{{ page.description }}</p>
       {% endif %}
+      {% assign points = site.data.i18n.en.proj[page.i18n_key].points %}
+      {% if points %}
+        <ol class="page-desc page-points">
+          {% for pt in points %}
+            {% assign pt_key = 'proj.' | append: page.i18n_key | append: '.points.' | append: pt[0] %}
+            <li><strong data-i18n="{{ pt_key }}.t">{{ pt[1].t }}</strong> <span data-i18n="{{ pt_key }}.d">{{ pt[1].d }}</span></li>
+          {% endfor %}
+        </ol>
+      {% endif %}
     {% else %}
       {% if page.eyebrow %}
         <p class="eyebrow mono">{{ page.eyebrow }}</p>

@@ -95,7 +95,17 @@ projects:
 proj:
   tenth_legion:
     meta: "Claude Code · Python · macOS"
-    desc: "你下命令，军团把它办成。Tenth Legion 是常驻在你 Mac 上的一支 AI agent 团队，由一位指挥官带领，你只需要和它说话。大致说清想要什么，它就找到对应的项目，把任务交代清楚，派多个 agent 同时去做，一路跟进，验收合格才算完成。你没开口的时候，它也会主动查看各处消息，空闲时自己找有价值的事去做。它有记忆，也会自进化，越用越懂你。"
+    desc: "你下命令，军团把它办成。Tenth Legion 是常驻在你 Mac 上的一支 AI agent 团队，由一位指挥官带领，你只需要和它说话。"
+    points:
+      p1:
+        t: "指挥："
+        d: "大致说清想要什么，它就找到对应的项目，把任务交代清楚，派多个 agent 同时去做，一路跟进，验收合格才算完成。"
+      p2:
+        t: "主动："
+        d: "你没开口的时候，它也会查看各处消息，空闲时自己找有价值的事去做。"
+      p3:
+        t: "越用越懂你："
+        d: "它有记忆，也会自进化。"
     cover_alt: "Tenth Legion 封面：你下命令，军团把它办成。Mac 和 iPhone 界面，以及 iPhone、Mac、网页、语音、Discord、Telegram 六个入口图标"
   honor:
     meta: 荣耀 · 暑期实习

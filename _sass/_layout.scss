@@ -615,6 +615,18 @@ html[data-rail="collapsed"] {
   text-wrap: balance;
 }
 
+.page-points {
+  padding-left: 1.4em;
+
+  li + li {
+    margin-top: 0.4rem;
+  }
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+
 .page-cover {
   display: block;
   width: 100%;

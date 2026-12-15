@@ -95,7 +95,17 @@ projects:
 proj:
   tenth_legion:
     meta: "Claude Code · Python · macOS"
-    desc: "Vous donnez l'ordre, la légion l'exécute. Tenth Legion est une équipe d'agents IA installée sur votre Mac, menée par un seul commandant, et c'est à lui seul que vous parlez. Dites en gros ce que vous voulez. Il trouve le bon projet, donne leurs consignes aux agents, en met plusieurs au travail à la fois, les suit jusqu'au bout et ne déclare le travail terminé que lorsque le résultat passe ses contrôles. Quand vous ne dites rien, il consulte quand même vos messages et consacre son temps libre à un travail utile. Avec sa mémoire et son auto-évolution, il vous connaît mieux à mesure que vous l'utilisez."
+    desc: "Vous donnez l'ordre, la légion l'exécute. Tenth Legion est une équipe d'agents IA installée sur votre Mac, menée par un seul commandant, et c'est à lui seul que vous parlez."
+    points:
+      p1:
+        t: "Il commande."
+        d: "Dites en gros ce que vous voulez. Il trouve le bon projet, donne leurs consignes aux agents, en met plusieurs au travail à la fois, les suit jusqu'au bout et ne déclare le travail terminé que lorsque le résultat passe ses contrôles."
+      p2:
+        t: "Il prend l'initiative."
+        d: "Quand vous ne dites rien, il consulte quand même vos messages et consacre son temps libre à un travail utile."
+      p3:
+        t: "Il apprend votre façon de travailler."
+        d: "Il a une mémoire et il évolue de lui-même."
     cover_alt: "Couverture de Tenth Legion : vous donnez l'ordre, la légion l'exécute. Ses apps Mac et iPhone, avec les icônes iPhone, Mac, web, voix, Discord et Telegram"
   honor:
     meta: Honor Device Co., Ltd. · Stage d'été
