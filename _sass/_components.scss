@@ -186,15 +186,20 @@ html[data-theme="dark"] .home-banner img {
 // News list
 // ---------------------------------------------------------------------------
 
-.news-list {
+.news-list,
+.prose .news-list {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.news-list {
 
   li {
     display: grid;
     grid-template-columns: 7.5rem minmax(0, 1fr);
     gap: 0 1.6rem;
+    align-items: baseline;
     padding: 0.85rem 0;
     border-top: 1px solid var(--rule);
 
@@ -209,11 +214,11 @@ html[data-theme="dark"] .home-banner img {
     letter-spacing: 0;
     text-transform: none;
     color: var(--muted);
-    padding-top: 0.25rem;
     white-space: nowrap;
   }
 
   .news-body {
+    font-family: var(--font-body);
     font-size: 0.95rem;
     line-height: 1.6;
     color: var(--ink-2);
@@ -610,6 +615,15 @@ html[data-theme="dark"] .home-banner img {
     background: var(--row-hover);
   }
 
+  // A lone image keeps its own proportions: no grey box around a wide strip
+  > div:only-child:has(> img) {
+    aspect-ratio: auto;
+
+    > img {
+      height: auto;
+    }
+  }
+
   video,
   img {
     display: block;
@@ -662,11 +676,13 @@ html[data-theme="dark"] .home-banner img {
   }
 }
 
+// Same voice as .fig figcaption
 .caption {
-  font-size: 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.55;
   margin-top: 0.75rem;
   margin-bottom: 1.5rem;
-  text-align: center;
   color: var(--muted);
 }
 
@@ -705,10 +721,6 @@ html[data-theme="dark"] .home-banner img {
     grid-column: 1 / -1;
     padding-top: 0;
     line-height: 1.4;
-
-    br {
-      display: none;
-    }
   }
 
   .xp-logo {
@@ -1000,10 +1012,22 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-// Dates and meta sit in the same head line; a middle dot separates them
+// Dates and meta sit in the same head line; a middle dot separates them. It hangs in
+// the gap, so when the meta wraps to a new line the clip hides it.
+.proj-head {
+  overflow-x: clip;
+}
+
+.proj-head .proj-meta[data-i18n],
+.proj-head .work-meta[data-i18n] {
+  position: relative;
+}
+
 .proj-head .proj-meta[data-i18n]::before,
 .proj-head .work-meta[data-i18n]::before {
-  content: "· ";
+  content: "·";
+  position: absolute;
+  left: -0.47rem;
   color: var(--muted);
 }
 

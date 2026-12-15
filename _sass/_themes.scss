@@ -17,11 +17,12 @@
   --surface: #fffdf9;
   --ink: #17161a;
   --ink-2: #45434c;
-  --muted: #7b7884;
+  --muted: #686571; // 4.5:1 or better on every light surface
   --rule: #ddd8cc;
   --rule-strong: #c6c0b2;
   --accent: #b5461f;
   --accent-ink: #8f3616;
+  --on-accent: #ffffff; // text on an accent fill
   --accent-soft: rgba(181, 70, 31, 0.1);
   --logo-well: #ffffff;
   --shadow: 0 1px 2px rgba(23, 22, 26, 0.04), 0 10px 30px rgba(23, 22, 26, 0.06);
@@ -127,6 +128,7 @@ html[data-theme="dark"] {
   --rule-strong: #3b3b44;
   --accent: #e8794a;
   --accent-ink: #f09a74;
+  --on-accent: #131316;
   --accent-soft: rgba(232, 121, 74, 0.14);
   --logo-well: #f4f1ea;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
