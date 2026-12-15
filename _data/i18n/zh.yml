@@ -93,7 +93,7 @@ projects:
 proj:
   tenth_legion:
     meta: "Claude Code · Python · macOS"
-    desc: "你下命令，军团把它办成。一位指挥官常驻在你的 Mac 上，留意进来的消息，规划工作，派出 agent，评判带回的结果，再重新规划，直到命令完成，或需要你出面。"
+    desc: "你下命令，军团把它办成。Tenth Legion 是一支常驻在你 Mac 上的 AI agent 团队：你说一句话，主 agent 就把事情拆开，派几个 agent 同时去做。它会盯到底：逐条检查结果，没做好就打回重做；有要紧的消息会主动告诉你；你纠正过一次，以后都照做。"
   honor:
     meta: 荣耀 · 暑期实习
     desc: 荣耀 VLA 算法工程师实习。为荣耀自研 人形机器人搭建人在回路的 真机 SFT / RL 流水线——平滑的遥操作接管、由干预驱动的数据流水线，以及分布式 Actor–Learner–Robot 学习闭环。

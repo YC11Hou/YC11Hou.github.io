@@ -2,7 +2,7 @@
 lang: pt
 project: tenth-legion
 title: "Tenth Legion: um comandante e os agentes que lidera"
-source_hash: f130f4379b53
+source_hash: 628f90f49109
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -18,7 +18,7 @@ source_hash: f130f4379b53
 
 ## Visão geral
 
-**You give the order. The legion gets it done.** Tenth Legion é um comandante e os agentes que lidera. O comandante é um serviço sempre de serviço num Mac. Observa o que chega, planeia o trabalho, envia os agentes, avalia o que trazem e volta a planear, até a ordem estar cumprida ou precisar de si. O comandante e cada agente são sessões do Claude Code; o encaminhamento, a verificação, os controlos, o escalonamento e a memória à sua volta, bem como as apps, são o que este projeto acrescenta.
+Cada agente é uma sessão do Claude Code. Distribuir o trabalho, verificá-lo, travar ações arriscadas, o escalonamento, a memória e as apps são o que este projeto acrescenta.
 
 {% include svg_figure.liquid name="tenth_legion_team" caption="Uma ordem, três agentes ao mesmo tempo. Cada um trabalha na sua própria pasta de projeto; o comandante avalia cada resultado com uma lista de verificação, devolve o que fica aquém, replaneia e reporta." %}
 

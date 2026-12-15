@@ -93,7 +93,7 @@ projects:
 proj:
   tenth_legion:
     meta: "Claude Code · Python · macOS"
-    desc: "Du gibst den Befehl, die Legion führt ihn aus. Ein Kommandant auf deinem Mac beobachtet, was eingeht, plant die Arbeit, schickt Agenten los, beurteilt ihre Ergebnisse und plant neu, bis der Befehl erledigt ist oder er dich braucht."
+    desc: "Du gibst den Befehl, die Legion führt ihn aus. Tenth Legion ist ein Team von KI-Agenten, das auf deinem Mac zu Hause ist. Sag in einer Nachricht, was du brauchst: Der leitende Agent teilt die Arbeit auf und setzt mehrere Agenten gleichzeitig daran. Es bleibt dran: Jedes Ergebnis wird geprüft und zurückgeschickt, wenn es nicht genügt, dringende Nachrichten erreichen dich ungefragt, und was du einmal korrigierst, gilt auf Dauer."
   honor:
     meta: Honor Device Co., Ltd. · Sommerpraktikum
     desc: VLA-Algorithmus-Ingenieur (Praktikant) bei Honor. Aufbau einer Real-Robot-SFT-/RL-Pipeline mit Mensch in der Schleife für den humanoiden Roboter von Honor — nahtlose Teleoperator-Übernahme, interventionsgetriebene Datenpipeline und eine verteilte Actor–Learner–Roboter-Lernschleife.

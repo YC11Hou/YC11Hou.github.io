@@ -2,7 +2,7 @@
 lang: nl
 project: tenth-legion
 title: "Tenth Legion: één commandant en de agents die hij leidt"
-source_hash: f130f4379b53
+source_hash: 628f90f49109
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -18,7 +18,7 @@ source_hash: f130f4379b53
 
 ## Overzicht
 
-**You give the order. The legion gets it done.** Tenth Legion is één commandant en de agents die hij leidt. De commandant is een dienst die altijd paraat staat op een Mac. Hij let op wat er binnenkomt, plant het werk, stuurt de agents op pad, beoordeelt wat ze terugbrengen en plant opnieuw, tot het bevel is uitgevoerd of hij jou nodig heeft. De commandant en elke agent zijn Claude Code-sessies; de routering, controle, poorten, planning en het geheugen eromheen, en de apps, zijn wat dit project toevoegt.
+Elke agent is een Claude Code-sessie. Het werk verdelen, controleren, riskante acties tegenhouden, de planning, het geheugen en de apps zijn wat dit project toevoegt.
 
 {% include svg_figure.liquid name="tenth_legion_team" caption="Eén bevel, drie agents tegelijk. Elk werkt in zijn eigen projectmap; de commandant beoordeelt elk resultaat aan de hand van een checklist, stuurt terug wat tekortschiet, plant opnieuw en rapporteert." %}
 

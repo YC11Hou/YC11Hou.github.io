@@ -2,7 +2,7 @@
 lang: zh
 project: tenth-legion
 title: "Tenth Legion：一位指挥官和它率领的 agent"
-source_hash: f130f4379b53
+source_hash: 628f90f49109
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -18,7 +18,7 @@ source_hash: f130f4379b53
 
 ## 概述
 
-**You give the order. The legion gets it done.** Tenth Legion 是一位指挥官和它率领的 agent。指挥官是常驻在 Mac 上的服务：留意进来的消息，规划工作，派出 agent，评判带回的结果，再重新规划，直到命令完成，或需要你出面。指挥官和每个 agent 都是 Claude Code 会话；围绕它们的路由、核验、闸门、调度和记忆，以及各端 App，是这个项目所做的部分。
+每个 agent 都是一个 Claude Code 会话；派活、检查、拦截、调度、记忆和各端 App 是这个项目自己做的部分。
 
 {% include svg_figure.liquid name="tenth_legion_team" caption="一条命令，三个 agent 同时出动。每个 agent 在自己的项目文件夹里工作；指挥官对照清单评判每份结果，不达标的打回，再规划，最后汇报。" %}
 

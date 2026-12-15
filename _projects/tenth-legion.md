@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Tenth Legion: One Commander and the Agents It Leads"
-description: You give the order. The legion gets it done. One commander on your Mac watches what comes in, plans the work, sends agents out, judges what they bring back and plans again, until the order is done or it needs you.
+description: "You give the order. The legion gets it done. Tenth Legion is a team of AI agents that lives on your Mac. Say what you need in one message, and the lead agent splits up the work and puts several agents on it at once. It follows through: every result is checked and sent back if it falls short, urgent messages reach you without asking, and a correction made once is kept for good."
 img: assets/img/tenth-legion/poster.jpg
 importance: 5
 category: side
@@ -25,7 +25,7 @@ meta: Claude Code · Python · macOS
 
 ## Overview
 
-**You give the order. The legion gets it done.** Tenth Legion is one commander and the agents it leads. The commander is a service that stays on duty on a Mac. It watches what comes in, plans the work, sends the agents out, judges what they bring back, and plans again, until the order is done or it needs you. The commander and every agent are Claude Code sessions; the routing, checking, gates, scheduling and memory around them, and the apps, are what this project adds.
+Every agent is a Claude Code session. Handing out the work, checking it, stopping risky actions, scheduling, memory and the apps are what this project adds.
 
 {% include svg_figure.liquid name="tenth_legion_team" caption="One order, three agents at once. Each works in its own project folder; the commander judges each result against a checklist, sends back what falls short, plans again and reports." %}
 

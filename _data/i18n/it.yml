@@ -93,7 +93,7 @@ projects:
 proj:
   tenth_legion:
     meta: "Claude Code · Python · macOS"
-    desc: "Tu dai l'ordine, la legione lo porta a termine. Un comandante sul tuo Mac osserva ciò che arriva, pianifica il lavoro, invia gli agenti, giudica ciò che riportano e ripianifica, finché l'ordine è compiuto o ha bisogno di te."
+    desc: "Tu dai l'ordine, la legione lo porta a termine. Tenth Legion è una squadra di agenti IA che vive sul tuo Mac. Di' cosa ti serve in un messaggio: l'agente principale divide il lavoro e ci mette più agenti insieme. Va fino in fondo: ogni risultato viene controllato e rimandato indietro se non basta, i messaggi urgenti ti arrivano senza chiedere, e una correzione fatta una volta resta per sempre."
   honor:
     meta: Honor Device Co., Ltd. · Stage estivo
     desc: Stagista ingegnere di algoritmi VLA presso Honor. Realizzazione di una pipeline real-robot SFT / RL con l'umano nel ciclo per il robot umanoide di Honor — presa di controllo fluida del teleoperatore, pipeline dei dati guidata dagli interventi e ciclo di apprendimento distribuito Actor–Learner–Robot.

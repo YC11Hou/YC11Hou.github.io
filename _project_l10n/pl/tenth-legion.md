@@ -2,7 +2,7 @@
 lang: pl
 project: tenth-legion
 title: "Tenth Legion: jeden dowódca i agenci, którymi kieruje"
-source_hash: f130f4379b53
+source_hash: 628f90f49109
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -18,7 +18,7 @@ source_hash: f130f4379b53
 
 ## Przegląd
 
-**You give the order. The legion gets it done.** Tenth Legion to jeden dowódca i agenci, którymi kieruje. Dowódca to usługa pełniąca stały dyżur na Macu. Obserwuje, co przychodzi, planuje pracę, wysyła agentów, ocenia to, co przynoszą, i planuje ponownie, aż rozkaz zostanie wykonany albo będzie Cię potrzebował. Dowódca i każdy agent to sesje Claude Code; trasowanie, sprawdzanie, bramki, harmonogram i pamięć wokół nich oraz aplikacje to wkład tego projektu.
+Każdy agent to sesja Claude Code. Rozdzielanie pracy, jej sprawdzanie, zatrzymywanie ryzykownych działań, harmonogram, pamięć i aplikacje to wkład tego projektu.
 
 {% include svg_figure.liquid name="tenth_legion_team" caption="Jeden rozkaz, trzech agentów naraz. Każdy pracuje we własnym folderze projektu; dowódca ocenia każdy wynik według listy kontrolnej, odsyła to, co nie wystarcza, planuje ponownie i składa raport." %}
 

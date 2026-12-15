@@ -2,7 +2,7 @@
 lang: sv
 project: tenth-legion
 title: "Tenth Legion: en befälhavare och agenterna den leder"
-source_hash: f130f4379b53
+source_hash: 628f90f49109
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -18,7 +18,7 @@ source_hash: f130f4379b53
 
 ## Översikt
 
-**You give the order. The legion gets it done.** Tenth Legion är en befälhavare och agenterna den leder. Befälhavaren är en tjänst som alltid är i tjänst på en Mac. Den bevakar det som kommer in, planerar arbetet, skickar ut agenterna, bedömer vad de kommer tillbaka med och planerar om, tills ordern är utförd eller den behöver dig. Befälhavaren och varje agent är Claude Code-sessioner; dirigeringen, kontrollen, spärrarna, schemaläggningen och minnet runt dem, samt apparna, är vad projektet tillför.
+Varje agent är en Claude Code-session. Att fördela arbetet, kontrollera det, stoppa riskabla åtgärder, schemaläggningen, minnet och apparna är vad projektet tillför.
 
 {% include svg_figure.liquid name="tenth_legion_team" caption="En order, tre agenter samtidigt. Var och en arbetar i sin egen projektmapp; befälhavaren bedömer varje resultat mot en checklista, skickar tillbaka det som brister, planerar om och rapporterar." %}
 
