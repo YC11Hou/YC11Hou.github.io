@@ -622,9 +622,15 @@ html[data-rail="collapsed"] {
     margin-top: 0.4rem;
   }
   strong {
+    margin-right: 0.3em;
     color: var(--ink);
     font-weight: 600;
   }
+}
+
+// The full-width Chinese colon already carries its own space.
+html[data-lang="zh"] .page-points strong {
+  margin-right: 0;
 }
 
 .page-cover {

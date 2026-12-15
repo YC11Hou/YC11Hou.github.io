@@ -34,21 +34,21 @@
 <text x="682" y="72" text-anchor="middle" class="title">Working at the same time</text>
 <text x="682" y="100" text-anchor="middle" class="">each by its own folder’s rules</text>
 <rect x="540" y="132" width="284" height="116" rx="12" class="box"/>
-<rect x="560" y="163" width="54" height="54" rx="12" class="chip"/>
+<rect x="560" y="163" width="54" height="54" rx="12" class="slot"/>
 <g transform="translate(572 175) scale(1.25)" class="line " stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></g>
 <text x="632" y="185" text-anchor="start" class="agent">Website agent</text>
 <g transform="translate(632 199) scale(0.833333)" class="line soft" stroke-width="2"><path d="M2.5 7.5a2 2 0 0 1 2-2h4.700l2.300 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></g>
 <text x="659" y="215" text-anchor="start" class="">website folder</text>
 <polyline points="492,340 516,340 516,190 530,190" class="wire" stroke-width="2"/><polygon points="540,190 530,184.5 530,195.5" class="tip"/>
 <rect x="540" y="282" width="284" height="116" rx="12" class="box hot"/>
-<rect x="560" y="313" width="54" height="54" rx="12" class="chip hot"/>
+<rect x="560" y="313" width="54" height="54" rx="12" class="slot hot"/>
 <g transform="translate(572 325) scale(1.25)" class="line hot" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></g>
 <text x="632" y="335" text-anchor="start" class="agent">Research agent</text>
 <g transform="translate(632 349) scale(0.833333)" class="line soft" stroke-width="2"><path d="M2.5 7.5a2 2 0 0 1 2-2h4.700l2.300 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></g>
 <text x="659" y="365" text-anchor="start" class="">research folder</text>
 <polyline points="492,340 530,340" class="wire" stroke-width="2"/><polygon points="540,340 530,334.5 530,345.5" class="tip"/>
 <rect x="540" y="432" width="284" height="116" rx="12" class="box"/>
-<rect x="560" y="463" width="54" height="54" rx="12" class="chip"/>
+<rect x="560" y="463" width="54" height="54" rx="12" class="slot"/>
 <g transform="translate(572 475) scale(1.25)" class="line " stroke-width="1.7"><path d="M3 21h18M6.5 17v-5M12 17V5M17.5 17V9"/></g>
 <text x="632" y="485" text-anchor="start" class="agent">Budget agent</text>
 <g transform="translate(632 499) scale(0.833333)" class="line soft" stroke-width="2"><path d="M2.5 7.5a2 2 0 0 1 2-2h4.700l2.300 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></g>
@@ -110,7 +110,7 @@
 <text x="300" y="332" text-anchor="middle" class="">on a checklist</text>
 <rect x="262" y="346" width="76" height="212" rx="12" class="box"/>
 <rect x="24" y="346" width="210" height="64" rx="12" class="box"/>
-<rect x="34" y="360" width="36" height="36" rx="9" class="chip"/>
+<rect x="34" y="360" width="36" height="36" rx="9" class="slot"/>
 <g transform="translate(41.5 367.5) scale(0.875)" class="line " stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></g>
 <text x="80" y="374" text-anchor="start" class="title">Website agent</text>
 <g transform="translate(80 383) scale(0.583333)" class="line soft" stroke-width="2"><path d="M2.5 7.5a2 2 0 0 1 2-2h4.700l2.300 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></g>
@@ -120,7 +120,7 @@
 <circle cx="300" cy="369" r="9.92" class="solid"/><polyline class="tick" stroke-width="1.612" points="295.35,369 298.76,372.72 304.96,365.28"/>
 <text x="300" y="396" text-anchor="middle" class="title">Passed</text>
 <rect x="24" y="420" width="210" height="64" rx="12" class="box hot"/>
-<rect x="34" y="434" width="36" height="36" rx="9" class="chip hot"/>
+<rect x="34" y="434" width="36" height="36" rx="9" class="slot hot"/>
 <g transform="translate(41.5 441.5) scale(0.875)" class="line hot" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></g>
 <text x="80" y="448" text-anchor="start" class="title">Research agent</text>
 <g transform="translate(80 457) scale(0.583333)" class="line soft" stroke-width="2"><path d="M2.5 7.5a2 2 0 0 1 2-2h4.700l2.300 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></g>
@@ -132,7 +132,7 @@
 <text x="300" y="462" text-anchor="middle" class="title">Passed</text>
 <text x="300" y="478" text-anchor="middle" class="tag hot">after one fix</text>
 <rect x="24" y="494" width="210" height="64" rx="12" class="box"/>
-<rect x="34" y="508" width="36" height="36" rx="9" class="chip"/>
+<rect x="34" y="508" width="36" height="36" rx="9" class="slot"/>
 <g transform="translate(41.5 515.5) scale(0.875)" class="line " stroke-width="1.7"><path d="M3 21h18M6.5 17v-5M12 17V5M17.5 17V9"/></g>
 <text x="80" y="522" text-anchor="start" class="title">Budget agent</text>
 <g transform="translate(80 531) scale(0.583333)" class="line soft" stroke-width="2"><path d="M2.5 7.5a2 2 0 0 1 2-2h4.700l2.300 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></g>

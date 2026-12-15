@@ -100,7 +100,7 @@ def wide():
     s.text(682, 100, "each by its own folder’s rules")
     for y, (n, t, f, hot) in zip((132, 282, 432), AGENTS):
         s.rect(540, y, 284, 116, hot)
-        s.rect(560, y + 31, 54, 54, hot, 12, "chip")
+        s.rect(560, y + 31, 54, 54, hot, 12, "slot")
         s.icon(n, 587, y + 58, 30, "hot" if hot else "")
         s.text(632, y + 53, t, "agent", "start")
         s.icon("folder", 642, y + 77, 20, "soft", 2)
@@ -157,7 +157,7 @@ def narrow():
     for y, (n, t, f, hot) in zip((346, 420, 494), AGENTS):
         mid = y + 32
         s.rect(24, y, 210, 64, hot)
-        s.rect(34, y + 14, 36, 36, hot, 9, "chip")
+        s.rect(34, y + 14, 36, 36, hot, 9, "slot")
         s.icon(n, 52, mid, 21, "hot" if hot else "")
         s.text(80, y + 28, t, "title", "start")
         s.icon("folder", 87, y + 44, 14, "soft", 2)

@@ -89,7 +89,7 @@ $fig-words: (
     stroke: var(--rule-strong);
     stroke-width: 2;
   }
-  .chip {
+  .slot {
     fill: var(--bg);
   }
   .rule {
@@ -118,7 +118,7 @@ $fig-words: (
   text.hot {
     fill: var(--accent);
   }
-  .chip.hot {
+  .slot.hot {
     fill: var(--accent-soft);
   }
   .wire {
