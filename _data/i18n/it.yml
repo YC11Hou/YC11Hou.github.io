@@ -26,6 +26,8 @@ ui:
   all_projects: Tutti i progetti
   degree_in: "in"
   citations: citazioni
+  star: stella
+  stars: stelle
   navigate: Navigazione
   links: Link
   on_this_page: In questa pagina

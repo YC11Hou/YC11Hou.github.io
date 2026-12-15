@@ -486,6 +486,12 @@
     margin-right: -0.1em;
   }
 
+  // The solid star fills its box; drawn smaller it carries the same weight as the Scholar glyph.
+  .fa-star {
+    font-size: 0.7rem;
+    transform: translateY(0.06em);
+  }
+
   .pub-cites-n {
     font-weight: 700;
     font-size: 0.8rem;

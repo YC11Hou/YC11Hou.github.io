@@ -1,4 +1,4 @@
-name: Update Google Scholar Citations
+name: Update citation and star counts
 
 on:
   schedule:
@@ -26,6 +26,12 @@ jobs:
           echo "🔧 Installing dependencies..."
           python -m pip install --upgrade pip
           pip install pyyaml
+
+      - name: Update GitHub star counts
+        continue-on-error: true
+        run: python bin/update_github_stars.py
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Save current citations.yml hash
         id: before
@@ -86,17 +92,19 @@ jobs:
           fi
 
       - name: Configure Git
+        if: ${{ !cancelled() }}
         run: |
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
           echo "🔧 Git configured."
 
       - name: Commit and push if changed
+        if: ${{ !cancelled() }} # star counts still go out when Scholar fails
         run: |
-          git add _data/citations.yml
+          git add _data/citations.yml _data/stars.yml
           git diff --staged --quiet || (
             echo "📤 Committing and pushing changes..."
-            git commit -m "Update Google Scholar citations"
+            git commit -m "Update citation and star counts"
             git push
             # Pushes made with GITHUB_TOKEN do not trigger other workflows, so start the deploy explicitly
             gh workflow run deploy.yml --ref main

@@ -26,6 +26,8 @@ ui:
   all_projects: Alla projekt
   degree_in: "i"
   citations: citeringar
+  star: stjärna
+  stars: stjärnor
   navigate: Navigering
   links: Länkar
   on_this_page: På den här sidan

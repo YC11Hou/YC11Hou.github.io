@@ -1,0 +1,15 @@
+{%- comment -%} GitHub star badge, same style as the citation badge. Pass github="<repo URL>"; add plain=true inside another link. Hidden at 0 stars or when the repo is not public. {%- endcomment -%}
+{%- assign star_repo = include.github | remove: 'https://github.com/' -%}
+{%- assign star_count = site.data.stars.repos[star_repo] | default: 0 -%}
+{%- if include.github and star_count > 0 -%}
+  {%- assign star_key = 'stars' -%}
+  {%- if star_count == 1 -%}{%- assign star_key = 'star' -%}{%- endif -%}
+  {%- capture star_body -%}
+    <i class="fa-solid fa-star"></i><span class="pub-cites-n">{{ star_count }}</span><span data-i18n="ui.{{ star_key }}">{{ site.data.i18n.en.ui[star_key] }}</span>
+  {%- endcapture -%}
+  {%- if include.plain -%}
+    <span class="pub-cites">{{ star_body }}</span>
+  {%- else -%}
+    <a class="pub-cites" href="{{ include.github }}" target="_blank" rel="noopener" title="GitHub">{{ star_body }}</a>
+  {%- endif -%}
+{%- endif -%}

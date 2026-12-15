@@ -26,6 +26,8 @@ ui:
   all_projects: Alle projecten
   degree_in: "in"
   citations: citaties
+  star: ster
+  stars: sterren
   navigate: Navigatie
   links: Links
   on_this_page: Op deze pagina

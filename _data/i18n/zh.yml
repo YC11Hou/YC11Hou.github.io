@@ -26,6 +26,8 @@ ui:
   all_projects: 全部项目
   degree_in: "·"
   citations: 次引用
+  star: 个星标
+  stars: 个星标
   navigate: 导航
   links: 链接
   on_this_page: 本页内容

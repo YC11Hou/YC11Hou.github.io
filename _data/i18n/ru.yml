@@ -26,6 +26,8 @@ ui:
   all_projects: Все проекты
   degree_in: "·"
   citations: цитирований
+  star: звезда
+  stars: звёзд
   navigate: Навигация
   links: Ссылки
   on_this_page: На этой странице
