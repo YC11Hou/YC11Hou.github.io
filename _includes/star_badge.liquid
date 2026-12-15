@@ -1,7 +1,7 @@
-{%- comment -%} GitHub star badge, same style as the citation badge. Pass github="<repo URL>"; add plain=true inside another link. Hidden at 0 stars or when the repo is not public. {%- endcomment -%}
+{%- comment -%} GitHub star badge, same style as the citation badge. Pass github="<repo URL>"; add plain=true inside another link. Every public repo shows its count, 0 included; a private repo has no entry and shows nothing. {%- endcomment -%}
 {%- assign star_repo = include.github | remove: 'https://github.com/' -%}
-{%- assign star_count = site.data.stars.repos[star_repo] | default: 0 -%}
-{%- if include.github and star_count > 0 -%}
+{%- assign star_count = site.data.stars.repos[star_repo] -%}
+{%- if include.github and star_count -%}
   {%- assign star_key = 'stars' -%}
   {%- if star_count == 1 -%}{%- assign star_key = 'star' -%}{%- endif -%}
   {%- capture star_body -%}
