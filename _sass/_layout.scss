@@ -615,6 +615,17 @@ html[data-rail="collapsed"] {
   text-wrap: balance;
 }
 
+.page-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 0 0 2rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
 .page-desc {
   margin: 0.95rem 0 0;
   font-size: 0.98rem;

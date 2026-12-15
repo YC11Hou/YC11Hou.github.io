@@ -94,6 +94,7 @@ proj:
   tenth_legion:
     meta: "Claude Code · Python · macOS"
     desc: "Ty wydajesz rozkaz, legion go wykonuje. Tenth Legion to zespół agentów AI działający na Twoim Macu. Napisz w jednej wiadomości, czego potrzebujesz, a główny agent podzieli pracę i skieruje do niej kilku agentów naraz. Doprowadza sprawy do końca: każdy wynik jest sprawdzany i odsyłany, jeśli nie wystarcza, pilne wiadomości docierają do Ciebie bez pytania, a poprawka podana raz obowiązuje na stałe."
+    cover_alt: "Okładka Tenth Legion: Ty wydajesz rozkaz, legion go wykonuje. Aplikacje na Maca i iPhone'a oraz ikony: iPhone, Mac, web, głos, Discord i Telegram"
   honor:
     meta: Honor Device Co., Ltd. · Staż letni
     desc: Stażysta inżynier algorytmów VLA w Honor. Zbudowałem potok real-robot SFT / RL z człowiekiem w pętli dla robota humanoidalnego firmy Honor — płynne przejęcie sterowania przez teleoperatora, potok danych sterowany interwencjami oraz rozproszoną pętlę uczenia Actor–Learner–Robot.

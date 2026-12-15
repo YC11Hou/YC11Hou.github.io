@@ -97,6 +97,7 @@ proj:
   tenth_legion:
     meta: "Claude Code · Python · macOS"
     desc: "You give the order. The legion gets it done. Tenth Legion is a team of AI agents that lives on your Mac. Say what you need in one message, and the lead agent splits up the work and puts several agents on it at once. It follows through: every result is checked and sent back if it falls short, urgent messages reach you without asking, and a correction made once is kept for good."
+    cover_alt: "Tenth Legion cover: You give the order. The legion gets it done. Its Mac and iPhone apps, with icons for iPhone, Mac, web, voice, Discord and Telegram"
   honor:
     meta: Honor Device Co., Ltd. · Summer internship
     desc: VLA Algorithm Engineer Intern at Honor. Built a human-in-the-loop real-robot SFT / RL pipeline for Honor's self-developed humanoid robot — smooth teleoperator takeover, an intervention-driven data pipeline, and a distributed Actor–Learner–Robot learning loop.

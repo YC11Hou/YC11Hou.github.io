@@ -51,6 +51,19 @@ layout: default
     {% endif %}
   </header>
 
+  {% comment %} Wide cover under the head: set `cover: true`; the picture is the project's own `img` (16:9), so list and page always match. {% endcomment %}
+  {% if page.cover and page.img %}
+    <img
+      class="page-cover"
+      src="{{ page.img | relative_url }}"
+      alt="{{ site.data.i18n.en.proj[page.i18n_key].cover_alt | default: page.title | escape }}"
+      data-i18n-attr="alt:proj.{{ page.i18n_key }}.cover_alt"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+    >
+  {% endif %}
+
   <div
     class="prose"
     data-pagenav="{{ page.pagenav | default: 'h2' }}"
