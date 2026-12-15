@@ -86,8 +86,14 @@ projects:
   honor_note: Sommarpraktik · Shanghai
   nuaa: Nanjing University of Aeronautics and Astronautics
   nuaa_note: Elektronik- &amp; kommunikationsteknik
+  side: "Egna projekt"
+  side_group: "Egen programvara"
+  side_note: "Utanför labbforskningen"
 
 proj:
+  tenth_legion:
+    meta: "Claude Code · Python · macOS"
+    desc: "Du ger ordern, legionen får den utförd. En befälhavare på din Mac bevakar det som kommer in, planerar arbetet, skickar ut agenter, bedömer vad de kommer tillbaka med och planerar om, tills ordern är utförd eller den behöver dig."
   honor:
     meta: Honor Device Co., Ltd. · Sommarpraktik
     desc: Praktikant som VLA-algoritmingenjör på Honor. Byggde en real-robot SFT / RL-pipeline med människan i loopen för Honors humanoida robot — sömlöst övertagande av teleoperatören, en ingripandedriven datapipeline och en distribuerad Actor–Learner–Robot-inlärningsloop.

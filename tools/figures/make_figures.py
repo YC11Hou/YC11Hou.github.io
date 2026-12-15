@@ -1002,11 +1002,39 @@ def vehicle_sites():
     f.save()
 
 
+# ── Tenth Legion ──────────────────────────────────────────────────────
+def tenth_legion_team():
+    f = Fig("tenth_legion_team", 272, "An order goes to the commander, which sends out three agents at once, judges each result, sends one back, plans again and reports")
+    mid, rows = 124, [56, 124, 192]
+    f.node(0, mid - 32, 84, 64, [("You", "t")])
+    f.node(136, mid - 38, 146, 76, [("Tenth Legion", "t"), ("the commander", "m")], "acc")
+    f.arrow([(87, mid - 8), (133, mid - 8)])
+    f.arrow([(133, mid + 8), (87, mid + 8)])
+    f.text(110, mid - 16, "order", "m", "middle")
+    f.text(110, mid + 24, "report", "m", "middle")
+    cap(f, 430, 18, "working at the same time", "middle")
+    cap(f, 700, 18, "judged on a checklist", "middle")
+    f.rect(620, 30, 160, 188, "box", 5)
+    agents = [("Website agent", "in the website folder"), ("Research agent", "in the research folder"), ("Budget agent", "in the budget folder")]
+    for y, (name, where) in zip(rows, agents):
+        back = y == mid
+        f.node(332, y - 26, 196, 52, [(name, "t"), (where, "m")])
+        f.arrow([(285, mid), (329, mid)] if back else [(285, mid), (307, mid), (307, y), (329, y)])
+        f.arrow([(531, y - 8 * back), (617, y - 8 * back)])
+        f.text(700, y + (-2 if back else 4), "Passed", "t", "middle")
+    f.arrow([(617, mid + 8), (531, mid + 8)], "acc")
+    f.text(574, mid + 24, "sent back", "m acc", "middle")
+    f.text(700, mid + 13, "after one fix", "m acc", "middle")
+    f.arrow([(700, 221), (700, 244), (209, 244), (209, mid + 41)])
+    f.text(454, 262, "judges what comes back, then plans again", "serif", "middle")
+    f.save()
+
+
 if __name__ == "__main__":
     for fn in [honor_pipeline, honor_chunk, honor_fsm, honor_datapipe, honor_arch, honor_gates, honor_curve,
                honor_recap, honor_value_net, honor_rapid, honor_dsbc_net, honor_rapid_chart, honor_rove_return, honor_rove_rho, honor_rove_robot, honor_rove_sft,
                langgap_diagnosis, langgap_progressive, langgap_benchmark,
                aion_thor, aion_isaac, vln_pipeline, vehicle_loop, vehicle_arch, vehicle_modes, vehicle_localize,
-               vehicle_area, vehicle_sites]:
+               vehicle_area, vehicle_sites, tenth_legion_team]:
         fn()
         print("wrote", fn.__name__)

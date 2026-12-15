@@ -86,8 +86,14 @@ projects:
   honor_note: Staż letni · Szanghaj
   nuaa: Nanjing University of Aeronautics and Astronautics
   nuaa_note: Elektronika i telekomunikacja
+  side: "Projekty własne"
+  side_group: "Oprogramowanie własne"
+  side_note: "Poza badaniami w laboratorium"
 
 proj:
+  tenth_legion:
+    meta: "Claude Code · Python · macOS"
+    desc: "Ty wydajesz rozkaz, legion go wykonuje. Dowódca na Twoim Macu obserwuje, co przychodzi, planuje pracę, wysyła agentów, ocenia to, co przynoszą, i planuje ponownie, aż rozkaz zostanie wykonany albo będzie Cię potrzebował."
   honor:
     meta: Honor Device Co., Ltd. · Staż letni
     desc: Stażysta inżynier algorytmów VLA w Honor. Zbudowałem potok real-robot SFT / RL z człowiekiem w pętli dla robota humanoidalnego firmy Honor — płynne przejęcie sterowania przez teleoperatora, potok danych sterowany interwencjami oraz rozproszoną pętlę uczenia Actor–Learner–Robot.

@@ -86,8 +86,14 @@ projects:
   honor_note: Stage estivo · Shanghai
   nuaa: Nanjing University of Aeronautics and Astronautics
   nuaa_note: Ingegneria Elettronica e delle Comunicazioni
+  side: "Progetti personali"
+  side_group: "Software personale"
+  side_note: "Fuori dalla ricerca di laboratorio"
 
 proj:
+  tenth_legion:
+    meta: "Claude Code · Python · macOS"
+    desc: "Tu dai l'ordine, la legione lo porta a termine. Un comandante sul tuo Mac osserva ciò che arriva, pianifica il lavoro, invia gli agenti, giudica ciò che riportano e ripianifica, finché l'ordine è compiuto o ha bisogno di te."
   honor:
     meta: Honor Device Co., Ltd. · Stage estivo
     desc: Stagista ingegnere di algoritmi VLA presso Honor. Realizzazione di una pipeline real-robot SFT / RL con l'umano nel ciclo per il robot umanoide di Honor — presa di controllo fluida del teleoperatore, pipeline dei dati guidata dagli interventi e ciclo di apprendimento distribuito Actor–Learner–Robot.

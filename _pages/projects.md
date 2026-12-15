@@ -55,4 +55,20 @@ pagenav: h2,h3
     </div>
 
   </section>
+
+{% comment %} ---------- Side projects ---------- {% endcomment %}
+  <section class="proj-stage" id="side">
+    <header class="proj-stage-head">
+      <h2 class="proj-stage-title" data-i18n="projects.side">{{ t.projects.side }}</h2>
+    </header>
+
+    <div class="proj-group">
+      <h3 class="proj-group-title mono"><span data-i18n="projects.side_group">{{ t.projects.side_group }}</span> <span class="proj-group-note" data-i18n="projects.side_note">{{ t.projects.side_note }}</span></h3>
+      {% assign side_projects = site.projects | where: "org", "side" | sort: "importance" %}
+      {% for project in side_projects %}
+        {% include project_row.liquid %}
+      {% endfor %}
+    </div>
+
+  </section>
 </div>

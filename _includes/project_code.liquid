@@ -1,0 +1,8 @@
+{%- comment -%} Code link for a project page head in any language; pass project="<slug>". Renders only once that project's front matter has `github:`. {%- endcomment -%}
+{%- assign code_project = site.projects | where: 'slug', include.project | first -%}
+{%- if code_project.github -%}
+  {%- assign code_lang = page.lang | default: 'en' -%}
+  <p class="project-links">
+    <a href="{{ code_project.github }}" target="_blank" rel="noopener"><i class="fab fa-github"></i> {{ site.data.i18n[code_lang].ui.code }}: {{ code_project.github | remove: 'https://' }}</a>
+  </p>
+{%- endif -%}

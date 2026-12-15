@@ -89,8 +89,14 @@ projects:
   honor_note: Summer internship · Shanghai
   nuaa: Nanjing University of Aeronautics and Astronautics
   nuaa_note: Electronic &amp; Communication Engineering
+  side: "Side projects"
+  side_group: "Personal software"
+  side_note: "Outside lab research"
 
 proj:
+  tenth_legion:
+    meta: "Claude Code · Python · macOS"
+    desc: "You give the order. The legion gets it done. One commander on your Mac watches what comes in, plans the work, sends agents out, judges what they bring back and plans again, until the order is done or it needs you."
   honor:
     meta: Honor Device Co., Ltd. · Summer internship
     desc: VLA Algorithm Engineer Intern at Honor. Built a human-in-the-loop real-robot SFT / RL pipeline for Honor's self-developed humanoid robot — smooth teleoperator takeover, an intervention-driven data pipeline, and a distributed Actor–Learner–Robot learning loop.

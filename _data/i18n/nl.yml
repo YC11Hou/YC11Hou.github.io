@@ -86,8 +86,14 @@ projects:
   honor_note: Zomerstage · Shanghai
   nuaa: Nanjing University of Aeronautics and Astronautics
   nuaa_note: Elektronica- &amp; Communicatietechniek
+  side: "Eigen projecten"
+  side_group: "Persoonlijke software"
+  side_note: "Buiten het labonderzoek"
 
 proj:
+  tenth_legion:
+    meta: "Claude Code · Python · macOS"
+    desc: "Jij geeft het bevel, het legioen voert het uit. Een commandant op je Mac let op wat er binnenkomt, plant het werk, stuurt agents op pad, beoordeelt wat ze terugbrengen en plant opnieuw, tot het bevel is uitgevoerd of hij jou nodig heeft."
   honor:
     meta: Honor Device Co., Ltd. · Zomerstage
     desc: Stagiair VLA-algoritme-engineer bij Honor. Bouwde een real-robot SFT / RL-pipeline met de mens in de lus voor Honors humanoïde robot — soepele overname door de teleoperator, een interventiegedreven datapipeline en een gedistribueerde Actor–Learner–Robot-leerlus.

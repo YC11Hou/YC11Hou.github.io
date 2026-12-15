@@ -86,8 +86,14 @@ projects:
   honor_note: Sommerpraktikum · Shanghai
   nuaa: Nanjing University of Aeronautics and Astronautics
   nuaa_note: Elektronik- &amp; Kommunikationstechnik
+  side: "Nebenprojekte"
+  side_group: "Eigene Software"
+  side_note: "Außerhalb der Laborforschung"
 
 proj:
+  tenth_legion:
+    meta: "Claude Code · Python · macOS"
+    desc: "Du gibst den Befehl, die Legion führt ihn aus. Ein Kommandant auf deinem Mac beobachtet, was eingeht, plant die Arbeit, schickt Agenten los, beurteilt ihre Ergebnisse und plant neu, bis der Befehl erledigt ist oder er dich braucht."
   honor:
     meta: Honor Device Co., Ltd. · Sommerpraktikum
     desc: VLA-Algorithmus-Ingenieur (Praktikant) bei Honor. Aufbau einer Real-Robot-SFT-/RL-Pipeline mit Mensch in der Schleife für den humanoiden Roboter von Honor — nahtlose Teleoperator-Übernahme, interventionsgetriebene Datenpipeline und eine verteilte Actor–Learner–Roboter-Lernschleife.

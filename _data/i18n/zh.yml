@@ -86,8 +86,14 @@ projects:
   honor_note: 暑期实习 · 上海
   nuaa: 南京航空航天大学
   nuaa_note: 电子与通信工程
+  side: "业余项目"
+  side_group: "个人软件"
+  side_note: "实验室研究之外"
 
 proj:
+  tenth_legion:
+    meta: "Claude Code · Python · macOS"
+    desc: "你下命令，军团把它办成。一位指挥官常驻在你的 Mac 上，留意进来的消息，规划工作，派出 agent，评判带回的结果，再重新规划，直到命令完成，或需要你出面。"
   honor:
     meta: 荣耀 · 暑期实习
     desc: 荣耀 VLA 算法工程师实习。为荣耀自研 人形机器人搭建人在回路的 真机 SFT / RL 流水线——平滑的遥操作接管、由干预驱动的数据流水线，以及分布式 Actor–Learner–Robot 学习闭环。
