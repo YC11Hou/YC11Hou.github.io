@@ -2,7 +2,7 @@
 lang: nl
 project: tenth-legion
 title: "Tenth Legion: één commandant en de agents die hij leidt"
-source_hash: 651e3df483b1
+source_hash: fcb17a0f803d
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -12,7 +12,7 @@ source_hash: 651e3df483b1
   <ol>
     <li><a href="#command"><strong>Hij voert het bevel</strong><span>Eén bericht erin, afgerond werk eruit</span></a></li>
     <li><a href="#initiative"><strong>Hij neemt het initiatief</strong><span>Bewaakt elke bron, werkt terwijl jij rust</span></a></li>
-    <li><a href="#learn"><strong>Hij leert jouw manier</strong><span>Elke correctie wordt een vast bevel</span></a></li>
+    <li><a href="#learn"><strong>Hij leert hoe jij werkt</strong><span>Elke correctie wordt een vast bevel</span></a></li>
   </ol>
 </nav>
 
@@ -60,9 +60,16 @@ Geheugen, swap en belasting bepalen hoeveel agents tegelijk draaien, zodat de Ma
   <figcaption>Een dag in één chat: het ochtendrapport, een e-mail die niet kan wachten en een voltooide taak, telkens op initiatief van de commandant. Echte interface, demogegevens.</figcaption>
 </figure>
 
-## 3. Hij leert jouw manier {#learn}
+## 3. Hij leert hoe jij werkt {#learn}
 
-Een correctie zeg je één keer. Ze wordt met datum bewaard en voortaan gevolgd door de commandant en elke agent; je kunt elke correctie lezen, wijzigen en intrekken. De agents werken in de projecten die je al hebt, met de apps en MCP-servers die je al gebruikt. Bevelen komen via een webpagina, een iPhone-app, een Mac-app, Discord, Telegram of spraak, in één gesprek met één geheugen.
+Hij groeit op twee manieren: geheugen en zelfontwikkeling.
+
+- **Geheugen** is wat hij weet: je voorkeuren, de feiten die ertoe doen, eerder werk en de conclusies ervan. Elk gesprek, elk apparaat en elke agent deelt het.
+- **Zelfontwikkeling** is hoe hij werkt: hij verbetert zijn eigen werkwijzen, controles en code, en een wijziging gaat pas in als de tests slagen.
+
+**Elke correctie die je geeft, wordt een les.** Hij herkent de correctie vanzelf, schrijft op wat er misging, waarom, en wat er voortaan moet gebeuren, en beslist dan waar de les thuishoort: iets om te onthouden gaat naar het geheugen, iets om anders te doen gaat naar de zelfontwikkeling. Je zou het geen twee keer hoeven te zeggen.
+
+Je kunt elk item lezen, wijzigen of uitschakelen. Agents werken in de projecten die je al hebt, met je eigen apps en MCP-servers. Bevelen kunnen komen via het web, de iPhone-app, de Mac-app, Discord, Telegram of spraak, en ze delen allemaal één geheugen.
 
 <figure class="fig">
   <img class="only-light" src="{{ '/assets/img/tenth-legion/learn-light.jpg' | relative_url }}" alt="Vaste bevelen geleerd uit correcties, elk met datum en bereik" loading="lazy">

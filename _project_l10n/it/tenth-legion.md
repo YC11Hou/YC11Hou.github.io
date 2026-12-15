@@ -2,7 +2,7 @@
 lang: it
 project: tenth-legion
 title: "Tenth Legion: un comandante e gli agenti che guida"
-source_hash: 651e3df483b1
+source_hash: fcb17a0f803d
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -12,7 +12,7 @@ source_hash: 651e3df483b1
   <ol>
     <li><a href="#command"><strong>Comanda</strong><span>Entra un messaggio, esce il lavoro finito</span></a></li>
     <li><a href="#initiative"><strong>Prende l'iniziativa</strong><span>Sorveglia ogni fonte, lavora mentre riposi</span></a></li>
-    <li><a href="#learn"><strong>Impara le tue abitudini</strong><span>Ogni correzione diventa un ordine permanente</span></a></li>
+    <li><a href="#learn"><strong>Impara come lavori</strong><span>Ogni correzione diventa un ordine permanente</span></a></li>
   </ol>
 </nav>
 
@@ -60,9 +60,16 @@ Memoria, swap e carico decidono quanti agenti lavorano insieme, così il Mac res
   <figcaption>Una giornata in una sola chat: il rapporto mattutino, un'e-mail che non può aspettare e un'attività conclusa, sempre su iniziativa del comandante. Interfaccia reale, dati dimostrativi.</figcaption>
 </figure>
 
-## 3. Impara le tue abitudini {#learn}
+## 3. Impara come lavori {#learn}
 
-Una correzione si dice una volta sola. Viene conservata con la data e da allora seguita dal comandante e da ogni agente; puoi leggere, modificare e ritirare ciascuna. Gli agenti lavorano nei progetti che hai già, con le app e i server MCP che già usi. Gli ordini arrivano da una pagina web, un'app per iPhone, un'app per Mac, Discord, Telegram o la voce, in un'unica conversazione con un'unica memoria.
+Cresce in due modi: memoria ed evoluzione autonoma.
+
+- **La memoria** è ciò che sa: le tue preferenze, i fatti che contano, i lavori passati e le loro conclusioni. Ogni conversazione, dispositivo e agente la condivide.
+- **L'evoluzione autonoma** è come lavora: migliora i propri flussi, controlli e codice, e una modifica ha effetto solo dopo che i test sono superati.
+
+**Ogni tua correzione diventa una lezione.** Riconosce la correzione da sé, annota che cosa è andato storto, perché, e che cosa fare d'ora in poi, poi decide dove va la lezione: ciò che va ricordato finisce nella memoria, ciò che va fatto diversamente passa all'evoluzione autonoma. Non dovresti doverlo dire due volte.
+
+Puoi leggere, modificare o disattivare ogni voce. Gli agenti lavorano nei progetti che hai già, con le tue app e i tuoi server MCP. Gli ordini possono arrivare dal web, dall'app per iPhone, dall'app per Mac, da Discord, da Telegram o dalla voce, e tutti condividono una sola memoria.
 
 <figure class="fig">
   <img class="only-light" src="{{ '/assets/img/tenth-legion/learn-light.jpg' | relative_url }}" alt="Ordini permanenti appresi dalle correzioni, ciascuno con data e ambito" loading="lazy">

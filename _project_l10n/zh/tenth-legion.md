@@ -2,7 +2,7 @@
 lang: zh
 project: tenth-legion
 title: "Tenth Legion：一位指挥官和它率领的 agent"
-source_hash: 651e3df483b1
+source_hash: fcb17a0f803d
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -62,7 +62,14 @@ source_hash: 651e3df483b1
 
 ## 3. 越用越懂你 {#learn}
 
-纠正只需说一次。它会连同日期保存下来，从此指挥官和每个 agent 都照办；每一条你都可以查看、修改和停用。agent 就在你已有的项目里工作，用你已有的应用和 MCP 服务器。命令可以来自网页、iPhone App、Mac App、Discord、Telegram 或语音，共用一段对话、一份记忆。
+它靠两样东西成长：记忆和自进化。
+
+- **记忆**：它知道的事。你的偏好、重要的事实、做过的事和结论，所有对话、所有设备、每个 agent 共用一份。
+- **自进化**：它做事的方法。流程、检查和代码由它自己改进，测试通过再生效。
+
+**你的每次纠正，都会成为一条教训。** 它自己识别出来，记下错在哪、为什么错、以后怎么做，再自己判断存到哪边：该记住的存进记忆，该改做法的交给自进化。同一个错，你不用说第二遍。
+
+每一条你都能查看、修改和停用。agent 直接在你已有的项目里工作，用你已有的应用和 MCP 服务器。命令可以来自网页、iPhone App、Mac App、Discord、Telegram 或语音，共用一份记忆。
 
 <figure class="fig">
   <img class="only-light" src="{{ '/assets/img/tenth-legion/learn-light.jpg' | relative_url }}" alt="从纠正中学到的长期命令，每条都有日期和适用范围" loading="lazy">

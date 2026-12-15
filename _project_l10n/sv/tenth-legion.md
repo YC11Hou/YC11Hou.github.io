@@ -2,7 +2,7 @@
 lang: sv
 project: tenth-legion
 title: "Tenth Legion: en befälhavare och agenterna den leder"
-source_hash: 651e3df483b1
+source_hash: fcb17a0f803d
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -12,7 +12,7 @@ source_hash: 651e3df483b1
   <ol>
     <li><a href="#command"><strong>Den för befälet</strong><span>Ett meddelande in, färdigt arbete ut</span></a></li>
     <li><a href="#initiative"><strong>Den tar initiativet</strong><span>Bevakar varje källa, arbetar medan du vilar</span></a></li>
-    <li><a href="#learn"><strong>Den lär sig ditt sätt</strong><span>Varje rättelse blir en stående order</span></a></li>
+    <li><a href="#learn"><strong>Den lär sig hur du arbetar</strong><span>Varje rättelse blir en stående order</span></a></li>
   </ol>
 </nav>
 
@@ -60,9 +60,16 @@ Minne, swap och belastning avgör hur många agenter som körs samtidigt, så at
   <figcaption>En dag i en enda chatt: morgonrapporten, ett mejl som inte kan vänta och en slutförd uppgift, varje gång på befälhavarens initiativ. Verkligt gränssnitt, demodata.</figcaption>
 </figure>
 
-## 3. Den lär sig ditt sätt {#learn}
+## 3. Den lär sig hur du arbetar {#learn}
 
-En rättelse säger du en gång. Den sparas med datum och följs sedan av befälhavaren och varje agent; du kan läsa, ändra och ta bort var och en. Agenterna arbetar i de projekt du redan har, med de appar och MCP-servrar du redan använder. Order kommer från en webbsida, en iPhone-app, en Mac-app, Discord, Telegram eller rösten, i en enda konversation med ett enda minne.
+Den växer på två sätt: genom minne och självutveckling.
+
+- **Minne** är det den vet: dina önskemål, viktiga fakta, tidigare arbete och dess slutsatser. Varje samtal, enhet och agent delar det.
+- **Självutveckling** är hur den arbetar: den förbättrar sina egna arbetsflöden, kontroller och sin kod, och en ändring börjar gälla först när testerna har godkänts.
+
+**Varje rättelse du gör blir en lärdom.** Den känner själv igen rättelsen, skriver ner vad som gick fel, varför, och vad som gäller framöver, och avgör sedan vart lärdomen ska: något att komma ihåg går till minnet, något att göra annorlunda går till självutvecklingen. Du ska inte behöva säga det två gånger.
+
+Du kan läsa, ändra eller stänga av varje post. Agenterna arbetar i de projekt du redan har, med dina egna appar och MCP-servrar. Order kan komma från webben, iPhone-appen, Mac-appen, Discord, Telegram eller rösten, och alla delar ett och samma minne.
 
 <figure class="fig">
   <img class="only-light" src="{{ '/assets/img/tenth-legion/learn-light.jpg' | relative_url }}" alt="Stående order som lärts av rättelser, var och en med datum och omfattning" loading="lazy">

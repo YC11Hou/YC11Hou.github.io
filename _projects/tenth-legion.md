@@ -2,7 +2,7 @@
 layout: page
 title: "Tenth Legion: One Commander and the Agents It Leads"
 description: "You give the order. The legion gets it done. Tenth Legion is a team of AI agents that lives on your Mac. Say what you need in one message, and the lead agent splits up the work and puts several agents on it at once. It follows through: every result is checked and sent back if it falls short, urgent messages reach you without asking, and a correction made once is kept for good."
-img: assets/img/tenth-legion/cover-v4.jpg
+img: assets/img/tenth-legion/cover-v8.jpg
 cover: true
 importance: 5
 category: side
@@ -20,7 +20,7 @@ meta: Claude Code · Python · macOS
   <ol>
     <li><a href="#command"><strong>It commands</strong><span>One message in, finished work out</span></a></li>
     <li><a href="#initiative"><strong>It takes the initiative</strong><span>Watches every source, works while you rest</span></a></li>
-    <li><a href="#learn"><strong>It learns your ways</strong><span>Every correction becomes a standing order</span></a></li>
+    <li><a href="#learn"><strong>It learns how you work</strong><span>Every correction becomes a standing order</span></a></li>
   </ol>
 </nav>
 
@@ -68,9 +68,16 @@ Memory, swap and load decide how many agents run at once, so the Mac stays yours
   <figcaption>A day in one chat: the morning report, a mail that cannot wait, and a finished task, each opened by the commander. Real interface, demo data.</figcaption>
 </figure>
 
-## 3. It learns your ways {#learn}
+## 3. It learns how you work {#learn}
 
-Say a correction once. It is kept, dated, and followed by the commander and every agent from then on, and you can read, edit and retire each one. The agents work in the projects you already have, with the apps and MCP servers you already use. Orders come from a web page, an iPhone app, a Mac app, Discord, Telegram or voice, in one conversation with one memory.
+It grows in two ways: memory and self-evolution.
+
+- **Memory** is what it knows: your preferences, the facts that matter, past work and its conclusions. Every conversation, device and agent shares it.
+- **Self-evolution** is how it works: it improves its own workflows, checks and code, and a change takes effect only after the tests pass.
+
+**Every correction you make becomes a lesson.** It recognizes the correction by itself, writes down what went wrong, why, and what to do from now on, then decides where the lesson goes: something to remember goes into memory, something to do differently goes to self-evolution. You should not have to say it twice.
+
+You can read, edit or switch off every entry. Agents work inside the projects you already have, with your own apps and MCP servers. Orders can come from the web, the iPhone app, the Mac app, Discord, Telegram or voice, and all of them share one memory.
 
 <figure class="fig">
   <img class="only-light" src="{{ '/assets/img/tenth-legion/learn-light.jpg' | relative_url }}" alt="Standing orders learned from corrections, each with its date and scope" loading="lazy">

@@ -2,7 +2,7 @@
 lang: fr
 project: tenth-legion
 title: "Tenth Legion : un commandant et les agents qu'il dirige"
-source_hash: 651e3df483b1
+source_hash: fcb17a0f803d
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -12,7 +12,7 @@ source_hash: 651e3df483b1
   <ol>
     <li><a href="#command"><strong>Il commande</strong><span>Un message à l'entrée, un travail fini à la sortie</span></a></li>
     <li><a href="#initiative"><strong>Il prend l'initiative</strong><span>Surveille chaque source, travaille pendant votre repos</span></a></li>
-    <li><a href="#learn"><strong>Il apprend vos habitudes</strong><span>Chaque correction devient une consigne permanente</span></a></li>
+    <li><a href="#learn"><strong>Il apprend votre façon de travailler</strong><span>Chaque correction devient une consigne permanente</span></a></li>
   </ol>
 </nav>
 
@@ -60,9 +60,16 @@ La mémoire, le swap et la charge déterminent combien d'agents tournent à la f
   <figcaption>Une journée dans une seule conversation : le rapport du matin, un e-mail qui ne peut pas attendre et une tâche terminée, chaque fois à l'initiative du commandant. Interface réelle, données de démonstration.</figcaption>
 </figure>
 
-## 3. Il apprend vos habitudes {#learn}
+## 3. Il apprend votre façon de travailler {#learn}
 
-Une correction se dit une seule fois. Elle est conservée, datée, puis suivie par le commandant et tous les agents, et vous pouvez lire, modifier ou retirer chacune d'elles. Les agents travaillent dans vos projets existants, avec les applications et serveurs MCP que vous utilisez déjà. Les ordres arrivent d'une page web, d'une app iPhone, d'une app Mac, de Discord, de Telegram ou de la voix, dans une seule conversation et avec une seule mémoire.
+Il progresse de deux façons : la mémoire et l'auto-évolution.
+
+- **La mémoire**, c'est ce qu'il sait : vos préférences, les faits importants, les travaux passés et leurs conclusions. Chaque conversation, appareil et agent la partage.
+- **L'auto-évolution**, c'est sa façon de travailler : il améliore ses propres procédures, contrôles et code, et un changement ne prend effet qu'une fois les tests réussis.
+
+**Chacune de vos corrections devient une leçon.** Il reconnaît la correction de lui-même, note ce qui n'allait pas, pourquoi, et ce qu'il faut faire désormais, puis décide où va la leçon : ce qu'il faut retenir va dans la mémoire, ce qu'il faut faire autrement va à l'auto-évolution. Vous ne devriez pas avoir à le dire deux fois.
+
+Vous pouvez lire, modifier ou désactiver chaque entrée. Les agents travaillent dans vos projets existants, avec vos propres applications et serveurs MCP. Les ordres peuvent venir du web, de l'app iPhone, de l'app Mac, de Discord, de Telegram ou de la voix, et tous partagent une seule mémoire.
 
 <figure class="fig">
   <img class="only-light" src="{{ '/assets/img/tenth-legion/learn-light.jpg' | relative_url }}" alt="Consignes permanentes tirées des corrections, chacune avec sa date et sa portée" loading="lazy">

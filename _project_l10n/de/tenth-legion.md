@@ -2,7 +2,7 @@
 lang: de
 project: tenth-legion
 title: "Tenth Legion: ein Kommandant und die Agenten, die er führt"
-source_hash: 651e3df483b1
+source_hash: fcb17a0f803d
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -12,7 +12,7 @@ source_hash: 651e3df483b1
   <ol>
     <li><a href="#command"><strong>Er führt</strong><span>Eine Nachricht rein, fertige Arbeit raus</span></a></li>
     <li><a href="#initiative"><strong>Er ergreift die Initiative</strong><span>Behält jede Quelle im Blick, arbeitet, während du ruhst</span></a></li>
-    <li><a href="#learn"><strong>Er lernt deine Art</strong><span>Jede Korrektur wird zum Dauerbefehl</span></a></li>
+    <li><a href="#learn"><strong>Er lernt, wie du arbeitest</strong><span>Jede Korrektur wird zum Dauerbefehl</span></a></li>
   </ol>
 </nav>
 
@@ -60,9 +60,16 @@ Arbeitsspeicher, Swap und Last bestimmen, wie viele Agenten gleichzeitig laufen,
   <figcaption>Ein Tag in einem Chat: der Morgenbericht, eine E-Mail, die nicht warten kann, und eine erledigte Aufgabe, jeweils vom Kommandanten eröffnet. Echte Oberfläche, Demodaten.</figcaption>
 </figure>
 
-## 3. Er lernt deine Art {#learn}
+## 3. Er lernt, wie du arbeitest {#learn}
 
-Eine Korrektur sagst du nur einmal. Sie wird mit Datum gespeichert und von da an vom Kommandanten und allen Agenten befolgt; jede lässt sich lesen, ändern und außer Kraft setzen. Die Agenten arbeiten in deinen vorhandenen Projekten, mit den Apps und MCP-Servern, die du schon nutzt. Befehle kommen über Webseite, iPhone-App, Mac-App, Discord, Telegram oder Sprache, in einem Gespräch mit einem Gedächtnis.
+Er wächst auf zwei Wegen: durch Gedächtnis und Selbstentwicklung.
+
+- **Gedächtnis** ist, was er weiß: deine Vorlieben, wichtige Fakten, frühere Arbeit und ihre Ergebnisse. Jedes Gespräch, jedes Gerät und jeder Agent teilt es.
+- **Selbstentwicklung** ist, wie er arbeitet: Er verbessert seine eigenen Abläufe, Prüfungen und seinen Code, und eine Änderung gilt erst, wenn die Tests bestanden sind.
+
+**Jede deiner Korrekturen wird zu einer Lektion.** Er erkennt die Korrektur von selbst, hält fest, was falsch war, warum, und was künftig zu tun ist, und entscheidet dann, wohin die Lektion gehört: Was er sich merken soll, kommt ins Gedächtnis; was er anders machen soll, geht an die Selbstentwicklung. Du solltest es nicht zweimal sagen müssen.
+
+Du kannst jeden Eintrag lesen, ändern oder abschalten. Die Agenten arbeiten in den Projekten, die du schon hast, mit deinen eigenen Apps und MCP-Servern. Befehle können aus dem Web, der iPhone-App, der Mac-App, Discord, Telegram oder per Sprache kommen, und alle teilen ein Gedächtnis.
 
 <figure class="fig">
   <img class="only-light" src="{{ '/assets/img/tenth-legion/learn-light.jpg' | relative_url }}" alt="Aus Korrekturen gelernte Dauerbefehle, jeweils mit Datum und Geltungsbereich" loading="lazy">

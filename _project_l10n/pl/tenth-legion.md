@@ -2,7 +2,7 @@
 lang: pl
 project: tenth-legion
 title: "Tenth Legion: jeden dowódca i agenci, którymi kieruje"
-source_hash: 651e3df483b1
+source_hash: fcb17a0f803d
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -12,7 +12,7 @@ source_hash: 651e3df483b1
   <ol>
     <li><a href="#command"><strong>Dowodzi</strong><span>Jedna wiadomość na wejściu, gotowa praca na wyjściu</span></a></li>
     <li><a href="#initiative"><strong>Przejmuje inicjatywę</strong><span>Pilnuje każdego źródła, pracuje, gdy odpoczywasz</span></a></li>
-    <li><a href="#learn"><strong>Uczy się Twoich zwyczajów</strong><span>Każda poprawka staje się stałym rozkazem</span></a></li>
+    <li><a href="#learn"><strong>Uczy się, jak pracujesz</strong><span>Każda poprawka staje się stałym rozkazem</span></a></li>
   </ol>
 </nav>
 
@@ -60,9 +60,16 @@ Pamięć, swap i obciążenie decydują, ilu agentów działa naraz, więc Mac p
   <figcaption>Dzień w jednym czacie: poranny raport, e-mail, który nie może czekać, i ukończone zadanie, za każdym razem z inicjatywy dowódcy. Prawdziwy interfejs, dane demonstracyjne.</figcaption>
 </figure>
 
-## 3. Uczy się Twoich zwyczajów {#learn}
+## 3. Uczy się, jak pracujesz {#learn}
 
-Poprawkę mówisz raz. Zostaje zapisana z datą i odtąd stosują ją dowódca i każdy agent; każdą możesz przeczytać, zmienić i wycofać. Agenci pracują w projektach, które już masz, z aplikacjami i serwerami MCP, których już używasz. Rozkazy przychodzą ze strony internetowej, aplikacji na iPhone'a, aplikacji na Maca, Discorda, Telegrama lub głosem, w jednej rozmowie z jedną pamięcią.
+Rozwija się na dwa sposoby: przez pamięć i samorozwój.
+
+- **Pamięć** to to, co wie: Twoje preferencje, ważne fakty, wcześniejsze prace i ich wnioski. Wspólna dla każdej rozmowy, urządzenia i agenta.
+- **Samorozwój** to to, jak pracuje: ulepsza własne procedury, kontrole i kod, a zmiana zaczyna działać dopiero po przejściu testów.
+
+**Każda Twoja poprawka staje się lekcją.** Sam rozpoznaje poprawkę, zapisuje, co poszło źle, dlaczego i co robić odtąd, a potem decyduje, dokąd trafi lekcja: to, co trzeba zapamiętać, trafia do pamięci, a to, co trzeba robić inaczej, do samorozwoju. Nie powinno być trzeba mówić tego dwa razy.
+
+Każdy wpis możesz przeczytać, zmienić lub wyłączyć. Agenci pracują w projektach, które już masz, z Twoimi aplikacjami i serwerami MCP. Rozkazy mogą przychodzić z sieci, aplikacji na iPhone'a, aplikacji na Maca, Discorda, Telegrama lub głosem, a wszystkie korzystają z jednej pamięci.
 
 <figure class="fig">
   <img class="only-light" src="{{ '/assets/img/tenth-legion/learn-light.jpg' | relative_url }}" alt="Stałe rozkazy wyciągnięte z poprawek, każdy z datą i zakresem" loading="lazy">

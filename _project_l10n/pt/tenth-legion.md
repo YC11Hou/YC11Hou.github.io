@@ -2,7 +2,7 @@
 lang: pt
 project: tenth-legion
 title: "Tenth Legion: um comandante e os agentes que lidera"
-source_hash: 651e3df483b1
+source_hash: fcb17a0f803d
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -12,7 +12,7 @@ source_hash: 651e3df483b1
   <ol>
     <li><a href="#command"><strong>Comanda</strong><span>Entra uma mensagem, sai o trabalho feito</span></a></li>
     <li><a href="#initiative"><strong>Toma a iniciativa</strong><span>Vigia cada fonte, trabalha enquanto descansa</span></a></li>
-    <li><a href="#learn"><strong>Aprende o seu modo</strong><span>Cada correção torna-se uma ordem permanente</span></a></li>
+    <li><a href="#learn"><strong>Aprende como trabalha</strong><span>Cada correção torna-se uma ordem permanente</span></a></li>
   </ol>
 </nav>
 
@@ -60,9 +60,16 @@ Memória, swap e carga decidem quantos agentes correm ao mesmo tempo, para que o
   <figcaption>Um dia num só chat: o relatório matinal, um e-mail que não pode esperar e uma tarefa concluída, sempre por iniciativa do comandante. Interface real, dados de demonstração.</figcaption>
 </figure>
 
-## 3. Aprende o seu modo {#learn}
+## 3. Aprende como trabalha {#learn}
 
-Uma correção diz-se uma só vez. Fica guardada com a data e passa a ser seguida pelo comandante e por todos os agentes; pode ler, editar e retirar cada uma. Os agentes trabalham nos projetos que já tem, com as apps e os servidores MCP que já usa. As ordens chegam por uma página web, uma app para iPhone, uma app para Mac, Discord, Telegram ou voz, numa só conversa com uma só memória.
+Cresce de duas formas: memória e autoevolução.
+
+- **A memória** é o que sabe: as suas preferências, os factos importantes, os trabalhos anteriores e as suas conclusões. Cada conversa, dispositivo e agente partilha-a.
+- **A autoevolução** é a forma como trabalha: melhora os seus próprios processos, verificações e código, e uma alteração só entra em vigor depois de os testes passarem.
+
+**Cada correção que faz torna-se uma lição.** Reconhece a correção por si, regista o que correu mal, porquê, e o que fazer daí em diante, e depois decide para onde vai a lição: o que é para lembrar vai para a memória, o que é para fazer de outra forma vai para a autoevolução. Não deverá ter de o dizer duas vezes.
+
+Pode ler, editar ou desativar cada entrada. Os agentes trabalham nos projetos que já tem, com as suas próprias apps e servidores MCP. As ordens podem vir da web, da app para iPhone, da app para Mac, do Discord, do Telegram ou da voz, e todas partilham uma só memória.
 
 <figure class="fig">
   <img class="only-light" src="{{ '/assets/img/tenth-legion/learn-light.jpg' | relative_url }}" alt="Ordens permanentes aprendidas com as correções, cada uma com data e âmbito" loading="lazy">
