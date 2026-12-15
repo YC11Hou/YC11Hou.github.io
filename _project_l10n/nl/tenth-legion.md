@@ -2,7 +2,7 @@
 lang: nl
 project: tenth-legion
 title: "Tenth Legion: één commandant en de agents die hij leidt"
-source_hash: 628f90f49109
+source_hash: 651e3df483b1
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -10,8 +10,8 @@ source_hash: 628f90f49109
 <nav class="contrib">
   <p>Wat ik heb gebouwd · klik op een kaart</p>
   <ol>
-    <li><a href="#watch"><strong>Hij houdt de wacht</strong><span>Leest wat binnenkomt en spreekt als eerste</span></a></li>
-    <li><a href="#command"><strong>Hij voert het bevel</strong><span>Stuurt agents, oordeelt, plant opnieuw</span></a></li>
+    <li><a href="#command"><strong>Hij voert het bevel</strong><span>Eén bericht erin, afgerond werk eruit</span></a></li>
+    <li><a href="#initiative"><strong>Hij neemt het initiatief</strong><span>Bewaakt elke bron, werkt terwijl jij rust</span></a></li>
     <li><a href="#learn"><strong>Hij leert jouw manier</strong><span>Elke correctie wordt een vast bevel</span></a></li>
   </ol>
 </nav>
@@ -22,21 +22,21 @@ Elke agent is een Claude Code-sessie. Het werk verdelen, controleren, riskante a
 
 {% include svg_figure.liquid name="tenth_legion_team" caption="Eén bevel, drie agents tegelijk. Elk werkt in zijn eigen projectmap; de commandant beoordeelt elk resultaat aan de hand van een checklist, stuurt terug wat tekortschiet, plant opnieuw en rapporteert." %}
 
-## 1. Hij houdt de wacht {#watch}
+## 1. Hij voert het bevel {#command}
 
-De commandant wacht niet tot er een venster wordt geopend. Nieuwe e-mails, sms'en en iMessages worden binnen ongeveer een minuut gelezen. Nieuwsbrieven, reclame en codes vallen weg; van de rest krijg je de conclusie, de deadline in je eigen tijdzone en de volgende stap.
+Je praat met de commandant en met niemand anders. Hij regelt beide kanten van het werk.
 
-Een ochtendrapport vermeldt wat je tijd waard is, wat er afloopt en wat de agents 's nachts hebben gedaan. Antwoorden worden geschreven als je erom vraagt en gaan alleen op jouw bevel de deur uit.
+**Overdracht.** Beschrijf wat je wilt, zo ruw als je wilt. De commandant bepaalt bij welk project het hoort en zet in die map een agent aan het werk. Je zoekt nooit naar de map en schrijft nooit een prompt. Elke agent krijgt dezelfde opdracht in vijf delen:
 
-<figure class="fig">
-  <img class="only-light" src="{{ '/assets/img/tenth-legion/watch-light.jpg' | relative_url }}" alt="Een chat waarin de commandant begint met een ochtendrapport, een dringende e-mail en een voltooide taak" loading="lazy">
-  <img class="only-dark" src="{{ '/assets/img/tenth-legion/watch-dark.jpg' | relative_url }}" alt="Een chat waarin de commandant begint met een ochtendrapport, een dringende e-mail en een voltooide taak" loading="lazy">
-  <figcaption>Een dag in één chat: het ochtendrapport, een e-mail die niet kan wachten en een voltooide taak, telkens op initiatief van de commandant. Echte interface, demogegevens.</figcaption>
-</figure>
+| Deel | Wat erin staat |
+| --- | --- |
+| Verzoek | Wat je hebt gevraagd, in je eigen woorden |
+| Achtergrond | Wat ertoe leidde, uit het gesprek gehaald |
+| Probleem | Wat er nu mis is of ontbreekt |
+| Doel | Wat waar moet zijn als het werk klaar is |
+| Regels | De vaste regels waar elke agent zich aan houdt |
 
-## 2. Hij voert het bevel {#command}
-
-Voor het werk begint, wordt een bevel een acceptatiechecklist. Elke agent werkt in de projectmap waar het werk thuishoort, volgens de instructies van die map, en losstaande taken lopen tegelijk. Resultaten worden beoordeeld op bewijs: bestanden, uitvoer van opdrachten, schermafbeeldingen van de voltooide toestand. Wat tekortschiet, gaat terug met de hiaten benoemd. Na vier plannen zonder vooruitgang stopt de commandant en vertelt hij wat hij heeft geprobeerd.
+**Toezicht.** De commandant houdt van elke agent een actueel overzicht bij en controleert elk resultaat aan de hand van een checklist die vooraf is geschreven. Hij oordeelt op bewijs: bestanden, uitvoer van opdrachten, schermafbeeldingen. Wat tekortschiet, gaat terug met de hiaten benoemd, en een afgebroken klus wordt weer opgepakt. Zo blijft lang werk op koers.
 
 Geheugen, swap en belasting bepalen hoeveel agents tegelijk draaien, zodat de Mac van jou blijft. Versturen, annuleren, afwijzen en force-pushen stoppen bij een poort die controleert of jij het hebt bevolen.
 
@@ -44,6 +44,20 @@ Geheugen, swap en belasting bepalen hoeveel agents tegelijk draaien, zodat de Ma
   <img class="only-light" src="{{ '/assets/img/tenth-legion/command-light.jpg' | relative_url }}" alt="Eén bericht wordt twee taken in twee projecten, met een paneel dat elke agent toont" loading="lazy">
   <img class="only-dark" src="{{ '/assets/img/tenth-legion/command-dark.jpg' | relative_url }}" alt="Eén bericht wordt twee taken in twee projecten, met een paneel dat elke agent toont" loading="lazy">
   <figcaption>Eén bericht wordt twee taken in twee projecten. Het paneel toont elke agent, zijn checklist en wat op jou wacht. Echte interface, demogegevens.</figcaption>
+</figure>
+
+<span id="watch"></span>
+
+## 2. Hij neemt het initiatief {#initiative}
+
+**Hij blijft op de hoogte.** Nieuwe e-mails, sms'en en iMessages worden binnen ongeveer een minuut gelezen. Elk uur gaat een volledige ronde langs al je verbonden bronnen. Voeg er meer toe via MCP en ze draaien mee in dezelfde ronde. Je krijgt ongevraagd de conclusie, de deadline in je eigen tijdzone en de volgende stap.
+
+**Hij vindt werk dat de moeite waard is.** Als je weg bent en de Mac ruimte over heeft, gebruikt hij wat hij heeft geleerd om iets te kiezen dat voor jou waardevol is, werkt eraan en zet het resultaat in je ochtendrapport. Dit werk blijft in één afgesloten map: hij verstuurt niets en geeft niets uit.
+
+<figure class="fig">
+  <img class="only-light" src="{{ '/assets/img/tenth-legion/watch-light.jpg' | relative_url }}" alt="Een chat waarin de commandant begint met een ochtendrapport, een dringende e-mail en een voltooide taak" loading="lazy">
+  <img class="only-dark" src="{{ '/assets/img/tenth-legion/watch-dark.jpg' | relative_url }}" alt="Een chat waarin de commandant begint met een ochtendrapport, een dringende e-mail en een voltooide taak" loading="lazy">
+  <figcaption>Een dag in één chat: het ochtendrapport, een e-mail die niet kan wachten en een voltooide taak, telkens op initiatief van de commandant. Echte interface, demogegevens.</figcaption>
 </figure>
 
 ## 3. Hij leert jouw manier {#learn}

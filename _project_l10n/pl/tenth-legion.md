@@ -2,7 +2,7 @@
 lang: pl
 project: tenth-legion
 title: "Tenth Legion: jeden dowódca i agenci, którymi kieruje"
-source_hash: 628f90f49109
+source_hash: 651e3df483b1
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -10,8 +10,8 @@ source_hash: 628f90f49109
 <nav class="contrib">
   <p>Co zbudowałem · kliknij kartę</p>
   <ol>
-    <li><a href="#watch"><strong>Trzyma wartę</strong><span>Czyta, co przychodzi, i odzywa się pierwszy</span></a></li>
-    <li><a href="#command"><strong>Dowodzi</strong><span>Wysyła agentów, ocenia, planuje ponownie</span></a></li>
+    <li><a href="#command"><strong>Dowodzi</strong><span>Jedna wiadomość na wejściu, gotowa praca na wyjściu</span></a></li>
+    <li><a href="#initiative"><strong>Przejmuje inicjatywę</strong><span>Pilnuje każdego źródła, pracuje, gdy odpoczywasz</span></a></li>
     <li><a href="#learn"><strong>Uczy się Twoich zwyczajów</strong><span>Każda poprawka staje się stałym rozkazem</span></a></li>
   </ol>
 </nav>
@@ -22,21 +22,21 @@ Każdy agent to sesja Claude Code. Rozdzielanie pracy, jej sprawdzanie, zatrzymy
 
 {% include svg_figure.liquid name="tenth_legion_team" caption="Jeden rozkaz, trzech agentów naraz. Każdy pracuje we własnym folderze projektu; dowódca ocenia każdy wynik według listy kontrolnej, odsyła to, co nie wystarcza, planuje ponownie i składa raport." %}
 
-## 1. Trzyma wartę {#watch}
+## 1. Dowodzi {#command}
 
-Dowódca nie czeka, aż ktoś otworzy okno. Nowe e-maile, SMS-y i iMessage są czytane w ciągu około minuty. Newslettery, promocje i kody są pomijane; z reszty dostajesz wniosek, termin w Twojej strefie czasowej i następny krok.
+Rozmawiasz z dowódcą i z nikim innym. To on prowadzi oba końce pracy.
 
-Poranny raport mówi, co jest warte Twojego czasu, co ma termin i co agenci zrobili w nocy. Odpowiedzi powstają na Twoją prośbę i wychodzą tylko na Twój rozkaz.
+**Przekazanie.** Opisz, czego chcesz, choćby bardzo ogólnie. Dowódca ustala, do którego projektu to należy, i kieruje agenta do pracy w tym folderze. Nigdy nie szukasz folderu ani nie piszesz promptu. Każdy agent dostaje to samo pięcioczęściowe zlecenie:
 
-<figure class="fig">
-  <img class="only-light" src="{{ '/assets/img/tenth-legion/watch-light.jpg' | relative_url }}" alt="Czat, w którym dowódca zaczyna od porannego raportu, pilnego e-maila i ukończonego zadania" loading="lazy">
-  <img class="only-dark" src="{{ '/assets/img/tenth-legion/watch-dark.jpg' | relative_url }}" alt="Czat, w którym dowódca zaczyna od porannego raportu, pilnego e-maila i ukończonego zadania" loading="lazy">
-  <figcaption>Dzień w jednym czacie: poranny raport, e-mail, który nie może czekać, i ukończone zadanie, za każdym razem z inicjatywy dowódcy. Prawdziwy interfejs, dane demonstracyjne.</figcaption>
-</figure>
+| Część | Co zawiera |
+| --- | --- |
+| Prośba | To, o co prosisz, Twoimi słowami |
+| Tło | Co do tego doprowadziło, na podstawie rozmowy |
+| Problem | Co jest teraz nie tak lub czego brakuje |
+| Cel | Co musi być spełnione, gdy praca jest skończona |
+| Zasady | Stałe zasady, których trzyma się każdy agent |
 
-## 2. Dowodzi {#command}
-
-Zanim zacznie się praca, rozkaz staje się listą kryteriów odbioru. Każdy agent działa w folderze właściwego projektu, według instrukcji tego folderu, a niezależne zadania biegną równocześnie. Wyniki ocenia się na podstawie dowodów: plików, wyjścia poleceń, zrzutów pokazujących stan końcowy. To, co nie wystarcza, wraca ze wskazanymi brakami. Po czterech planach bez postępu dowódca zatrzymuje się i mówi, czego próbował.
+**Nadzór.** Dowódca prowadzi na bieżąco zapis każdego agenta i sprawdza każdy wynik według listy napisanej przed startem. Ocenia na podstawie dowodów: plików, wyjścia poleceń, zrzutów ekranu. To, co nie wystarcza, wraca ze wskazanymi brakami, a przerwane zadanie jest podejmowane na nowo. Dzięki temu długa praca trzyma kurs.
 
 Pamięć, swap i obciążenie decydują, ilu agentów działa naraz, więc Mac pozostaje do Twojej dyspozycji. Wysyłanie, anulowanie, odmowa i force-push zatrzymują się na bramce, która sprawdza, czy padł Twój rozkaz.
 
@@ -44,6 +44,20 @@ Pamięć, swap i obciążenie decydują, ilu agentów działa naraz, więc Mac p
   <img class="only-light" src="{{ '/assets/img/tenth-legion/command-light.jpg' | relative_url }}" alt="Jedna wiadomość staje się dwoma zadaniami w dwóch projektach, obok panel z listą agentów" loading="lazy">
   <img class="only-dark" src="{{ '/assets/img/tenth-legion/command-dark.jpg' | relative_url }}" alt="Jedna wiadomość staje się dwoma zadaniami w dwóch projektach, obok panel z listą agentów" loading="lazy">
   <figcaption>Jedna wiadomość staje się dwoma zadaniami w dwóch projektach. Panel pokazuje każdego agenta, jego listę kontrolną i to, co czeka na Ciebie. Prawdziwy interfejs, dane demonstracyjne.</figcaption>
+</figure>
+
+<span id="watch"></span>
+
+## 2. Przejmuje inicjatywę {#initiative}
+
+**Jest na bieżąco.** Nowe e-maile, SMS-y i iMessage są czytane w ciągu około minuty. Co godzinę pełny obchód przechodzi przez wszystkie podłączone źródła. Dodaj kolejne przez MCP, a dołączą do tego samego obchodu. Bez pytania dostajesz wniosek, termin w Twojej strefie czasowej i następny krok.
+
+**Znajduje pracę wartą wykonania.** Gdy Cię nie ma, a Mac ma zapas mocy, wykorzystuje to, czego się nauczył, by wybrać coś dla Ciebie cennego, pracuje nad tym i umieszcza wynik w porannym raporcie. Ta praca pozostaje w jednym odizolowanym folderze: niczego nie wysyła i niczego nie wydaje.
+
+<figure class="fig">
+  <img class="only-light" src="{{ '/assets/img/tenth-legion/watch-light.jpg' | relative_url }}" alt="Czat, w którym dowódca zaczyna od porannego raportu, pilnego e-maila i ukończonego zadania" loading="lazy">
+  <img class="only-dark" src="{{ '/assets/img/tenth-legion/watch-dark.jpg' | relative_url }}" alt="Czat, w którym dowódca zaczyna od porannego raportu, pilnego e-maila i ukończonego zadania" loading="lazy">
+  <figcaption>Dzień w jednym czacie: poranny raport, e-mail, który nie może czekać, i ukończone zadanie, za każdym razem z inicjatywy dowódcy. Prawdziwy interfejs, dane demonstracyjne.</figcaption>
 </figure>
 
 ## 3. Uczy się Twoich zwyczajów {#learn}

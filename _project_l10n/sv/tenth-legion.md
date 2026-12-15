@@ -2,7 +2,7 @@
 lang: sv
 project: tenth-legion
 title: "Tenth Legion: en befälhavare och agenterna den leder"
-source_hash: 628f90f49109
+source_hash: 651e3df483b1
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -10,8 +10,8 @@ source_hash: 628f90f49109
 <nav class="contrib">
   <p>Vad jag har byggt · klicka på ett kort</p>
   <ol>
-    <li><a href="#watch"><strong>Den håller vakt</strong><span>Läser det som kommer in och talar först</span></a></li>
-    <li><a href="#command"><strong>Den för befälet</strong><span>Skickar agenter, bedömer, planerar om</span></a></li>
+    <li><a href="#command"><strong>Den för befälet</strong><span>Ett meddelande in, färdigt arbete ut</span></a></li>
+    <li><a href="#initiative"><strong>Den tar initiativet</strong><span>Bevakar varje källa, arbetar medan du vilar</span></a></li>
     <li><a href="#learn"><strong>Den lär sig ditt sätt</strong><span>Varje rättelse blir en stående order</span></a></li>
   </ol>
 </nav>
@@ -22,21 +22,21 @@ Varje agent är en Claude Code-session. Att fördela arbetet, kontrollera det, s
 
 {% include svg_figure.liquid name="tenth_legion_team" caption="En order, tre agenter samtidigt. Var och en arbetar i sin egen projektmapp; befälhavaren bedömer varje resultat mot en checklista, skickar tillbaka det som brister, planerar om och rapporterar." %}
 
-## 1. Den håller vakt {#watch}
+## 1. Den för befälet {#command}
 
-Befälhavaren väntar inte på att ett fönster öppnas. Nya mejl, sms och iMessage läses inom ungefär en minut. Nyhetsbrev, reklam och koder sållas bort; för resten får du slutsatsen, tidsfristen i din egen tidszon och nästa steg.
+Du pratar med befälhavaren och ingen annan. Den sköter båda ändarna av arbetet.
 
-En morgonrapport säger vad som är värt din tid, vad som förfaller och vad agenterna gjorde under natten. Svar skrivs när du ber om det och skickas bara på din order.
+**Överlämning.** Beskriv vad du vill, så ungefärligt du vill. Befälhavaren avgör vilket projekt det hör till och sätter en agent i arbete i den mappen. Du letar aldrig efter mappen och skriver aldrig någon prompt. Varje agent får samma uppdrag i fem delar:
 
-<figure class="fig">
-  <img class="only-light" src="{{ '/assets/img/tenth-legion/watch-light.jpg' | relative_url }}" alt="En chatt där befälhavaren inleder med en morgonrapport, ett brådskande mejl och en slutförd uppgift" loading="lazy">
-  <img class="only-dark" src="{{ '/assets/img/tenth-legion/watch-dark.jpg' | relative_url }}" alt="En chatt där befälhavaren inleder med en morgonrapport, ett brådskande mejl och en slutförd uppgift" loading="lazy">
-  <figcaption>En dag i en enda chatt: morgonrapporten, ett mejl som inte kan vänta och en slutförd uppgift, varje gång på befälhavarens initiativ. Verkligt gränssnitt, demodata.</figcaption>
-</figure>
+| Del | Vad den innehåller |
+| --- | --- |
+| Begäran | Vad du bad om, med dina egna ord |
+| Bakgrund | Vad som ledde dit, hämtat ur samtalet |
+| Problem | Vad som är fel eller saknas just nu |
+| Mål | Vad som måste vara uppfyllt när arbetet är klart |
+| Regler | De stående regler som varje agent följer |
 
-## 2. Den för befälet {#command}
-
-Innan arbetet börjar blir ordern en checklista för godkännande. Varje agent arbetar i den projektmapp uppgiften hör till, enligt mappens egna instruktioner, och oberoende uppgifter körs samtidigt. Resultat bedöms på bevis: filer, kommandoutdata, skärmbilder som visar det färdiga läget. Det som brister går tillbaka med luckorna namngivna. Efter fyra planer utan framsteg stannar befälhavaren och berättar vad den har prövat.
+**Tillsyn.** Befälhavaren för löpande register över varje agent och kontrollerar varje resultat mot en checklista som skrevs före start. Den bedömer på bevis: filer, kommandoutdata, skärmbilder. Det som brister går tillbaka med luckorna namngivna, och ett avbrutet jobb tas upp igen. Det är det som håller långt arbete på rätt kurs.
 
 Minne, swap och belastning avgör hur många agenter som körs samtidigt, så att datorn förblir din att använda. Att skicka, avboka, avböja och force-pusha stannar vid en spärr som kontrollerar att du har gett ordern.
 
@@ -44,6 +44,20 @@ Minne, swap och belastning avgör hur många agenter som körs samtidigt, så at
   <img class="only-light" src="{{ '/assets/img/tenth-legion/command-light.jpg' | relative_url }}" alt="Ett meddelande blir två uppgifter i två projekt, med en panel som listar varje agent" loading="lazy">
   <img class="only-dark" src="{{ '/assets/img/tenth-legion/command-dark.jpg' | relative_url }}" alt="Ett meddelande blir två uppgifter i två projekt, med en panel som listar varje agent" loading="lazy">
   <figcaption>Ett meddelande blir två uppgifter i två projekt. Panelen visar varje agent, dess checklista och vad som väntar på dig. Verkligt gränssnitt, demodata.</figcaption>
+</figure>
+
+<span id="watch"></span>
+
+## 2. Den tar initiativet {#initiative}
+
+**Den håller sig informerad.** Nya mejl, sms och iMessage läses inom ungefär en minut. Varje timme går en hel runda igenom alla dina anslutna källor. Lägg till fler via MCP, så ingår de i samma runda. Du får slutsatsen, tidsfristen i din egen tidszon och nästa steg utan att fråga.
+
+**Den hittar arbete som är värt att göra.** När du är borta och datorn har utrymme använder den det den har lärt sig för att välja något som är värdefullt för dig, arbetar med det och lägger resultatet i din morgonrapport. Arbetet stannar i en avskild mapp: den skickar ingenting och spenderar ingenting.
+
+<figure class="fig">
+  <img class="only-light" src="{{ '/assets/img/tenth-legion/watch-light.jpg' | relative_url }}" alt="En chatt där befälhavaren inleder med en morgonrapport, ett brådskande mejl och en slutförd uppgift" loading="lazy">
+  <img class="only-dark" src="{{ '/assets/img/tenth-legion/watch-dark.jpg' | relative_url }}" alt="En chatt där befälhavaren inleder med en morgonrapport, ett brådskande mejl och en slutförd uppgift" loading="lazy">
+  <figcaption>En dag i en enda chatt: morgonrapporten, ett mejl som inte kan vänta och en slutförd uppgift, varje gång på befälhavarens initiativ. Verkligt gränssnitt, demodata.</figcaption>
 </figure>
 
 ## 3. Den lär sig ditt sätt {#learn}

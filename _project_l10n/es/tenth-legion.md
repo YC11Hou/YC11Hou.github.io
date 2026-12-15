@@ -2,7 +2,7 @@
 lang: es
 project: tenth-legion
 title: "Tenth Legion: un comandante y los agentes que dirige"
-source_hash: 628f90f49109
+source_hash: 651e3df483b1
 ---
 
 {% include project_code.liquid project="tenth-legion" %}
@@ -10,8 +10,8 @@ source_hash: 628f90f49109
 <nav class="contrib">
   <p>Lo que he construido · haz clic en una tarjeta</p>
   <ol>
-    <li><a href="#watch"><strong>Vigila</strong><span>Lee lo que llega y habla primero</span></a></li>
-    <li><a href="#command"><strong>Dirige</strong><span>Envía agentes, juzga y replanifica</span></a></li>
+    <li><a href="#command"><strong>Dirige</strong><span>Entra un mensaje, sale el trabajo terminado</span></a></li>
+    <li><a href="#initiative"><strong>Toma la iniciativa</strong><span>Vigila cada fuente y trabaja mientras descansas</span></a></li>
     <li><a href="#learn"><strong>Aprende tu manera</strong><span>Cada corrección se vuelve una orden permanente</span></a></li>
   </ol>
 </nav>
@@ -22,21 +22,21 @@ Cada agente es una sesión de Claude Code. Repartir el trabajo, revisarlo, frena
 
 {% include svg_figure.liquid name="tenth_legion_team" caption="Una orden, tres agentes a la vez. Cada uno trabaja en su propia carpeta de proyecto; el comandante juzga cada resultado con una lista de control, devuelve lo que no basta, replanifica e informa." %}
 
-## 1. Vigila {#watch}
+## 1. Dirige {#command}
 
-El comandante no espera a que abras una ventana. Los correos, SMS e iMessages nuevos se leen en un minuto aproximadamente. Boletines, promociones y códigos se descartan; del resto recibes la conclusión, el plazo en tu zona horaria y el siguiente paso.
+Hablas con el comandante y con nadie más. Él lleva los dos extremos del trabajo.
 
-Un informe matinal dice qué merece tu tiempo, qué vence y qué hicieron los agentes durante la noche. Las respuestas se escriben cuando las pides y solo salen con tu orden.
+**Traspaso.** Describe lo que quieres, tan a grandes rasgos como quieras. El comandante determina a qué proyecto pertenece y pone a un agente a trabajar en esa carpeta. Nunca buscas la carpeta ni escribes un prompt. Cada agente recibe el mismo encargo en cinco partes:
 
-<figure class="fig">
-  <img class="only-light" src="{{ '/assets/img/tenth-legion/watch-light.jpg' | relative_url }}" alt="Un chat en el que el comandante abre con un informe matinal, un correo urgente y una tarea terminada" loading="lazy">
-  <img class="only-dark" src="{{ '/assets/img/tenth-legion/watch-dark.jpg' | relative_url }}" alt="Un chat en el que el comandante abre con un informe matinal, un correo urgente y una tarea terminada" loading="lazy">
-  <figcaption>Un día en un solo chat: el informe matinal, un correo que no puede esperar y una tarea terminada, siempre por iniciativa del comandante. Interfaz real, datos de demostración.</figcaption>
-</figure>
+| Parte | Qué contiene |
+| --- | --- |
+| Petición | Lo que pediste, con tus propias palabras |
+| Contexto | Lo que llevó a ello, tomado de la conversación |
+| Problema | Lo que falla o falta ahora mismo |
+| Objetivo | Lo que debe cumplirse cuando el trabajo esté hecho |
+| Reglas | Las reglas permanentes que sigue cada agente |
 
-## 2. Dirige {#command}
-
-Antes de empezar, la orden se convierte en una lista de criterios de aceptación. Cada agente trabaja en la carpeta de su proyecto, con las instrucciones de esa carpeta, y los trabajos no relacionados avanzan a la vez. Los resultados se juzgan con pruebas: archivos, salidas de comandos, capturas que muestran el estado final. Lo que no basta vuelve con las carencias señaladas. Tras cuatro planes sin avance, el comandante se detiene y te dice qué intentó.
+**Supervisión.** El comandante lleva un registro en vivo de cada agente y comprueba cada resultado con una lista escrita antes de empezar. Juzga con pruebas: archivos, salidas de comandos, capturas. Lo que no basta vuelve con las carencias señaladas, y un trabajo que quedó cortado se retoma. Eso es lo que mantiene encaminado un trabajo largo.
 
 La memoria, el swap y la carga deciden cuántos agentes trabajan a la vez, para que el Mac siga siendo tuyo. Enviar, cancelar, rechazar y forzar un push se detienen en un control que comprueba que lo ordenaste.
 
@@ -44,6 +44,20 @@ La memoria, el swap y la carga deciden cuántos agentes trabajan a la vez, para 
   <img class="only-light" src="{{ '/assets/img/tenth-legion/command-light.jpg' | relative_url }}" alt="Un mensaje se convierte en dos trabajos en dos proyectos, con un panel que lista cada agente" loading="lazy">
   <img class="only-dark" src="{{ '/assets/img/tenth-legion/command-dark.jpg' | relative_url }}" alt="Un mensaje se convierte en dos trabajos en dos proyectos, con un panel que lista cada agente" loading="lazy">
   <figcaption>Un mensaje se convierte en dos trabajos en dos proyectos. El panel muestra cada agente, su lista de control y lo que espera por ti. Interfaz real, datos de demostración.</figcaption>
+</figure>
+
+<span id="watch"></span>
+
+## 2. Toma la iniciativa {#initiative}
+
+**Se mantiene informado.** Los correos, SMS e iMessages nuevos se leen en un minuto aproximadamente. Cada hora, una ronda completa recorre todas tus fuentes conectadas. Añade más mediante MCP y se suman a la misma ronda. Recibes la conclusión, el plazo en tu zona horaria y el siguiente paso, sin preguntar.
+
+**Encuentra trabajo que vale la pena.** Cuando no estás y el Mac tiene margen, usa lo que ha aprendido para elegir algo valioso para ti, trabaja en ello y deja el resultado en tu informe matinal. Este trabajo se queda en una carpeta aislada: no envía nada ni gasta nada.
+
+<figure class="fig">
+  <img class="only-light" src="{{ '/assets/img/tenth-legion/watch-light.jpg' | relative_url }}" alt="Un chat en el que el comandante abre con un informe matinal, un correo urgente y una tarea terminada" loading="lazy">
+  <img class="only-dark" src="{{ '/assets/img/tenth-legion/watch-dark.jpg' | relative_url }}" alt="Un chat en el que el comandante abre con un informe matinal, un correo urgente y una tarea terminada" loading="lazy">
+  <figcaption>Un día en un solo chat: el informe matinal, un correo que no puede esperar y una tarea terminada, siempre por iniciativa del comandante. Interfaz real, datos de demostración.</figcaption>
 </figure>
 
 ## 3. Aprende tu manera {#learn}
