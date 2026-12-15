@@ -16,7 +16,8 @@
   view-transition-name: topbar;
 }
 
-.mobile-bottom-nav {
+// On the capsule, not its wrapper: a named ancestor switches off the glass blur
+.mobile-bottom-nav-bar {
   view-transition-name: dock;
 }
 

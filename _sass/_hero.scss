@@ -238,10 +238,10 @@ html[data-home-rail="open"] .rail-collapse {
   }
 
   &.is-primary {
-    background: #e8794a;
-    border-color: #e8794a;
+    background: #b5461f;
+    border-color: #b5461f;
     color: #fff;
-    box-shadow: 0 8px 28px rgba(232, 121, 74, 0.4);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
 
     &::after {
       content: "→";
@@ -253,10 +253,10 @@ html[data-home-rail="open"] .rail-collapse {
 
     &:hover,
     &:focus-visible {
-      background: #f08a5d;
-      border-color: #f08a5d;
+      background: #c9532a;
+      border-color: #c9532a;
       color: #fff;
-      box-shadow: 0 12px 34px rgba(232, 121, 74, 0.5);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
 
       &::after {
         transform: translateX(3px);
@@ -449,6 +449,12 @@ html[data-home-rail="open"] .rail-collapse {
   // Six tabs in the dock once Home is in: proportional sentence-case labels
   // (the mono caps do not fit five page names at 375 px) and an icon-only
   // theme toggle so the page tabs keep their room.
+  // The landing dock floats over dark video in both themes
+  html[data-home-rail] .mobile-bottom-nav-item:not(.active) {
+    color: #fff;
+    opacity: 0.85;
+  }
+
   .mobile-bottom-nav-bar:has(> .mobile-nav-home) {
     .mobile-bottom-nav-item {
       min-width: 0;
