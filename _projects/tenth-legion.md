@@ -2,7 +2,7 @@
 layout: page
 title: "Tenth Legion: One Commander and the Agents It Leads"
 description: "You give the order. The legion gets it done. Tenth Legion is a team of AI agents that lives on your Mac. Say what you need in one message, and the lead agent splits up the work and puts several agents on it at once. It follows through: every result is checked and sent back if it falls short, urgent messages reach you without asking, and a correction made once is kept for good."
-img: assets/img/tenth-legion/cover.jpg
+img: assets/img/tenth-legion/cover-v4.jpg
 importance: 5
 category: side
 org: side
