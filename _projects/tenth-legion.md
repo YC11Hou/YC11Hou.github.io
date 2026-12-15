@@ -7,8 +7,8 @@ importance: 5
 category: side
 org: side
 i18n_key: tenth_legion
-start: 2026-03
-end: Present
+start: 2026-09
+end: 2026-12
 meta: Claude Code · Python · macOS
 ---
 
