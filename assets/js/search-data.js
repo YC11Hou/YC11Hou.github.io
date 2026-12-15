@@ -70,7 +70,7 @@ ninja.data = [{
               window.location.href = "/projects/4_exploration_vehicle/";
             },},{id: "projects-tenth-legion-one-commander-and-the-agents-it-leads",
           title: 'Tenth Legion: One Commander and the Agents It Leads',
-          description: "You give the order. The legion gets it done. Tenth Legion is a team of AI agents that lives on your Mac, led by one commander, and the commander is the only one you talk to. Say roughly what you want. It finds the right project, briefs the agents, sets several to work at once, follows them through, and calls the job done only when the result passes its checks. When you say nothing, it still checks your messages and uses idle time for work worth doing. With memory and self-evolution, it knows you better the more you use it.",
+          description: "You give the order. The legion gets it done. Tenth Legion is a team of AI agents that lives on your Mac, led by one commander, and the commander is the only one you talk to.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/tenth-legion/";
             },},{
