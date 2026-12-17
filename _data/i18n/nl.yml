@@ -42,6 +42,8 @@ ui:
   anonymous: "Anoniem"
   guestbook: "Notities van bezoekers"
   loading: "Laden…"
+  play_video: "Video afspelen"
+  watch_on_x: "Bekijk op X"
   present: Heden
   role: M.Sc. ECE · NUS<br>Embodied AI · Robotleren
   colophon: Singapore

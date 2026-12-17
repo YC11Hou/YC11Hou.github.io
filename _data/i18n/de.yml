@@ -42,6 +42,8 @@ ui:
   anonymous: "Anonym"
   guestbook: "Notizen von Besuchern"
   loading: "Lädt…"
+  play_video: "Video abspielen"
+  watch_on_x: "Auf X ansehen"
   present: Heute
   role: M.Sc. ECE · NUS<br>Embodied AI · Robotisches Lernen
   colophon: Singapur

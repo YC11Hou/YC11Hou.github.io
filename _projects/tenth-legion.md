@@ -4,6 +4,14 @@ title: "Tenth Legion: One Commander and the Agents It Leads"
 description: "You give the order. The legion gets it done. Tenth Legion is a team of AI agents that lives on your Mac, led by one commander, and the commander is the only one you talk to."
 img: assets/img/tenth-legion/cover-v8.jpg
 cover: true
+film:
+  src: assets/video/tenth-legion/tenth-legion-film-en.mp4
+  poster: assets/video/tenth-legion/tenth-legion-film-en-poster.jpg
+  src_zh: assets/video/tenth-legion/tenth-legion-film-zh.mp4
+  poster_zh: assets/video/tenth-legion/tenth-legion-film-zh-poster.jpg
+  play_at: [31%, 71%]
+  x: https://x.com/Y__HOU/status/2133520978013716573
+  bilibili: https://www.bilibili.com/video/BV1x4mfz1EWi
 github: https://github.com/YC11Hou/tenth-legion
 importance: 5
 category: side

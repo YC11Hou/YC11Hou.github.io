@@ -42,6 +42,8 @@ ui:
   anonymous: "Anonim"
   guestbook: "Notatki od odwiedzających"
   loading: "Ładowanie…"
+  play_video: "Odtwórz film"
+  watch_on_x: "Obejrzyj na X"
   present: obecnie
   role: M.Sc. ECE · NUS<br>Ucieleśniona SI · Uczenie robotów
   colophon: Singapur

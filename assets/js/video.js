@@ -111,6 +111,36 @@
     wire(document);
   });
 
+  // Project film: poster with one play button; the native controls take over from the first play.
+  // On a language with its own file (data-src-<lang>) that file replaces the default, back on the poster.
+  Array.prototype.forEach.call(document.querySelectorAll(".page-film video"), function (v) {
+    var button = v.parentElement.querySelector(".film-play");
+    var base = { src: v.getAttribute("src"), poster: v.getAttribute("poster") };
+    function rest(on) {
+      v.controls = !on;
+      button.hidden = !on;
+    }
+    function localize() {
+      var lang = window.siteI18n ? window.siteI18n.current() : "en";
+      var src = v.getAttribute("data-src-" + lang) || base.src;
+      if (v.getAttribute("src") === src) return;
+      v.pause();
+      v.poster = v.getAttribute("data-poster-" + lang) || base.poster;
+      v.src = src; // no load(): an explicit call would ignore preload="none" and fetch the film
+      rest(true);
+    }
+    button.addEventListener("click", function () {
+      v.play().catch(function () {});
+      v.focus();
+    });
+    v.addEventListener("play", function () {
+      rest(false);
+    });
+    rest(true);
+    localize();
+    document.addEventListener("i18n:applied", localize);
+  });
+
   // Publications: the "Video" link opens its own panel (and closes the abstract), not the abstract
   Array.prototype.forEach.call(document.querySelectorAll("a.video-toggle"), function (a) {
     a.addEventListener("click", function (e) {

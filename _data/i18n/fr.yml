@@ -42,6 +42,8 @@ ui:
   anonymous: "Anonyme"
   guestbook: "Mots des visiteurs"
   loading: "Chargement…"
+  play_video: "Lire la vidéo"
+  watch_on_x: "Voir sur X"
   present: Aujourd'hui
   role: M.Sc. ECE · NUS<br>IA incarnée · Apprentissage robotique
   colophon: Singapour

@@ -42,6 +42,8 @@ ui:
   anonymous: "Аноним"
   guestbook: "Заметки посетителей"
   loading: "Загрузка…"
+  play_video: "Воспроизвести видео"
+  watch_on_x: "Смотреть в X"
   present: наст. время
   role: M.Sc. ECE · NUS<br>Воплощённый ИИ · Обучение роботов
   colophon: Сингапур

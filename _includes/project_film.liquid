@@ -1,0 +1,25 @@
+{% comment %} One click-to-play film with sound; assets/js/video.js swaps in the _zh file on the Chinese page. Nothing but the poster loads before the click. {% endcomment %}
+<figure class="page-film">
+  <div class="film-frame">
+    <video
+      controls
+      playsinline
+      preload="none"
+      width="1920"
+      height="1080"
+      aria-label="{{ page.title | escape }}"
+      src="{{ include.film.src | relative_url }}"
+      poster="{{ include.film.poster | relative_url }}"
+      {% if include.film.src_zh %}
+        data-src-zh="{{ include.film.src_zh | relative_url }}"
+        data-poster-zh="{{ include.film.poster_zh | relative_url }}"
+      {% endif %}
+    ></video>
+    <button class="film-play" type="button" hidden{% if include.film.play_at %} style="--play-x: {{ include.film.play_at[0] }}; --play-y: {{ include.film.play_at[1] }}"{% endif %} aria-label="{{ site.data.i18n.en.ui.play_video }}" data-i18n-attr="aria-label:ui.play_video"></button>
+  </div>
+  <figcaption>
+    <a href="{{ include.film.x }}" target="_blank" rel="noopener" data-i18n="ui.watch_on_x">{{ site.data.i18n.en.ui.watch_on_x }}</a>
+    <span aria-hidden="true">·</span>
+    <a href="{{ include.film.bilibili }}" target="_blank" rel="noopener">Bilibili</a>
+  </figcaption>
+</figure>

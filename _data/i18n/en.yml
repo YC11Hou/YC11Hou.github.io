@@ -45,6 +45,8 @@ ui:
   anonymous: "Anonymous"
   guestbook: "Notes from visitors"
   loading: "Loading…"
+  play_video: "Play video"
+  watch_on_x: "Watch on X"
   present: Present
   role: M.Sc. ECE · NUS<br>Embodied AI · Robot learning
   colophon: Singapore

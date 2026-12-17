@@ -90,6 +90,7 @@ One accent. Blue appears only inside figures. Text reaches 4.5:1 against its bac
 3. The landing loop is scenery only: four clips of equal length, 0.8 s cross-fades, last frame flows into the first.
 4. Raster figures get a 1 px `--rule` border and 6 px radius. Diagrams are inline SVG coloured by tokens, so they follow the theme; they scroll sideways below 600 px.
 5. All media are served from the site itself.
+6. A project film (`film:` in the front matter, `.page-film`) sits between the page head and the cover: 16:9, 6 px radius, poster with one play disc in the landing button's colour, native controls and sound from the first click, `preload="none"`. Links to other platforms go in the caption line.
 
 ## 9. Dark mode
 

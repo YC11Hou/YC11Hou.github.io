@@ -60,6 +60,11 @@ layout: default
     {% endif %}
   </header>
 
+  {% comment %} Film under the head, above the cover: set `film:` (src, poster, optional src_zh / poster_zh, x, bilibili). {% endcomment %}
+  {% if page.film %}
+    {% include project_film.liquid film=page.film %}
+  {% endif %}
+
   {% comment %} Wide cover under the head: set `cover: true`; the picture is the project's own `img` (16:9), so list and page always match. {% endcomment %}
   {% if page.cover and page.img %}
     <img

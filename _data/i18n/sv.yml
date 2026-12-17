@@ -42,6 +42,8 @@ ui:
   anonymous: "Anonym"
   guestbook: "Hälsningar från besökare"
   loading: "Laddar…"
+  play_video: "Spela upp videon"
+  watch_on_x: "Se på X"
   present: nu
   role: M.Sc. ECE · NUS<br>Förkroppsligad AI · Robotinlärning
   colophon: Singapore
