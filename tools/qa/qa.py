@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # Own backend only (likes / guestbook Worker); everything else must be self-hosted
 ALLOWED_HOSTS = {"yuchenhou-likes.yuchenhou.workers.dev"}
 base_host_global = [""]
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = os.environ.get("QA_CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")  # override from inside a sandbox
 PORT = int(os.environ.get("QA_PORT", 8797))  # override when another checkout is running the loop
 DEVPORT = int(os.environ.get("QA_DEVPORT", 9446))
 
