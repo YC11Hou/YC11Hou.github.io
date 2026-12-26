@@ -1,11 +1,11 @@
 metadata:
-  last_updated: '2026-12-25'
+  last_updated: '2026-12-26'
 papers:
   u-x6o8ySG0sC:
     citations: 24
     title: 'LangGap: Diagnosing and Closing the Language Gap in Vision-Language-Action Models'
     year: '2026'
   u5HHmVD_uO8C:
-    citations: 3
+    citations: 4
     title: 'AION: Aerial Indoor Object-Goal Navigation Using Dual-Policy Reinforcement Learning'
     year: '2026'
