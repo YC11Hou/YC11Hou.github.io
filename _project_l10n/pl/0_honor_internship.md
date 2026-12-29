@@ -2,7 +2,7 @@
 lang: pl
 project: 0_honor_internship
 title: "Honor Humanoid: RL na prawdziwym robocie dla VLA"
-source_hash: b1ae248d5011
+source_hash: ef752c57d91a
 ---
 
 Praca nad własnym **robotem humanoidalnym** firmy Honor: zbieranie danych teleoperacji, odtwarzanie, trening i wdrożenie na robocie, a także badania nad algorytmami **RL na prawdziwym robocie** dla modeli **Vision-Language-Action (VLA)** w niestandardowych zadaniach manipulacyjnych.
@@ -14,7 +14,7 @@ Praca nad własnym **robotem humanoidalnym** firmy Honor: zbieranie danych teleo
     <li><a href="#data-design"><strong>Projekt danych offline</strong><span>4 kategorie: śledzenie + odzyskiwanie</span></a></li>
     <li><a href="#infra"><strong>Infrastruktura treningu z przejęciem przez człowieka</strong><span>Przejęcie · pętla Actor–Learner–Robot · nowe zadanie ≈ 0% → 50%+</span></a></li>
     <li><a href="#algorithms"><strong>Algorytmy RL na prawdziwym robocie</strong><span>RECAP · RAPID · loko-manipulacja</span></a></li>
-    <li><a href="#rove"><strong>Reprodukcja ROVE</strong><span>Skuteczność autonomiczna 40% → 52%</span></a></li>
+    <li><a href="#reward"><strong>Nagroda i ponowny trening offline</strong><span>Klasyfikator sukcesu: 98.7% dokładności na klatkę</span></a></li>
     <li><a href="#debugging"><strong>Debugowanie na prawdziwym robocie</strong><span>6 błędów, każdy znaleziony sondą</span></a></li>
   </ol>
 </nav>
@@ -159,42 +159,37 @@ Cały stos — przejęcie, pętla uczenia na prawdziwym robocie, RECAP i RAPID �
 
 **Szczerze o metrykach:** etap SFT na prawdziwym robocie ma komplet liczb (55% / 50%). Po przejściu na zadanie loko wszystkie komponenty zostały zaimplementowane i podłączone, ale nie uzyskano na nim poprawy na poziomie metryk: dojrzałość sprzętu całego ciała i stosu lokomocji w tamtym czasie nie pozwalała na systematyczną ewaluację na prawdziwym robocie.
 
-## 5. Reprodukcja ROVE {#rove}
+## 5. Sygnał nagrody i ponowny trening offline {#reward}
 
-**Zadanie.** Humanoid stoi w miejscu — stopy unieruchomione, bez chodzenia — i dłonią podnosi telefon: precyzyjna manipulacja, w której drobne niewspółosiowienie szybko kończy się przejęciem przez człowieka.
+RL na prawdziwym robocie wymaga sędziego dla każdego epizodu oraz sposobu na wypróbowanie kolejnego algorytmu bez zajmowania robota. Zbudowałem jedno i drugie.
 
-ROVE (XPENG, arXiv:2606.17011) zachowuje szkielet RECAP z warunkowaniem przewagą (§4.1) i zmienia sposób punktowania przejęć przez człowieka. Zreprodukowałem go na bazie pipeline'u RECAP, za jednym przełącznikiem algorytmu — domyślna ścieżka RECAP pozostaje identyczna co do bitu, co wymuszają autotesty — i uruchomiłem Algorytm 1 z artykułu jako pętlę offline: wdrożenie i zbieranie → zwroty uwzględniające etap → odświeżenie wartości → przewagi i etykiety → warunkowy SFT. Tylko pierwszy krok wymaga robota; pozostałe cztery działają jednym poleceniem.
+### 5.1 Klasyfikator sukcesu jako nagroda {#reward-classifier}
 
-### 5.1 Zwrot uwzględniający etap {#rove-return}
-
-W RECAP epizod uratowany przez człowieka nadal liczy się jako sukces: jego zwrot rośnie o jeden w każdym kroku aż do 0, więc autonomiczne akcje, które _spowodowały_ przejęcie, wyglądają na stały postęp. Jedynym lekarstwem jest stała reguła oznaczająca 20 klatek przed przejęciem jako negatywne. ROVE dzieli taki epizod na trzy segmenty — wykonanie autonomiczne, adaptację (człowiek wciąż sprowadza robota z powrotem na tor) i odzyskiwanie — i księguje karę za porażkę C_fail w t_r, na końcu adaptacji. Segment autonomiczny, który doprowadził do przejęcia, dostaje teraz wynik na poziomie porażki, a odzyskiwanie zachowuje zwykły zwrot time-to-go.
-
-{% include svg_figure.liquid name="honor_rove_return" caption="Zwrot uwzględniający etap (równanie 2 z artykułu): −1 na krok, C_fail w t_r, klatki bezczynne (operator zmienia tryb) usunięte. Gdy t_r nie jest oznaczone, przyjmuje się moment przejęcia + 40 klatek (2 s); ablacja z artykułu traci 30 pp, gdy t_r umieszczono na początku przejęcia, więc domyślnie błądzimy w stronę późniejszego momentu. C_fail musi przekraczać najdłuższy odcinek w puli pozytywnej, inaczej nieudany epizod wyprzedziłby odzyskiwanie: zmierzona dolna granica na tych danych to 919, stąd C_fail = 1000 (500 z artykułu jest tu za mało). Zwroty zgadzały się z obliczeniem ręcznym co do bitu na 38 zarchiwizowanych epizodach." %}
-
-### 5.2 Optymistyczna estymacja wartości (OVE) {#rove-ove}
-
-Zwykła regresja Monte Carlo uczy się _średniego_ zwrotu. W stanach, które często kończą się przejęciem, średnia jest już niska, więc akcja, która spowodowała przejęcie, dostaje przewagę bliską zeru i nigdy nie jest oznaczana jako negatywna. OVE dostraja tę samą skalarną głowicę wartości, po wstępnym treningu MC, z 16-krokowym celem TD (z kopii sieci EMA) i stratą expectile z τ = 0.7, która karze niedoszacowania silniej niż przeszacowania. V szacuje wtedy, ile stan jest wart, _gdy wszystko idzie dobrze_: stany przed przejęciem mają wysoką wartość, ich faktyczny zwrot jest niski, a ujemna przewaga trafia na akcje, które spowodowały przejęcie. Horyzont przewagi to również 16 kroków — jeden fragment akcji, jednostka, do której przypisana jest etykieta — a górne 40% klatek dostaje etykietę pozytywną.
-
-Każdy checkpoint wartości jest bramkowany przez Spearman ρ na epizodach wyłączonych z treningu: zgodność rang między przewidywanym V a faktycznym zwrotem (1 = ta sama kolejność). Etap MC musi osiągnąć ρ ≥ 0.55 na pełnej puli; etap OVE jest oceniany tylko na epizodach sukcesu (ρ ≥ 0.70), ponieważ OVE z założenia odbiega od średniego zwrotu w stanach prowadzących do porażki, więc niższe ρ na pełnej puli jest oczekiwane, a nie jest regresją.
-
-{% include svg_figure.liquid name="honor_rove_rho" caption="Spearman ρ na danych wyłączonych z treningu w trzech przebiegach treningu wartości (zacieniowane: faza OVE). Czyste przebiegi na robocie: ρ na zbiorze sukcesów utrzymuje się na poziomie 0.744–0.806 po przejściu na OVE, podczas gdy ρ na pełnej puli dryfuje z 0.735 do 0.69, zgodnie z zamierzeniem; bramka 0.70 została ustalona na podstawie tego przebiegu. Demonstracje + przebiegi: ρ na zbiorze sukcesów spada z 0.731 do 0.628 — 85% zbioru wyłączonego to czyste demonstracje, a optymistyczny bootstrapping przesuwa je wszystkie ku górze, ściskając ranking. Pula iter0, uruchomiona z ciepłego startu wprost w OVE: ρ na pełnej puli 0.68–0.71, ρ na zbiorze sukcesów 0.63–0.67, poniżej bramki. Trzy pule mają różne zbiory wyłączone, więc ρ nie jest porównywalne między panelami." %}
+Każda nagroda w opisanej wyżej pętli pochodzi z wytrenowanego przeze mnie klasyfikatora pojedynczej klatki: czy butelka jest w koszyku, czy nie. Etykiety wyprowadzono automatycznie z sygnału chwytaka, więc 572 epizody nie wymagały ręcznych adnotacji. Na 52 odłożonych epizodach zgłasza sukces około 1.5 klatki po zdarzeniu, a wykrywanie nie pogorszyło się przy dziewięciu rodzajach zakłóceń obrazu.
 
 <figure class="fig">
-  <img src="{{ '/assets/img/honor_rove_value_curve.jpg' | relative_url }}" alt="Krzywe wartości dla epizodu z przejęciem wyłączonego z treningu: prawdziwy zwrot, wartość MC i wartość OVE, z zaznaczonymi klatkami o ujemnej przewadze" loading="lazy" width="1400" height="653">
-  <figcaption>Reprodukcja rys. 6 z artykułu na epizodzie z przejęciem wyłączonym z treningu (x: klatka, klatki bezczynne usunięte; y: znormalizowana wartość). Przed t_r wartość OVE (niebieska) leży powyżej wartości MC (pomarańczowej) — optymistycznie w ramach rozkładu — następnie skacze w t_r i podąża za prawdziwym zwrotem przez odzyskiwanie. Czerwone kropki oznaczają klatki z ujemną przewagą OVE: koncentrują się przed przejęciem i w segmencie adaptacji.</figcaption>
+  <img src="{{ '/assets/img/honor_reward_stages.jpg' | relative_url }}" alt="Trzy etapy zadania: przed chwytem, butelka przesuwana przez człowieka, dłoń nad koszykiem" loading="lazy" width="1464" height="440">
+  <figcaption>Co klasyfikator musi rozróżnić: moment przed chwytem, butelkę przesuniętą w trakcie epizodu i upuszczenie nad koszykiem. Widok z zewnątrz dla ilustracji; sam klasyfikator widzi obraz z kamery w głowie robota.</figcaption>
 </figure>
 
-### 5.3 Wyniki {#rove-results}
+<div style="overflow-x: auto; margin: 1em 0;">
+<table>
+  <thead><tr><th>52 odłożone epizody</th><th>Wynik</th></tr></thead>
+  <tbody>
+    <tr><td>Dokładność na klatkę / F1</td><td><strong>98.7% / 0.976</strong></td></tr>
+    <tr><td>Wykryte sukcesy</td><td>47 / 49</td></tr>
+    <tr><td>Odrzucone porażki i dystraktory</td><td>3 / 3</td></tr>
+  </tbody>
+</table>
+</div>
 
-Skuteczność autonomiczna na robocie wzrosła z 40% (checkpoint bazowy, n = 77) do **52%** (ROVE iter0, n = 192); sukcesy z pomocą człowieka spadły z 45% do 20% epizodów, a porażki wzrosły z 14% do 28%.
+Pierwsza sesja na prawdziwym robocie ujawniła potem fałszywe alarmy, których nie pokazał żaden wynik offline; stąd histereza 20 klatek (§3.2) i audyt w sekcji 6.
 
-{% include svg_figure.liquid name="honor_rove_robot" caption="Wynik każdego zarejestrowanego epizodu na prawdziwym robocie według checkpointu, oceniony przez operatora. Base 64000: koniec sierpnia – początek września; base 80000: początek – połowa września; ROVE iter0: 17–23 września." %}
+### 5.2 Ponowny trening na zapisanych danych z robota {#offline-retraining}
 
-iter0 wytrenowano jednym przejściem pętli offline: pula wartości z 2068 epizodów (534K klatek demonstracji i przebiegów na prawdziwym robocie, 207 epizodów wyłączonych), etykiety z dokładnie 40.0% pozytywnych oraz warunkowy SFT od bazowego checkpointu 80K kroków przez 8000 kroków (lr 1e-4) na jednym GPU H20 w 18 h 17 min.
+Każdy epizod jest zapisywany, więc rundę treningu można powtórzyć bez robota. Potok offline wysyła zapisane epizody tym samym kanałem co prawdziwy robot i nie zmienia rdzenia Learnera: trening online i offline korzysta z tego samego kodu.
 
-{% include svg_figure.liquid name="honor_rove_sft" caption="Strata warunkowego SFT iter0. Średnia z 200 kroków spada z 0.54 do 0.047 w kroku 1000 i do 0.025 w kroku 8000." %}
-
-**Szczerze o metrykach:** trzy grupy pochodzą z różnych dni, od różnych operatorów i z różnych zestawów promptów, więc to obserwacja, a nie test A/B — przeplatana ewaluacja względem checkpointu bazowego i ramienia RECAP wciąż czeka. Zbieranie iter0 nie zarejestrowało też segmentów przejęć, więc w następnej rundzie zabraknie podstawowego sygnału ROVE, dopóki logowanie nie zostanie naprawione.
+Do sprawdzenia użyto 38 zarchiwizowanych epizodów (24 sukcesy, 14 porażek; 28,625 klatek). Ich podział zgadzał się z logami klatka po klatce, a po 2000 krokach treningu wyeksportowany checkpoint był bit w bit zgodny z wytrenowanymi parametrami. Potwierdza to potok, a nie poprawę polityki: dla tego checkpointu nie zmierzono skuteczności na prawdziwym robocie. Zysk to pełna runda eksperymentu z algorytmem, próbkowaniem lub mieszanką danych bez czasu robota i bez operatorów.
 
 ## 6. Debugowanie na prawdziwym robocie {#debugging}
 
@@ -207,7 +202,7 @@ iter0 wytrenowano jednym przejściem pętli offline: pula wartości z 2068 epizo
     <tr><td>Pogarszająca się generalizacja po fine-tuningu</td><td>Strata na danych wyłączonych 0.0048 → 0.0222 w kroku 2000 (×4.6); kosinus kierunku akcji 0.995 → 0.979 → 0.961</td><td>Mikser danych bazowych czytał mp4 jako BGR, podczas gdy zamrożona wieża wizyjna oczekuje RGB — połowa budżetu gradientu uczyła się szumu; naprawione jedną wartością domyślną. Kotwice obejmowały tylko 29 epizodów (5.6%) → powiększyć bufor bazowy</td></tr>
     <tr><td>Bufor zapełniony fałszywymi sukcesami</td><td>Epizody zatrzaskiwały „sukces” po 24 i 29 krokach; learner trenował na nich przez ponad 1000 kroków</td><td>Zatrzask i reset dzieliły jeden próg 0.5, bez histerezy → zatrzask przy p &gt; 0.8 × 20 klatek, reset przy p ≤ 0.3 × 3 klatki. Późniejszy niezresetowany obiekt wytworzył 2536 śmieciowych kroków w 11 epizodach — tuż powyżej progu treningowego 2500 kroków: audyt klatka po klatce od pierwszej sesji</td></tr>
     <tr><td>Zachowanie różni się między treningiem, wdrożeniem i RL</td><td>Porównanie obserwacji pole po polu w trzech pipeline'ach</td><td>Typ DDS chwytaka, kamera obrócona do góry nogami, inicjalizacja pozycji dłoni, indeksowanie pozycji głowy → lista 9 poprawek</td></tr>
-    <tr><td>Robot skręca na początku epizodu</td><td>Mediana dryfu yaw 31°</td><td>Nieaktualna kotwica yaw + pełne ponowne zakotwiczanie w każdym fragmencie → limit tempa 3°/fragment z pułapem 20°; 6 przebiegów walidacyjnych: błąd zakotwiczenia 0.0°, skręt w pierwszej sekundzie ≤ 1.6°</td></tr>
+    <tr><td>Robot skręca na początku epizodu</td><td>Losowy skręt o 6–28° przy starcie; mediana dryfu yaw 31° między fragmentami w ruchu</td><td>Nieaktualna kotwica yaw + pełne ponowne zakotwiczanie w każdym fragmencie → limit tempa 3°/fragment z pułapem 20°; 6 przebiegów walidacyjnych: błąd zakotwiczenia 0.0°, skręt w pierwszej sekundzie ≤ 1.6°</td></tr>
     <tr><td>Nieaktualne klatki kamery</td><td>47% zduplikowanych kolejnych klatek w 77 z 83 epizodów; źródło 61 Hz, dekodowanie 54.9 Hz, efektywnie ≈ 10.6 Hz pod obciążeniem</td><td>Dodano obserwowalność świeżości klatek</td></tr>
     <tr><td>„Model się nie rusza”</td><td>Klient trenera zablokowany w ponowieniach</td><td>Niezgodne porty actora i learnera. Wniosek: każde „model się nie rusza” to najpierw kontrola komunikacji lub obserwacji, dopiero potem kontrola wag</td></tr>
   </tbody>

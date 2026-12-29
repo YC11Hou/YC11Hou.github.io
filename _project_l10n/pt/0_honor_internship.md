@@ -2,7 +2,7 @@
 lang: pt
 project: 0_honor_internship
 title: "Honor Humanoid: RL em robô real para VLA"
-source_hash: b1ae248d5011
+source_hash: ef752c57d91a
 ---
 
 Trabalho no **robô humanoide** desenvolvido internamente pela Honor: coleta de dados por teleoperação, replay, treinamento e implantação no robô, além de pesquisa de algoritmos de **RL em robô real** para modelos **Vision-Language-Action (VLA)** em tarefas de manipulação personalizadas.
@@ -14,7 +14,7 @@ Trabalho no **robô humanoide** desenvolvido internamente pela Honor: coleta de 
     <li><a href="#data-design"><strong>Projeto de dados offline</strong><span>4 categorias: rastrear + recuperar</span></a></li>
     <li><a href="#infra"><strong>Infraestrutura de treinamento com intervenção humana</strong><span>Takeover · ciclo Actor–Learner–Robot · tarefa nova ≈ 0% → 50%+</span></a></li>
     <li><a href="#algorithms"><strong>Algoritmos de RL em robô real</strong><span>RECAP · RAPID · loco-manipulação</span></a></li>
-    <li><a href="#rove"><strong>Reprodução do ROVE</strong><span>Sucesso autônomo 40% → 52%</span></a></li>
+    <li><a href="#reward"><strong>Recompensa e retreinamento offline</strong><span>Classificador de sucesso: 98,7% de acurácia por quadro</span></a></li>
     <li><a href="#debugging"><strong>Depuração em robô real</strong><span>6 bugs, cada um encontrado por uma sonda</span></a></li>
   </ol>
 </nav>
@@ -159,42 +159,37 @@ Toda a pilha — takeover, ciclo de aprendizado em robô real, RECAP e RAPID —
 
 **Sobre as métricas, com honestidade:** a etapa de SFT em robô real tem números completos (55% / 50%). Depois da mudança para a tarefa de locomoção, todos os componentes foram implementados e integrados, mas não houve melhora em nível de métrica nela: a maturidade do hardware de corpo inteiro e da pilha de locomoção na época não permitiu uma avaliação sistemática em robô real.
 
-## 5. Reprodução do ROVE {#rove}
+## 5. Sinal de recompensa e retreinamento offline {#reward}
 
-**Tarefa.** O humanoide fica parado — pés fixos, sem caminhar — e pega um celular com a mão: manipulação fina em que um pequeno desalinhamento rapidamente termina em um takeover humano.
+O RL em robô real precisa de um juiz para cada episódio e de um modo de testar o próximo algoritmo sem ocupar o robô. Construí os dois.
 
-O ROVE (XPENG, arXiv:2606.17011) mantém o esqueleto de condicionamento por vantagem do RECAP (§4.1) e muda a forma de pontuar os takeovers humanos. Eu o reproduzi sobre o pipeline do RECAP, atrás de uma única chave de algoritmo — o caminho RECAP padrão permanece idêntico bit a bit, garantido por autotestes — e executei o Algoritmo 1 do artigo como um ciclo offline: implantar e coletar → retornos cientes de estágio → atualização do valor → vantagens e rótulos → SFT condicional. Só o primeiro passo precisa do robô; os outros quatro rodam como um único comando.
+### 5.1 O classificador de sucesso como recompensa {#reward-classifier}
 
-### 5.1 Retorno ciente de estágio {#rove-return}
-
-No RECAP, um episódio que um humano resgatou ainda conta como sucesso: seu retorno sobe de um em um a cada passo até 0, de modo que as ações autônomas que _causaram_ o takeover parecem progresso constante. O único remédio é uma regra fixa que rotula como negativos os 20 quadros anteriores a um takeover. O ROVE divide esse episódio em três segmentos — execução autônoma, adaptação (o humano ainda está recolocando o robô no rumo) e recuperação — e contabiliza uma penalidade de falha C_fail em t_r, o fim da adaptação. O segmento autônomo que levou ao takeover passa a pontuar no nível de falha, enquanto a recuperação mantém seu retorno normal de time-to-go.
-
-{% include svg_figure.liquid name="honor_rove_return" caption="Retorno ciente de estágio (Eq. 2 do artigo): −1 por passo, C_fail em t_r, quadros ociosos (operador trocando de modo) removidos. t_r recua para takeover + 40 quadros (2 s) quando não anotado; a ablação do artigo perde 30 pp quando t_r é colocado no início do takeover, então o padrão erra para o lado tardio. C_fail deve exceder o maior intervalo no pool positivo, ou um episódio de falha pontuaria mais que uma recuperação: o limite inferior medido nestes dados é 919, portanto C_fail = 1000 (o 500 do artigo é pequeno demais aqui). Os retornos coincidiram bit a bit com o cálculo manual em 38 episódios arquivados." %}
-
-### 5.2 Estimativa otimista de valor (OVE) {#rove-ove}
-
-A regressão Monte Carlo simples aprende o retorno _médio_. Em estados que frequentemente terminam em takeover, a média já é baixa, então a ação que causou o takeover recebe uma vantagem próxima de zero e nunca é rotulada como negativa. O OVE faz fine-tuning da mesma cabeça de valor escalar, após o pré-treinamento MC, com um alvo TD de 16 passos (a partir de uma cópia EMA da rede) e uma loss de expectile com τ = 0,7, que penaliza mais as subestimativas do que as superestimativas. Assim, V estima quanto um estado vale _quando as coisas correm bem_: estados pré-takeover recebem valor alto, seu retorno real é baixo, e a vantagem negativa recai sobre as ações que causaram o takeover. O horizonte da vantagem também é de 16 passos — um action chunk, a unidade à qual o rótulo é atribuído — e os 40% melhores quadros são rotulados como positivos.
-
-Cada checkpoint de valor passa por um portão de Spearman ρ em episódios held-out: a concordância de ranking entre o V previsto e o retorno real (1 = mesma ordem). A etapa MC deve atingir ρ ≥ 0,55 no pool completo; a etapa OVE é julgada apenas em episódios de sucesso (ρ ≥ 0,70), porque o OVE se afasta do retorno médio em estados que levam à falha por construção, de modo que um ρ menor no pool completo é esperado e não uma regressão.
-
-{% include svg_figure.liquid name="honor_rove_rho" caption="Spearman ρ held-out em três execuções de treinamento de valor (sombreado: fase OVE). Rollouts limpos: o ρ do conjunto de sucessos permanece em 0,744–0,806 após a troca para OVE, enquanto o ρ do pool completo cai de 0,735 para 0,69, como pretendido; o portão de 0,70 foi definido a partir desta execução. Demos + rollouts: o ρ do conjunto de sucessos cai de 0,731 para 0,628 — 85% do conjunto held-out são demonstrações limpas, e o bootstrapping otimista empurra todas para o topo, comprimindo o ranking. Pool iter0, com warm start direto em OVE: ρ do pool completo 0,68–0,71, ρ do conjunto de sucessos 0,63–0,67, abaixo do portão. Os três pools têm conjuntos held-out diferentes, então o ρ não é comparável entre os painéis." %}
+Cada recompensa do ciclo acima vem de um classificador de quadro único que treinei: a garrafa está ou não no cesto. Os rótulos foram derivados automaticamente do sinal da garra, então os 572 episódios não exigiram anotação manual. Em 52 episódios reservados, ele informa o sucesso cerca de 1,5 quadro depois do evento, e a detecção não piorou sob nove tipos de perturbação de imagem.
 
 <figure class="fig">
-  <img src="{{ '/assets/img/honor_rove_value_curve.jpg' | relative_url }}" alt="Curvas de valor em um episódio held-out com takeover: retorno real, valor MC e valor OVE, com os quadros de vantagem negativa marcados" loading="lazy" width="1400" height="653">
-  <figcaption>Reprodução da Fig. 6 do artigo em um episódio held-out com takeover (x: quadro, quadros ociosos removidos; y: valor normalizado). Antes de t_r, o valor OVE (azul) fica acima do valor MC (laranja) — otimista dentro da distribuição —, depois salta em t_r e acompanha o retorno real durante a recuperação. Os pontos vermelhos marcam quadros com vantagem OVE negativa: eles se concentram antes do takeover e no segmento de adaptação.</figcaption>
+  <img src="{{ '/assets/img/honor_reward_stages.jpg' | relative_url }}" alt="Três etapas da tarefa: antes da pegada, a garrafa movida por uma pessoa e a mão sobre o cesto" loading="lazy" width="1464" height="440">
+  <figcaption>O que o classificador precisa distinguir: antes da pegada, a garrafa movida no meio do episódio e a soltura sobre o cesto. Vista externa para ilustração; o classificador vê a câmera da cabeça do robô.</figcaption>
 </figure>
 
-### 5.3 Resultados {#rove-results}
+<div style="overflow-x: auto; margin: 1em 0;">
+<table>
+  <thead><tr><th>52 episódios reservados</th><th>Resultado</th></tr></thead>
+  <tbody>
+    <tr><td>Acurácia por quadro / F1</td><td><strong>98,7% / 0,976</strong></td></tr>
+    <tr><td>Sucessos detectados</td><td>47 / 49</td></tr>
+    <tr><td>Falhas e distratores rejeitados</td><td>3 / 3</td></tr>
+  </tbody>
+</table>
+</div>
 
-O sucesso autônomo no robô subiu de 40% (checkpoint base, n = 77) para **52%** (ROVE iter0, n = 192); os sucessos com assistência humana caíram de 45% para 20% dos episódios, enquanto as falhas subiram de 14% para 28%.
+A primeira sessão em robô real revelou depois falsos positivos que nenhuma métrica offline havia mostrado, o que levou à histerese de 20 quadros (§3.2) e à auditoria da seção 6.
 
-{% include svg_figure.liquid name="honor_rove_robot" caption="Resultado de cada episódio de robô real registrado, por checkpoint, conforme julgado pelo operador. Base 64000: fim de ago. – início de set.; base 80000: início – meados de set.; ROVE iter0: 17–23 de set." %}
+### 5.2 Retreinar com dados registrados do robô {#offline-retraining}
 
-O iter0 foi treinado com uma passagem do ciclo offline: um pool de valor com 2.068 episódios (534K quadros de demonstrações e rollouts em robô real, 207 episódios held-out), rótulos com exatamente 40,0% de positivos e SFT condicional a partir do checkpoint base de 80K passos por 8.000 passos (lr 1e-4) em uma GPU H20 em 18 h 17 min.
+Cada episódio é salvo, portanto uma rodada de treinamento pode ser refeita sem o robô. O pipeline offline envia os episódios registrados pelo mesmo canal de upload usado pelo robô real e mantém o núcleo do Learner inalterado: treinamento online e offline compartilham o mesmo código.
 
-{% include svg_figure.liquid name="honor_rove_sft" caption="Loss do SFT condicional do iter0. A média de 200 passos cai de 0,54 para 0,047 no passo 1.000 e para 0,025 no passo 8.000." %}
-
-**Sobre as métricas, com honestidade:** os três grupos vêm de dias, operadores e conjuntos de prompts diferentes, então isto é uma observação, não um teste A/B — a avaliação intercalada contra o checkpoint base e um braço RECAP ainda está pendente. A coleta do iter0 também não registrou segmentos de takeover, de modo que a próxima rodada fica sem o sinal central do ROVE até que esse registro seja corrigido.
+A verificação usou 38 episódios arquivados (24 sucessos, 14 falhas; 28.625 quadros). A separação coincidiu quadro a quadro com os registros e, após 2.000 passos de treinamento, o checkpoint exportado coincidiu bit a bit com os parâmetros treinados. Isso valida o pipeline, não um ganho da política: esse checkpoint não tem taxa de sucesso em robô real. O que ele oferece é uma rodada completa de experimentos de algoritmo, amostragem ou mistura de dados sem tempo de robô nem operadores.
 
 ## 6. Depuração em robô real {#debugging}
 
@@ -207,7 +202,7 @@ Nenhum desses problemas poderia ser encontrado revisando o código offline — e
     <tr><td>Generalização se deteriorando após o fine-tuning</td><td>Loss held-out 0,0048 → 0,0222 no passo 2000 (×4,6); cosseno da direção da ação 0,995 → 0,979 → 0,961</td><td>O mixer de dados-base lia mp4 como BGR enquanto a torre de visão congelada espera RGB — metade do orçamento de gradiente aprendia ruído; corrigido com um único valor padrão. As âncoras cobriam apenas 29 episódios (5,6%) → ampliar o buffer-base</td></tr>
     <tr><td>Buffer cheio de falsos sucessos</td><td>Episódios travavam em “sucesso” após 24 e 29 passos; o learner treinou com eles por mais de 1.000 passos</td><td>Travamento e reset compartilhavam um único limiar de 0,5, sem histerese → travar em p &gt; 0,8 × 20 quadros, resetar em p ≤ 0,3 × 3 quadros. Um objeto posteriormente não resetado produziu 2.536 passos inúteis em 11 episódios — logo acima do limiar de treinamento de 2.500 passos: auditar quadro a quadro desde a primeira sessão</td></tr>
     <tr><td>Comportamento difere entre treinamento, implantação e RL</td><td>Comparação campo a campo das observações nos três pipelines</td><td>Tipo DDS da garra, câmera de cabeça para baixo, inicialização da posição da mão, indexação da posição da cabeça → lista de correções com 9 itens</td></tr>
-    <tr><td>O robô gira no início do episódio</td><td>Deriva mediana de yaw de 31°</td><td>Âncora de yaw obsoleta + reancoragem completa a cada chunk → limite de taxa de 3°/chunk com teto de 20°; 6 execuções de validação: erro de ancoragem 0,0°, giro no primeiro segundo ≤ 1,6°</td></tr>
+    <tr><td>O robô gira no início do episódio</td><td>Giro aleatório de 6–28° na partida; deriva mediana de yaw de 31° entre chunks em movimento</td><td>Âncora de yaw obsoleta + reancoragem completa a cada chunk → limite de taxa de 3°/chunk com teto de 20°; 6 execuções de validação: erro de ancoragem 0,0°, giro no primeiro segundo ≤ 1,6°</td></tr>
     <tr><td>Quadros de câmera obsoletos</td><td>47% de quadros consecutivos duplicados em 77 de 83 episódios; fonte a 61 Hz, decodificação a 54,9 Hz, efetivo ≈ 10,6 Hz sob carga</td><td>Adicionada observabilidade da atualidade dos quadros</td></tr>
     <tr><td>“O modelo não se move”</td><td>Cliente do trainer bloqueado em retentativas</td><td>Portas do actor / learner incompatíveis. Lição: todo “o modelo não se move” é, primeiro, uma verificação de comunicação ou de observação e só depois uma verificação de pesos</td></tr>
   </tbody>

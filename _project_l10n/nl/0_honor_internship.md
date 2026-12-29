@@ -2,7 +2,7 @@
 lang: nl
 project: 0_honor_internship
 title: "Honor Humanoid: RL op een echte robot voor VLA"
-source_hash: b1ae248d5011
+source_hash: ef752c57d91a
 ---
 
 Werk aan Honors zelfontwikkelde **humanoïde robot**: teleoperatie-dataverzameling, replay, training en uitrol op de robot, plus onderzoek naar **RL op de echte robot** voor **Vision-Language-Action (VLA)**-modellen bij eigen manipulatietaken.
@@ -14,7 +14,7 @@ Werk aan Honors zelfontwikkelde **humanoïde robot**: teleoperatie-dataverzameli
     <li><a href="#data-design"><strong>Ontwerp van offline data</strong><span>4 categorieën: volgen + herstellen</span></a></li>
     <li><a href="#infra"><strong>Trainingsinfrastructuur met menselijke overname</strong><span>Overname · Actor–Learner–Robot-lus · nieuwe taak ≈ 0% → 50%+</span></a></li>
     <li><a href="#algorithms"><strong>RL-algoritmen op de echte robot</strong><span>RECAP · RAPID · loco-manipulatie</span></a></li>
-    <li><a href="#rove"><strong>ROVE reproduceren</strong><span>Autonoom succes 40% → 52%</span></a></li>
+    <li><a href="#reward"><strong>Reward en offline hertraining</strong><span>Succesclassificator: 98,7% nauwkeurigheid per frame</span></a></li>
     <li><a href="#debugging"><strong>Debuggen op de echte robot</strong><span>6 bugs, elk gevonden met een probe</span></a></li>
   </ol>
 </nav>
@@ -159,42 +159,37 @@ De hele stack — overname, de leerlus op de echte robot, RECAP en RAPID — gin
 
 **Eerlijk over de metrieken:** de SFT-fase op de echte robot heeft complete cijfers (55% / 50%). Na de overstap naar de loco-taak waren alle componenten geïmplementeerd en aangesloten, maar er werd daarop geen verbetering op metriekniveau bereikt: de toenmalige maturiteit van de whole-body-hardware en de locomotiestack liet geen systematische evaluatie op de echte robot toe.
 
-## 5. ROVE reproduceren {#rove}
+## 5. Rewardsignaal en offline hertraining {#reward}
 
-**Taak.** De humanoïde staat stil — voeten vast, niet lopend — en pakt met de hand een telefoon op: fijne manipulatie waarbij een kleine afwijking snel tot een menselijke overname leidt.
+RL op een echte robot heeft voor elke episode een scheidsrechter nodig, en een manier om het volgende algoritme te proberen zonder de robot bezet te houden. Ik heb beide gebouwd.
 
-ROVE (XPENG, arXiv:2606.17011) behoudt het advantage-conditioneringsskelet van RECAP (§4.1) en verandert hoe menselijke overnames worden gescoord. Ik reproduceerde het bovenop de RECAP-pipeline achter één enkele algoritmeschakelaar — het standaard RECAP-pad blijft bitgelijk, afgedwongen door zelftests — en draaide Algoritme 1 uit het artikel als offline lus: uitrollen en verzamelen → stage-aware returns → value-verversing → advantages en labels → conditionele SFT. Alleen de eerste stap heeft de robot nodig; de andere vier draaien als één commando.
+### 5.1 De succesclassificator als reward {#reward-classifier}
 
-### 5.1 Stage-aware return {#rove-return}
-
-Onder RECAP telt een episode die een mens heeft gered nog steeds als succes: de return stijgt elke stap met één tot 0, waardoor de autonome acties die de overname _veroorzaakten_ op gestage vooruitgang lijken. Het enige redmiddel is een vaste regel die de 20 frames vóór een overname negatief labelt. ROVE splitst zo'n episode in drie segmenten — autonome uitvoering, adaptatie (de mens trekt de robot nog terug op koers) en herstel — en boekt een mislukkingsstraf C_fail op t_r, het einde van de adaptatie. Het autonome segment dat tot de overname leidde, scoort nu op mislukkingsniveau, terwijl het herstel zijn normale time-to-go-return houdt.
-
-{% include svg_figure.liquid name="honor_rove_return" caption="Stage-aware return (vgl. 2 van het artikel): −1 per stap, C_fail op t_r, inactieve frames (operator wisselt van modus) verwijderd. t_r valt terug op overname + 40 frames (2 s) als het niet geannoteerd is; de ablatie in het artikel verliest 30 pp wanneer t_r op het begin van de overname wordt gezet, dus de standaard kiest liever laat. C_fail moet groter zijn dan de langste spanne in de positieve pool, anders zou een mislukte episode hoger scoren dan een herstel: de gemeten ondergrens op deze data is 919, dus C_fail = 1000 (de 500 uit het artikel is hier te klein). Returns kwamen bit voor bit overeen met handberekening op 38 gearchiveerde episodes." %}
-
-### 5.2 Optimistische value-schatting (OVE) {#rove-ove}
-
-Gewone Monte-Carlo-regressie leert de _gemiddelde_ return. In toestanden die vaak op een overname uitlopen is het gemiddelde al laag, dus de actie die de overname veroorzaakte krijgt een advantage rond nul en wordt nooit negatief gelabeld. OVE finetunet dezelfde scalaire value-kop, na MC-voortraining, met een TD-doel van 16 stappen (uit een EMA-kopie van het netwerk) en een expectile-verlies met τ = 0,7, dat onderschattingen zwaarder bestraft dan overschattingen. V schat dan wat een toestand waard is _als het goed gaat_: toestanden vóór een overname krijgen een hoge waarde, hun werkelijke return is laag en de negatieve advantage valt op de acties die de overname veroorzaakten. De advantage-horizon is eveneens 16 stappen — één action chunk, de eenheid waaraan het label hangt — en de top 40% van de frames wordt positief gelabeld.
-
-Elk value-checkpoint wordt getoetst met Spearman ρ op achtergehouden episodes: de rangovereenstemming tussen voorspelde V en de werkelijke return (1 = zelfde volgorde). De MC-fase moet ρ ≥ 0,55 halen op de volledige pool; de OVE-fase wordt alleen op succesepisodes beoordeeld (ρ ≥ 0,70), omdat OVE bij toestanden die op mislukking afstevenen bewust afwijkt van de gemiddelde return, zodat een lagere ρ op de volledige pool wordt verwacht en geen terugval is.
-
-{% include svg_figure.liquid name="honor_rove_rho" caption="Spearman ρ op achtergehouden data in drie value-trainingsruns (gearceerd: OVE-fase). Schone rollouts: ρ op de succesverzameling blijft na de overstap naar OVE op 0,744–0,806, terwijl ρ op de volledige pool zoals bedoeld van 0,735 naar 0,69 afdrijft; de drempel van 0,70 is uit deze run afgeleid. Demo's + rollouts: ρ op de succesverzameling zakt van 0,731 naar 0,628 — 85% van de achtergehouden set bestaat uit schone demonstraties en optimistische bootstrapping duwt ze allemaal naar boven, waardoor de rangschikking samengedrukt wordt. iter0-pool, direct warm gestart in OVE: ρ op de volledige pool 0,68–0,71, op de succesverzameling 0,63–0,67, onder de drempel. De drie pools hebben verschillende achtergehouden sets, dus ρ is niet vergelijkbaar tussen de panelen." %}
+Elke reward in de bovenstaande lus komt van een classificator op één frame die ik heb getraind: ligt de fles in de mand of niet. De labels zijn automatisch afgeleid uit het grijpersignaal, dus 572 episodes vergden geen handmatige annotatie. Op 52 apart gehouden episodes meldt hij het succes ongeveer 1,5 frame na het moment zelf, en de detectie verslechterde niet onder negen soorten beeldverstoring.
 
 <figure class="fig">
-  <img src="{{ '/assets/img/honor_rove_value_curve.jpg' | relative_url }}" alt="Value-curves op een achtergehouden overname-episode: ware return, MC-value en OVE-value, met frames met negatieve advantage gemarkeerd" loading="lazy" width="1400" height="653">
-  <figcaption>Reproductie van Fig. 6 uit het artikel op een achtergehouden episode met een overname (x: frame, inactieve frames verwijderd; y: genormaliseerde value). Vóór t_r ligt de OVE-value (blauw) boven de MC-value (oranje) — optimistisch in verdeling — springt daarna op t_r omhoog en volgt tijdens het herstel de ware return. Rode stippen markeren frames met negatieve OVE-advantage: ze concentreren zich vóór de overname en in het adaptatiesegment.</figcaption>
+  <img src="{{ '/assets/img/honor_reward_stages.jpg' | relative_url }}" alt="Drie fasen van de taak: vóór het grijpen, de fles die door een persoon wordt verplaatst, de hand boven de mand" loading="lazy" width="1464" height="440">
+  <figcaption>Wat de classificator moet onderscheiden: vóór het grijpen, de fles die halverwege wordt verplaatst en het loslaten boven de mand. Buitenaanzicht ter illustratie; de classificator zelf ziet de hoofdcamera van de robot.</figcaption>
 </figure>
 
-### 5.3 Resultaten {#rove-results}
+<div style="overflow-x: auto; margin: 1em 0;">
+<table>
+  <thead><tr><th>52 apart gehouden episodes</th><th>Resultaat</th></tr></thead>
+  <tbody>
+    <tr><td>Nauwkeurigheid per frame / F1</td><td><strong>98,7% / 0,976</strong></td></tr>
+    <tr><td>Gedetecteerde successen</td><td>47 / 49</td></tr>
+    <tr><td>Afgewezen mislukkingen en afleiders</td><td>3 / 3</td></tr>
+  </tbody>
+</table>
+</div>
 
-Het autonome succes op de robot steeg van 40% (basischeckpoint, n = 77) naar **52%** (ROVE iter0, n = 192); met menselijke hulp behaalde successen daalden van 45% naar 20% van de episodes, terwijl mislukkingen stegen van 14% naar 28%.
+De eerste sessie op de echte robot bracht daarna valse positieven aan het licht die geen enkele offline score had laten zien; dat leidde tot de hysterese van 20 frames (§3.2) en de audit in sectie 6.
 
-{% include svg_figure.liquid name="honor_rove_robot" caption="Uitkomst van elke gelogde episode op de echte robot per checkpoint, zoals beoordeeld door de operator. Base 64000: eind aug – begin sep; base 80000: begin – half sep; ROVE iter0: 17–23 sep." %}
+### 5.2 Hertrainen op vastgelegde robotdata {#offline-retraining}
 
-iter0 werd getraind met één doorgang van de offline lus: een value-pool van 2.068 episodes (534K frames aan demonstraties en rollouts op de echte robot, 207 episodes achtergehouden), labels met precies 40,0% positief en conditionele SFT vanaf het basischeckpoint van 80K stappen gedurende 8.000 stappen (lr 1e-4) op één H20-GPU in 18 u 17 min.
+Elke episode wordt opgeslagen, dus een trainingsronde kan zonder robot opnieuw worden gedraaid. De offline pijplijn stuurt vastgelegde episodes door hetzelfde uploadkanaal als de echte robot en laat de kern van de Learner ongewijzigd: online en offline training delen één codepad.
 
-{% include svg_figure.liquid name="honor_rove_sft" caption="Verlies van de conditionele SFT van iter0. Het gemiddelde over 200 stappen daalt van 0,54 naar 0,047 bij stap 1.000 en naar 0,025 bij stap 8.000." %}
-
-**Eerlijk over de metrieken:** de drie groepen komen van verschillende dagen, operators en promptsets, dus dit is een observatie en geen A/B-test — de afwisselende evaluatie tegen het basischeckpoint en een RECAP-arm staat nog open. Bij de iter0-verzameling zijn bovendien geen overnamesegmenten gelogd, dus de volgende ronde mist het kernsignaal van ROVE totdat dat logging is hersteld.
+De controle gebruikte 38 gearchiveerde episodes (24 successen, 14 mislukkingen; 28.625 frames). De indeling kwam frame voor frame overeen met de logs, en na 2.000 trainingsstappen was het geëxporteerde checkpoint bit voor bit gelijk aan de getrainde parameters. Dit valideert de pijplijn, niet een winst van de policy: voor dat checkpoint is geen succespercentage op de echte robot gemeten. Het levert een volledige experimentronde op voor algoritme, sampling of datamix, zonder robottijd en zonder operators.
 
 ## 6. Debuggen op de echte robot {#debugging}
 
@@ -207,7 +202,7 @@ Geen van deze problemen was offline door code te reviewen te vinden — ze kwame
     <tr><td>Generalisatie drijft weg na finetunen</td><td>Verlies op achtergehouden data 0,0048 → 0,0222 bij stap 2000 (×4,6); cosinus van de actierichting 0,995 → 0,979 → 0,961</td><td>De mixer voor basisdata las mp4 als BGR terwijl de bevroren vision-tower RGB verwacht — de helft van het gradiëntbudget leerde ruis; opgelost met één standaardwaarde. Ankers dekten slechts 29 episodes (5,6%) → basisbuffer vergroten</td></tr>
     <tr><td>Buffer gevuld met onterechte successen</td><td>Episodes vergrendelden „succes” na 24 en 29 stappen; de learner trainde er 1.000+ stappen op</td><td>Vergrendelen en resetten deelden één drempel van 0,5, geen hysterese → vergrendelen bij p &gt; 0,8 × 20 frames, resetten bij p ≤ 0,3 × 3 frames. Een later niet-gereset object leverde 2.536 waardeloze stappen over 11 episodes op — net boven de trainingsdrempel van 2.500 stappen: audit frame voor frame vanaf de eerste sessie</td></tr>
     <tr><td>Gedrag verschilt tussen training, uitrol en RL</td><td>Veld-voor-veld-vergelijking van observaties over de drie pipelines</td><td>DDS-type van de grijper, een ondersteboven hangende camera, initialisatie van de handpositie, indexering van de hoofdpositie → lijst van 9 fixes</td></tr>
-    <tr><td>Robot draait bij het begin van de episode</td><td>Mediane yaw-drift 31°</td><td>Verouderd yaw-anker + volledig herankeren bij elke chunk → snelheidslimiet van 3°/chunk met een plafond van 20°; 6 validatieruns: ankerfout 0,0°, draaiing in de eerste seconde ≤ 1,6°</td></tr>
+    <tr><td>Robot draait bij het begin van de episode</td><td>Willekeurige draai van 6–28° bij het opstarten; mediane yaw-drift van 31° tussen chunks tijdens beweging</td><td>Verouderd yaw-anker + volledig herankeren bij elke chunk → snelheidslimiet van 3°/chunk met een plafond van 20°; 6 validatieruns: ankerfout 0,0°, draaiing in de eerste seconde ≤ 1,6°</td></tr>
     <tr><td>Verouderde camerabeelden</td><td>47% dubbele opeenvolgende frames in 77 van 83 episodes; bron 61 Hz, decodering 54,9 Hz, effectief ≈ 10,6 Hz onder belasting</td><td>Observeerbaarheid van de versheid van frames toegevoegd</td></tr>
     <tr><td>„Het model beweegt niet”</td><td>Trainer-client blokkeerde in retries</td><td>Actor- en learnerpoorten kwamen niet overeen. Les: elk „het model beweegt niet” is eerst een controle van communicatie of observatie, en pas daarna van gewichten</td></tr>
   </tbody>

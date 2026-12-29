@@ -2,7 +2,7 @@
 lang: es
 project: 0_honor_internship
 title: "Honor Humanoid: RL en robot real para VLA"
-source_hash: b1ae248d5011
+source_hash: ef752c57d91a
 ---
 
 Trabajo con el **robot humanoide** de desarrollo propio de Honor: recopilación de datos por teleoperación, reproducción, entrenamiento y despliegue en el robot, además de investigación en algoritmos de **RL en robot real** para modelos **Vision-Language-Action (VLA)** en tareas de manipulación personalizadas.
@@ -14,7 +14,7 @@ Trabajo con el **robot humanoide** de desarrollo propio de Honor: recopilación 
     <li><a href="#data-design"><strong>Diseño de datos offline</strong><span>4 categorías: seguir + recuperarse</span></a></li>
     <li><a href="#infra"><strong>Infraestructura de entrenamiento con toma de control humana</strong><span>Toma de control · bucle Actor–Learner–Robot · tarea nueva ≈ 0% → 50%+</span></a></li>
     <li><a href="#algorithms"><strong>Algoritmos de RL en robot real</strong><span>RECAP · RAPID · loco-manipulación</span></a></li>
-    <li><a href="#rove"><strong>Reproducción de ROVE</strong><span>Éxito autónomo 40% → 52%</span></a></li>
+    <li><a href="#reward"><strong>Recompensa y reentrenamiento offline</strong><span>Clasificador de éxito: 98.7% de exactitud por fotograma</span></a></li>
     <li><a href="#debugging"><strong>Depuración en robot real</strong><span>6 errores, cada uno hallado con una sonda</span></a></li>
   </ol>
 </nav>
@@ -159,42 +159,37 @@ Toda la pila (toma de control, bucle de aprendizaje en robot real, RECAP y RAPID
 
 **Sobre las métricas, con honestidad:** la etapa de SFT en robot real tiene cifras completas (55% / 50%). Tras pasar a la tarea de loco-manipulación, todos los componentes se implementaron e integraron, pero no se logró ninguna mejora a nivel de métricas: la madurez del hardware de cuerpo completo y de la pila de locomoción en ese momento no permitió una evaluación sistemática en robot real.
 
-## 5. Reproducción de ROVE {#rove}
+## 5. Señal de recompensa y reentrenamiento offline {#reward}
 
-**Tarea.** El humanoide se mantiene en el sitio (pies fijos, sin caminar) y recoge un teléfono con la mano: manipulación fina en la que un pequeño desajuste termina rápidamente en una toma de control humana.
+El RL en robot real necesita un juez para cada episodio y una forma de probar el siguiente algoritmo sin ocupar el robot. Construí ambas cosas.
 
-ROVE (XPENG, arXiv:2606.17011) conserva el esqueleto de condicionamiento por ventaja de RECAP (§4.1) y cambia la forma de puntuar las tomas de control humanas. Lo reproduje sobre el pipeline de RECAP tras un único interruptor de algoritmo (la ruta RECAP por defecto permanece idéntica bit a bit, garantizado por autotests) y ejecuté el Algoritmo 1 del artículo como un bucle offline: desplegar y recopilar → retornos con conciencia de etapa → actualización del valor → ventajas y etiquetas → SFT condicional. Solo el primer paso necesita el robot; los otros cuatro se ejecutan con un solo comando.
+### 5.1 El clasificador de éxito como recompensa {#reward-classifier}
 
-### 5.1 Retorno con conciencia de etapa {#rove-return}
-
-Con RECAP, un episodio que una persona rescató sigue contando como éxito: su retorno sube una unidad por paso hasta 0, de modo que las acciones autónomas que _provocaron_ la toma de control parecen un progreso constante. El único remedio es una regla fija que etiqueta como negativos los 20 fotogramas previos a una toma de control. ROVE divide tal episodio en tres segmentos (ejecución autónoma, adaptación, en la que la persona aún reconduce al robot, y recuperación) y contabiliza una penalización por fallo C_fail en t_r, el final de la adaptación. El segmento autónomo que condujo a la toma de control puntúa ahora a nivel de fallo, mientras que la recuperación conserva su retorno normal de tiempo restante.
-
-{% include svg_figure.liquid name="honor_rove_return" caption="Retorno con conciencia de etapa (Ec. 2 del artículo): −1 por paso, C_fail en t_r, fotogramas inactivos (el operador cambia de modo) eliminados. t_r recurre a toma de control + 40 fotogramas (2 s) cuando no está anotado; la ablación del artículo pierde 30 pp cuando t_r se sitúa al inicio de la toma de control, así que el valor por defecto peca de tardío. C_fail debe superar el tramo más largo del conjunto positivo, o un episodio fallido superaría en puntuación a una recuperación: la cota inferior medida en estos datos es 919, por lo que C_fail = 1000 (el 500 del artículo es demasiado pequeño aquí). Los retornos coincidieron bit a bit con el cálculo manual en 38 episodios archivados." %}
-
-### 5.2 Estimación optimista del valor (OVE) {#rove-ove}
-
-La regresión Monte-Carlo simple aprende el retorno _medio_. En estados que a menudo terminan en una toma de control, la media ya es baja, de modo que la acción que provocó la toma de control obtiene una ventaja cercana a cero y nunca se etiqueta como negativa. OVE ajusta la misma cabeza de valor escalar, tras el preentrenamiento MC, con un objetivo TD de 16 pasos (a partir de una copia EMA de la red) y una pérdida de expectil con τ = 0.7, que penaliza más las subestimaciones que las sobreestimaciones. Así, V estima lo que vale un estado _cuando las cosas van bien_: los estados previos a la toma de control se valoran alto, su retorno real es bajo, y la ventaja negativa recae sobre las acciones que provocaron la toma de control. El horizonte de la ventaja también es de 16 pasos (un action chunk, la unidad a la que se asocia la etiqueta) y el 40% superior de los fotogramas se etiqueta como positivo.
-
-Cada checkpoint de valor se filtra mediante el ρ de Spearman en episodios reservados: la concordancia de rangos entre V predicho y el retorno real (1 = mismo orden). La etapa MC debe alcanzar ρ ≥ 0.55 sobre el conjunto completo; la etapa OVE se juzga solo sobre episodios exitosos (ρ ≥ 0.70), porque OVE se aparta del retorno medio en estados abocados al fallo por diseño, así que un ρ menor sobre el conjunto completo es esperable y no una regresión.
-
-{% include svg_figure.liquid name="honor_rove_rho" caption="ρ de Spearman en datos reservados en tres ejecuciones de entrenamiento del valor (sombreado: fase OVE). Rollouts limpios: el ρ del conjunto de éxitos se mantiene en 0.744–0.806 tras el cambio a OVE, mientras que el ρ del conjunto completo baja de 0.735 a 0.69 como se pretendía; el umbral de 0.70 se fijó a partir de esta ejecución. Demos + rollouts: el ρ del conjunto de éxitos cae de 0.731 a 0.628: el 85% del conjunto reservado son demostraciones limpias, y el bootstrapping optimista las empuja todas hacia arriba, comprimiendo el ranking. Conjunto iter0, con arranque en caliente directamente en OVE: ρ del conjunto completo 0.68–0.71, ρ del conjunto de éxitos 0.63–0.67, por debajo del umbral. Los tres conjuntos tienen datos reservados distintos, por lo que el ρ no es comparable entre paneles." %}
+Cada recompensa del bucle anterior procede de un clasificador de un solo fotograma que entrené: si la botella está en la cesta o no. Las etiquetas se derivaron automáticamente de la señal de la pinza, así que los 572 episodios no necesitaron anotación manual. En 52 episodios reservados informa del éxito unos 1.5 fotogramas después de producirse, y la detección no empeoró con nueve tipos de perturbación de imagen.
 
 <figure class="fig">
-  <img src="{{ '/assets/img/honor_rove_value_curve.jpg' | relative_url }}" alt="Curvas de valor en un episodio reservado con toma de control: retorno real, valor MC y valor OVE, con los fotogramas de ventaja negativa marcados" loading="lazy" width="1400" height="653">
-  <figcaption>Reproducción de la Fig. 6 del artículo en un episodio reservado con una toma de control (x: fotograma, sin fotogramas inactivos; y: valor normalizado). Antes de t_r el valor OVE (azul) queda por encima del valor MC (naranja), optimista dentro de la distribución, luego salta en t_r y sigue el retorno real durante la recuperación. Los puntos rojos marcan fotogramas con ventaja OVE negativa: se concentran antes de la toma de control y en el segmento de adaptación.</figcaption>
+  <img src="{{ '/assets/img/honor_reward_stages.jpg' | relative_url }}" alt="Tres etapas de la tarea: antes del agarre, la botella movida por una persona y la mano sobre la cesta" loading="lazy" width="1464" height="440">
+  <figcaption>Lo que el clasificador debe distinguir: antes del agarre, la botella movida a mitad del episodio y la suelta sobre la cesta. Vista externa a modo de ilustración; el clasificador ve la cámara de la cabeza del robot.</figcaption>
 </figure>
 
-### 5.3 Resultados {#rove-results}
+<div style="overflow-x: auto; margin: 1em 0;">
+<table>
+  <thead><tr><th>52 episodios reservados</th><th>Resultado</th></tr></thead>
+  <tbody>
+    <tr><td>Exactitud por fotograma / F1</td><td><strong>98.7% / 0.976</strong></td></tr>
+    <tr><td>Éxitos detectados</td><td>47 / 49</td></tr>
+    <tr><td>Fallos y distractores rechazados</td><td>3 / 3</td></tr>
+  </tbody>
+</table>
+</div>
 
-El éxito autónomo en el robot subió del 40% (checkpoint base, n = 77) al **52%** (ROVE iter0, n = 192); los éxitos asistidos por humanos bajaron del 45% al 20% de los episodios, mientras que los fallos subieron del 14% al 28%.
+La primera sesión en robot real reveló después falsos positivos que ninguna métrica offline había mostrado, lo que llevó a la histéresis de 20 fotogramas (§3.2) y a la auditoría de la sección 6.
 
-{% include svg_figure.liquid name="honor_rove_robot" caption="Resultado de cada episodio en robot real registrado, por checkpoint, según el juicio del operador. Base 64000: finales de ago – principios de sep; base 80000: principios – mediados de sep; ROVE iter0: 17–23 de sep." %}
+### 5.2 Reentrenar con datos registrados del robot {#offline-retraining}
 
-iter0 se entrenó con una pasada del bucle offline: un conjunto de valor de 2,068 episodios (534K fotogramas de demostraciones y rollouts en robot real, 207 episodios reservados), etiquetas con exactamente un 40.0% de positivos y SFT condicional desde el checkpoint base de 80K pasos durante 8,000 pasos (lr 1e-4) en una GPU H20 en 18 h 17 min.
+Cada episodio se guarda, de modo que una ronda de entrenamiento puede repetirse sin el robot. La canalización offline envía los episodios registrados por el mismo canal de subida que usa el robot real y deja intacto el núcleo del Learner: el entrenamiento online y el offline comparten un mismo código.
 
-{% include svg_figure.liquid name="honor_rove_sft" caption="Pérdida del SFT condicional de iter0. La media de 200 pasos baja de 0.54 a 0.047 en el paso 1,000 y a 0.025 en el paso 8,000." %}
-
-**Sobre las métricas, con honestidad:** los tres grupos provienen de días, operadores y conjuntos de prompts distintos, por lo que esto es una observación y no un test A/B; la evaluación intercalada frente al checkpoint base y a un brazo RECAP sigue pendiente. La recopilación de iter0 tampoco registró segmentos de toma de control, de modo que la siguiente ronda carece de la señal central de ROVE hasta que se corrija ese registro.
+La comprobación usó 38 episodios archivados (24 éxitos, 14 fallos; 28,625 fotogramas). Su clasificación coincidió fotograma a fotograma con los registros y, tras 2,000 pasos de entrenamiento, el checkpoint exportado coincidió bit a bit con los parámetros entrenados. Esto valida la canalización, no una mejora de la política: ese checkpoint no tiene tasa de éxito en robot real. Lo que aporta es una ronda completa de experimentos de algoritmo, muestreo o mezcla de datos sin tiempo de robot ni operadores.
 
 ## 6. Depuración en robot real {#debugging}
 
@@ -207,7 +202,7 @@ Ninguno de estos errores pudo hallarse revisando el código offline: solo aflora
     <tr><td>La generalización se degrada tras el ajuste fino</td><td>Pérdida reservada 0.0048 → 0.0222 en el paso 2000 (×4.6); coseno de la dirección de acción 0.995 → 0.979 → 0.961</td><td>El mezclador de datos base leía mp4 como BGR mientras que la torre de visión congelada espera RGB: la mitad del presupuesto de gradiente aprendía ruido; se corrigió con un solo valor por defecto. Los anclajes cubrían solo 29 episodios (5.6%) → ampliar el buffer base</td></tr>
     <tr><td>El buffer se llenó de falsos éxitos</td><td>Episodios activaron «éxito» tras 24 y 29 pasos; el learner entrenó con ellos durante más de 1,000 pasos</td><td>La activación y el reinicio compartían un umbral de 0.5, sin histéresis → activar con p &gt; 0.8 × 20 fotogramas, reiniciar con p ≤ 0.3 × 3 fotogramas. Un objeto posterior sin reiniciar produjo 2,536 pasos basura en 11 episodios, justo por encima del umbral de entrenamiento de 2,500 pasos: auditar fotograma a fotograma desde la primera sesión</td></tr>
     <tr><td>El comportamiento difiere entre entrenamiento, despliegue y RL</td><td>Comparación campo a campo de las observaciones en los tres pipelines</td><td>Tipo DDS de la pinza, una cámara boca abajo, inicialización de la posición de la mano, indexación de la posición de la cabeza → lista de 9 correcciones</td></tr>
-    <tr><td>El robot gira al inicio del episodio</td><td>Deriva mediana de yaw de 31°</td><td>Ancla de yaw obsoleta + reanclaje completo en cada chunk → límite de tasa de 3°/chunk con tope de 20°; 6 ejecuciones de validación: error de anclaje 0.0°, giro en el primer segundo ≤ 1.6°</td></tr>
+    <tr><td>El robot gira al inicio del episodio</td><td>Giro aleatorio de 6–28° al arrancar; deriva mediana de yaw de 31° entre chunks en movimiento</td><td>Ancla de yaw obsoleta + reanclaje completo en cada chunk → límite de tasa de 3°/chunk con tope de 20°; 6 ejecuciones de validación: error de anclaje 0.0°, giro en el primer segundo ≤ 1.6°</td></tr>
     <tr><td>Fotogramas de cámara obsoletos</td><td>47% de fotogramas consecutivos duplicados en 77 de 83 episodios; fuente 61 Hz, decodificación 54.9 Hz, efectivo ≈ 10.6 Hz bajo carga</td><td>Se añadió observabilidad de la frescura de los fotogramas</td></tr>
     <tr><td>«El modelo no se mueve»</td><td>Cliente del trainer bloqueado en reintentos</td><td>Puertos de actor / learner discordantes. Lección: todo «el modelo no se mueve» es primero una comprobación de comunicación u observación, y solo después de pesos</td></tr>
   </tbody>

@@ -23,7 +23,7 @@ Working on Honor's self-developed **humanoid robot**: teleoperation data collect
     <li><a href="#data-design"><strong>Offline data design</strong><span>4 categories: track + recover</span></a></li>
     <li><a href="#infra"><strong>Human-takeover training infra</strong><span>Takeover · Actor–Learner–Robot loop · new task ≈ 0% → 50%+</span></a></li>
     <li><a href="#algorithms"><strong>Real-robot RL algorithms</strong><span>RECAP · RAPID · loco-manipulation</span></a></li>
-    <li><a href="#rove"><strong>Reproducing ROVE</strong><span>Autonomous success 40% → 52%</span></a></li>
+    <li><a href="#reward"><strong>Reward &amp; offline retraining</strong><span>Success classifier: 98.7% frame accuracy</span></a></li>
     <li><a href="#debugging"><strong>Real-robot debugging</strong><span>6 bugs, each found by a probe</span></a></li>
   </ol>
 </nav>
@@ -168,42 +168,37 @@ The whole stack — takeover, the real-robot learning loop, RECAP and RAPID — 
 
 **On metrics, honestly:** the real-robot SFT stage has complete numbers (55% / 50%). After switching to the loco task, all components were implemented and wired in, but no metric-level improvement was achieved on it: the maturity of the whole-body hardware and locomotion stack at the time did not allow systematic real-robot evaluation.
 
-## 5. Reproducing ROVE {#rove}
+## 5. Reward signal and offline retraining {#reward}
 
-**Task.** The humanoid stands in place — feet fixed, no walking — and picks up a phone with its hand: fine-grained manipulation where a small misalignment quickly ends in a human takeover.
+Real-robot RL needs a judge for every episode, and a way to try the next algorithm without booking the robot. I built both.
 
-ROVE (XPENG, arXiv:2606.17011) keeps RECAP's advantage-conditioning skeleton (§4.1) and changes how human takeovers are scored. I reproduced it on top of the RECAP pipeline behind a single algorithm switch — the default RECAP path stays bit-identical, enforced by self-tests — and ran the paper's Algorithm 1 as an offline loop: deploy and collect → stage-aware returns → value refresh → advantages and labels → conditional SFT. Only the first step needs the robot; the other four run as one command.
+### 5.1 The success classifier as reward {#reward-classifier}
 
-### 5.1 Stage-aware return {#rove-return}
-
-Under RECAP, an episode that a human rescued still counts as a success: its return rises by one every step up to 0, so the autonomous actions that _caused_ the takeover look like steady progress. The only remedy is a fixed rule that labels the 20 frames before a takeover negative. ROVE splits such an episode into three segments — autonomous execution, adaptation (the human is still pulling the robot back on track) and recovery — and books a failure penalty C_fail at t_r, the end of adaptation. The autonomous segment that led to the takeover now scores at failure level, while recovery keeps its normal time-to-go return.
-
-{% include svg_figure.liquid name="honor_rove_return" caption="Stage-aware return (Eq. 2 of the paper): −1 per step, C_fail at t_r, idle frames (operator switching modes) removed. t_r falls back to takeover + 40 frames (2 s) when not annotated; the paper's ablation loses 30 pp when t_r is placed at the takeover onset, so the default errs late. C_fail must exceed the longest span in the positive pool, or a failed episode would out-score a recovery: the measured lower bound on this data is 919, so C_fail = 1000 (the paper's 500 is too small here). Returns matched hand computation bit for bit on 38 archived episodes." %}
-
-### 5.2 Optimistic value estimation (OVE) {#rove-ove}
-
-Plain Monte-Carlo regression learns the _average_ return. In states that often end in a takeover the average is already low, so the action that caused the takeover scores an advantage near zero and is never labelled negative. OVE fine-tunes the same scalar value head, after MC pre-training, with a 16-step TD target (from an EMA copy of the network) and an expectile loss with τ = 0.7, which penalizes under-estimates more than over-estimates. V then estimates what a state is worth _when things go well_: pre-takeover states are valued high, their actual return is low, and the negative advantage lands on the actions that caused the takeover. The advantage horizon is also 16 steps — one action chunk, the unit the label is attached to — and the top 40% of frames are labelled positive.
-
-Each value checkpoint is gated by Spearman ρ on held-out episodes: the rank agreement between predicted V and the actual return (1 = same order). The MC stage must reach ρ ≥ 0.55 on the full pool; the OVE stage is judged on success episodes only (ρ ≥ 0.70), because OVE departs from the mean return on failure-bound states by design, so a lower full-pool ρ is expected rather than a regression.
-
-{% include svg_figure.liquid name="honor_rove_rho" caption="Held-out Spearman ρ in three value-training runs (shaded: OVE phase). Clean rollouts: success-set ρ stays at 0.744–0.806 after the switch to OVE, while full-pool ρ drifts from 0.735 to 0.69 as intended; the 0.70 gate was set from this run. Demos + rollouts: success-set ρ slides from 0.731 to 0.628 — 85% of the held-out set is clean demonstrations, and optimistic bootstrapping pushes them all toward the top, compressing the ranking. iter0 pool, warm-started straight into OVE: full-pool ρ 0.68–0.71, success-set ρ 0.63–0.67, below the gate. The three pools have different held-out sets, so ρ is not comparable across panels." %}
+Every reward in the loop above comes from a single-frame classifier I trained: is the bottle in the basket or not. Labels were derived automatically from the gripper signal, so 572 episodes needed no manual annotation. On 52 held-out episodes it reports success about 1.5 frames after the fact, and detection did not degrade under nine kinds of image perturbation.
 
 <figure class="fig">
-  <img src="{{ '/assets/img/honor_rove_value_curve.jpg' | relative_url }}" alt="Value curves on a held-out takeover episode: true return, MC value and OVE value, with frames of negative advantage marked" loading="lazy" width="1400" height="653">
-  <figcaption>Reproduction of the paper's Fig. 6 on a held-out episode with a takeover (x: frame, idle frames removed; y: normalized value). Before t_r the OVE value (blue) sits above the MC value (orange) — optimistic in distribution — then jumps at t_r and follows the true return through recovery. Red dots mark frames with negative OVE advantage: they concentrate before the takeover and in the adaptation segment.</figcaption>
+  <img src="{{ '/assets/img/honor_reward_stages.jpg' | relative_url }}" alt="Three stages of the task: before the grasp, the bottle being moved by a person, and the hand over the basket" loading="lazy" width="1464" height="440">
+  <figcaption>What the classifier has to tell apart: before the grasp, the bottle being moved mid-episode, and the release over the basket. Third-person view for illustration; the classifier itself sees the robot's head camera.</figcaption>
 </figure>
 
-### 5.3 Results {#rove-results}
+<div style="overflow-x: auto; margin: 1em 0;">
+<table>
+  <thead><tr><th>52 held-out episodes</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Frame-level accuracy / F1</td><td><strong>98.7% / 0.976</strong></td></tr>
+    <tr><td>Successes detected</td><td>47 / 49</td></tr>
+    <tr><td>Failures and distractors rejected</td><td>3 / 3</td></tr>
+  </tbody>
+</table>
+</div>
 
-Autonomous success on the robot rose from 40% (base checkpoint, n = 77) to **52%** (ROVE iter0, n = 192); human-assisted successes fell from 45% to 20% of episodes, while failures rose from 14% to 28%.
+The first real-robot session then exposed false positives that no offline score had shown, which led to the 20-frame hysteresis (§3.2) and the audit in §6.
 
-{% include svg_figure.liquid name="honor_rove_robot" caption="Outcome of every logged real-robot episode per checkpoint, as judged by the operator. Base 64000: late Aug – early Sep; base 80000: early – mid Sep; ROVE iter0: Sep 17–23." %}
+### 5.2 Retraining from logged robot data {#offline-retraining}
 
-iter0 was trained with one pass of the offline loop: a 2,068-episode value pool (534K frames of demonstrations and real-robot rollouts, 207 episodes held out), labels at exactly 40.0% positive, and conditional SFT from the 80K-step base checkpoint for 8,000 steps (lr 1e-4) on one H20 GPU in 18 h 17 min.
+Every episode is persisted, so a training round can be rerun without the robot. The offline pipeline sends logged episodes through the same upload channel the live robot uses and leaves the core of the Learner unchanged: online and offline training share one code path.
 
-{% include svg_figure.liquid name="honor_rove_sft" caption="iter0 conditional SFT loss. The 200-step mean falls from 0.54 to 0.047 by step 1,000 and to 0.025 by step 8,000." %}
-
-**On metrics, honestly:** the three groups come from different days, operators and prompt sets, so this is an observation, not an A/B test — the interleaved evaluation against the base checkpoint and a RECAP arm is still pending. The iter0 collection also logged no takeover segments, so the next round lacks ROVE's core signal until that logging is fixed.
+The check used 38 archived episodes (24 successes, 14 failures; 28,625 frames). Their bucketing matched the logs frame by frame, and after 2,000 training steps the exported checkpoint matched the trained parameters bit for bit. This validates the pipeline, not a policy gain: that checkpoint has no real-robot success rate. What it buys is a full round of an algorithm, sampling or data-mix experiment with no robot time and no operators.
 
 ## 6. Real-robot debugging {#debugging}
 
@@ -216,7 +211,7 @@ None of these could be found by reviewing code offline — they only surfaced du
     <tr><td>Generalization drifting after fine-tuning</td><td>Held-out loss 0.0048 → 0.0222 at step 2000 (×4.6); action-direction cosine 0.995 → 0.979 → 0.961</td><td>Base-data mixer read mp4 as BGR while the frozen vision tower expects RGB — half the gradient budget learned noise; fixed one default. Anchors covered only 29 episodes (5.6%) → enlarge the base buffer</td></tr>
     <tr><td>Buffer filled with false successes</td><td>Episodes latched “success” after 24 and 29 steps; learner trained on them for 1,000+ steps</td><td>Latch and reset shared one 0.5 threshold, no hysteresis → latch at p &gt; 0.8 × 20 frames, reset at p ≤ 0.3 × 3 frames. A later un-reset object produced 2,536 junk steps over 11 episodes — just past the 2,500-step training threshold: audit frame by frame from the first session</td></tr>
     <tr><td>Behavior differs between training, deployment and RL</td><td>Field-by-field comparison of observations across the three pipelines</td><td>Gripper DDS type, an upside-down camera, hand-position initialization, head-position indexing → 9-item fix list</td></tr>
-    <tr><td>Robot turns at episode start</td><td>Median yaw drift 31°</td><td>Stale yaw anchor + full re-anchoring every chunk → 3°/chunk rate limit with a 20° cap; 6 validation runs: anchoring error 0.0°, first-second turning ≤ 1.6°</td></tr>
+    <tr><td>Robot turns at episode start</td><td>Random 6–28° turn at startup; median yaw drift of 31° between chunks while moving</td><td>Stale yaw anchor + full re-anchoring every chunk → 3°/chunk rate limit with a 20° cap; 6 validation runs: anchoring error 0.0°, first-second turning ≤ 1.6°</td></tr>
     <tr><td>Stale camera frames</td><td>47% duplicate consecutive frames in 77 of 83 episodes; source 61 Hz, decode 54.9 Hz, effective ≈ 10.6 Hz under load</td><td>Added frame-freshness observability</td></tr>
     <tr><td>“The model doesn't move”</td><td>Trainer client blocked in retries</td><td>Mismatched actor / learner ports. Lesson: every “the model doesn't move” is first a communication or observation check, then a weights check</td></tr>
   </tbody>
