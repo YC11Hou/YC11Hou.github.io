@@ -2,7 +2,7 @@
 lang: sv
 project: 0_honor_internship
 title: "Honor Humanoid: RL på riktig robot för VLA"
-source_hash: ef752c57d91a
+source_hash: b1ae248d5011
 ---
 
 Arbete med Honors egenutvecklade **humanoida robot**: datainsamling via teleoperering, uppspelning, träning och driftsättning på roboten, samt algoritmforskning kring **RL på riktig robot** för **Vision-Language-Action (VLA)**-modeller på egna manipulationsuppgifter.
@@ -14,7 +14,7 @@ Arbete med Honors egenutvecklade **humanoida robot**: datainsamling via teleoper
     <li><a href="#data-design"><strong>Design av offline-data</strong><span>4 kategorier: följa + återhämta sig</span></a></li>
     <li><a href="#infra"><strong>Träningsinfrastruktur med mänsklig övertagning</strong><span>Övertagning · Actor–Learner–Robot-loop · ny uppgift ≈ 0% → 50%+</span></a></li>
     <li><a href="#algorithms"><strong>RL-algoritmer på riktig robot</strong><span>RECAP · RAPID · loco-manipulation</span></a></li>
-    <li><a href="#reward"><strong>Belöning och omträning offline</strong><span>Framgångsklassificerare: 98,7 % träffsäkerhet per bildruta</span></a></li>
+    <li><a href="#rove"><strong>Reproduktion av ROVE</strong><span>Autonom framgång 40% → 52%</span></a></li>
     <li><a href="#debugging"><strong>Felsökning på riktig robot</strong><span>6 buggar, var och en hittad med en sond</span></a></li>
   </ol>
 </nav>
@@ -159,37 +159,42 @@ Hela stacken — övertagning, inlärningsloopen på riktig robot, RECAP och RAP
 
 **Ärligt om måtten:** SFT-steget på riktig robot har fullständiga siffror (55% / 50%). Efter bytet till loco-uppgiften implementerades och kopplades alla komponenter in, men ingen förbättring på mätnivå uppnåddes där: mognaden hos helkroppshårdvaran och gångstacken vid den tiden medgav ingen systematisk utvärdering på riktig robot.
 
-## 5. Belöningssignal och omträning offline {#reward}
+## 5. Reproduktion av ROVE {#rove}
 
-RL på en riktig robot behöver en domare för varje episod och ett sätt att prova nästa algoritm utan att uppta roboten. Jag byggde båda.
+**Uppgift.** Humanoiden står still — fötterna fixerade, ingen gång — och plockar upp en telefon med handen: finmotorisk manipulation där en liten felinriktning snabbt leder till mänsklig övertagning.
 
-### 5.1 Framgångsklassificeraren som belöning {#reward-classifier}
+ROVE (XPENG, arXiv:2606.17011) behåller RECAP:s skelett med advantage-villkorning (§4.1) och ändrar hur mänskliga övertagningar poängsätts. Jag reproducerade det ovanpå RECAP-pipelinen bakom en enda algoritmomkopplare — standardvägen för RECAP förblir bit-identisk, vilket säkras av självtester — och körde artikelns Algoritm 1 som en offline-loop: driftsätt och samla in → stadiemedvetna returer → värdeuppdatering → advantages och etiketter → villkorad SFT. Bara det första steget kräver roboten; de andra fyra körs som ett enda kommando.
 
-Varje belöning i slingan ovan kommer från en klassificerare för enskilda bildrutor som jag tränade: ligger flaskan i korgen eller inte. Etiketterna härleddes automatiskt från gripsignalen, så 572 episoder krävde ingen manuell annotering. På 52 undanhållna episoder rapporterar den framgång ungefär 1,5 bildrutor efter händelsen, och detekteringen försämrades inte under nio typer av bildstörningar.
+### 5.1 Stadiemedveten retur {#rove-return}
+
+Under RECAP räknas en episod som en människa räddade fortfarande som en framgång: dess retur stiger med ett för varje steg upp till 0, så de autonoma handlingar som _orsakade_ övertagningen ser ut som stadiga framsteg. Det enda botemedlet är en fast regel som etiketterar de 20 bildrutorna före en övertagning som negativa. ROVE delar en sådan episod i tre segment — autonom exekvering, anpassning (människan drar fortfarande roboten tillbaka på rätt spår) och återhämtning — och bokför ett misslyckandestraff C_fail vid t_r, anpassningens slut. Det autonoma segmentet som ledde till övertagningen poängsätts nu på misslyckandenivå, medan återhämtningen behåller sin vanliga time-to-go-retur.
+
+{% include svg_figure.liquid name="honor_rove_return" caption="Stadiemedveten retur (ekv. 2 i artikeln): −1 per steg, C_fail vid t_r, tomgångsbildrutor (operatören byter läge) borttagna. t_r faller tillbaka på övertagning + 40 bildrutor (2 s) när det inte är annoterat; artikelns ablation tappar 30 procentenheter när t_r läggs vid övertagningens början, så standardvärdet felar åt sent håll. C_fail måste överstiga det längsta spannet i den positiva poolen, annars skulle en misslyckad episod få högre poäng än en återhämtning: den uppmätta nedre gränsen på denna data är 919, så C_fail = 1000 (artikelns 500 är för litet här). Returerna stämde bit för bit med handräkning på 38 arkiverade episoder." %}
+
+### 5.2 Optimistisk värdeskattning (OVE) {#rove-ove}
+
+Vanlig Monte Carlo-regression lär sig den _genomsnittliga_ returen. I tillstånd som ofta slutar i en övertagning är genomsnittet redan lågt, så handlingen som orsakade övertagningen får en advantage nära noll och etiketteras aldrig som negativ. OVE finjusterar samma skalära värdehuvud, efter MC-förträning, med ett 16-stegs TD-mål (från en EMA-kopia av nätverket) och en expektilförlust med τ = 0,7, som straffar underskattningar hårdare än överskattningar. V skattar då vad ett tillstånd är värt _när det går bra_: tillstånd före övertagning värderas högt, deras faktiska retur är låg, och den negativa advantagen hamnar på de handlingar som orsakade övertagningen. Advantage-horisonten är också 16 steg — en handlingschunk, enheten som etiketten fästs vid — och de översta 40% av bildrutorna etiketteras som positiva.
+
+Varje värde-checkpoint grindas av Spearman ρ på undanhållna episoder: rangöverensstämmelsen mellan predikterat V och faktisk retur (1 = samma ordning). MC-steget måste nå ρ ≥ 0,55 på hela poolen; OVE-steget bedöms enbart på framgångsepisoder (ρ ≥ 0,70), eftersom OVE enligt design avviker från medelreturen i tillstånd som leder mot misslyckande, så ett lägre ρ på hela poolen är väntat snarare än en regression.
+
+{% include svg_figure.liquid name="honor_rove_rho" caption="Undanhållet Spearman ρ i tre värdeträningskörningar (skuggat: OVE-fasen). Rena rollouts: ρ på framgångsmängden ligger kvar på 0,744–0,806 efter bytet till OVE, medan ρ på hela poolen glider från 0,735 till 0,69 som avsett; gränsen 0,70 sattes utifrån denna körning. Demos + rollouts: ρ på framgångsmängden sjunker från 0,731 till 0,628 — 85% av den undanhållna mängden är rena demonstrationer, och optimistisk bootstrapping trycker alla mot toppen och komprimerar rankningen. iter0-poolen, varmstartad direkt in i OVE: ρ på hela poolen 0,68–0,71, ρ på framgångsmängden 0,63–0,67, under gränsen. De tre poolerna har olika undanhållna mängder, så ρ är inte jämförbart mellan panelerna." %}
 
 <figure class="fig">
-  <img src="{{ '/assets/img/honor_reward_stages.jpg' | relative_url }}" alt="Tre skeden i uppgiften: före greppet, flaskan som flyttas av en person, handen över korgen" loading="lazy" width="1464" height="440">
-  <figcaption>Vad klassificeraren måste skilja på: före greppet, flaskan som flyttas mitt i episoden och släppet över korgen. Vy utifrån som illustration; klassificeraren själv ser robotens huvudkamera.</figcaption>
+  <img src="{{ '/assets/img/honor_rove_value_curve.jpg' | relative_url }}" alt="Värdekurvor för en undanhållen övertagningsepisod: sann retur, MC-värde och OVE-värde, med bildrutor med negativ advantage markerade" loading="lazy" width="1400" height="653">
+  <figcaption>Reproduktion av artikelns fig. 6 på en undanhållen episod med en övertagning (x: bildruta, tomgångsbildrutor borttagna; y: normaliserat värde). Före t_r ligger OVE-värdet (blått) över MC-värdet (orange) — optimistiskt i fördelningen — hoppar sedan vid t_r och följer den sanna returen genom återhämtningen. Röda punkter markerar bildrutor med negativ OVE-advantage: de koncentreras före övertagningen och i anpassningssegmentet.</figcaption>
 </figure>
 
-<div style="overflow-x: auto; margin: 1em 0;">
-<table>
-  <thead><tr><th>52 undanhållna episoder</th><th>Resultat</th></tr></thead>
-  <tbody>
-    <tr><td>Träffsäkerhet per bildruta / F1</td><td><strong>98,7 % / 0,976</strong></td></tr>
-    <tr><td>Upptäckta framgångar</td><td>47 / 49</td></tr>
-    <tr><td>Avvisade misslyckanden och störobjekt</td><td>3 / 3</td></tr>
-  </tbody>
-</table>
-</div>
+### 5.3 Resultat {#rove-results}
 
-Den första sessionen på riktig robot avslöjade sedan falska positiva som inget offline-resultat hade visat, vilket ledde till hysteresen på 20 bildrutor (§3.2) och granskningen i avsnitt 6.
+Autonom framgång på roboten steg från 40% (basens checkpoint, n = 77) till **52%** (ROVE iter0, n = 192); människoassisterade framgångar föll från 45% till 20% av episoderna, medan misslyckanden steg från 14% till 28%.
 
-### 5.2 Omträning på loggade robotdata {#offline-retraining}
+{% include svg_figure.liquid name="honor_rove_robot" caption="Utfallet för varje loggad episod på riktig robot per checkpoint, bedömt av operatören. Bas 64000: sen aug – tidig sep; bas 80000: tidig – mitten av sep; ROVE iter0: 17–23 sep." %}
 
-Varje episod sparas, så en träningsomgång kan köras om utan roboten. Offline-pipelinen skickar loggade episoder genom samma uppladdningskanal som den riktiga roboten och lämnar Learnerns kärna oförändrad: träning online och offline delar samma kod.
+iter0 tränades med ett varv av offline-loopen: en värdepool på 2 068 episoder (534K bildrutor av demonstrationer och rollouts på riktig robot, 207 episoder undanhållna), etiketter med exakt 40,0% positiva, och villkorad SFT från basens checkpoint vid 80K steg i 8 000 steg (lr 1e-4) på en H20-GPU på 18 h 17 min.
 
-Kontrollen använde 38 arkiverade episoder (24 framgångar, 14 misslyckanden; 28 625 bildrutor). Uppdelningen stämde bildruta för bildruta med loggarna, och efter 2 000 träningssteg var den exporterade checkpointen bit för bit identisk med de tränade parametrarna. Det validerar pipelinen, inte en förbättrad policy: för den checkpointen finns ingen uppmätt framgångsgrad på riktig robot. Vinsten är en hel experimentomgång för algoritm, sampling eller datablandning utan robottid och utan operatörer.
+{% include svg_figure.liquid name="honor_rove_sft" caption="Förlusten för villkorad SFT i iter0. Medelvärdet över 200 steg faller från 0,54 till 0,047 vid steg 1 000 och till 0,025 vid steg 8 000." %}
+
+**Ärligt om måtten:** de tre grupperna kommer från olika dagar, operatörer och promptuppsättningar, så detta är en observation, inte ett A/B-test — den interfolierade utvärderingen mot basens checkpoint och en RECAP-arm återstår. iter0-insamlingen loggade dessutom inga övertagningssegment, så nästa omgång saknar ROVE:s kärnsignal tills loggningen är åtgärdad.
 
 ## 6. Felsökning på riktig robot {#debugging}
 
@@ -202,7 +207,7 @@ Ingen av dessa kunde hittas genom att granska koden offline — de dök bara upp
     <tr><td>Generaliseringen driver iväg efter finjustering</td><td>Förlust på undanhållen data 0,0048 → 0,0222 vid steg 2000 (×4,6); cosinus för handlingsriktning 0,995 → 0,979 → 0,961</td><td>Basdatamixern läste mp4 som BGR medan det frusna visionstornet förväntar sig RGB — hälften av gradientbudgeten lärde sig brus; åtgärdat med ett standardvärde. Ankarna täckte bara 29 episoder (5,6%) → förstora basbufferten</td></tr>
     <tr><td>Bufferten fylldes av falska framgångar</td><td>Episoder låste ”framgång” efter 24 och 29 steg; learnern tränade på dem i över 1 000 steg</td><td>Låsning och återställning delade en tröskel på 0,5, ingen hysteres → lås vid p &gt; 0,8 × 20 bildrutor, återställ vid p ≤ 0,3 × 3 bildrutor. Ett senare icke-återställt objekt gav 2 536 skräpsteg över 11 episoder — precis över träningströskeln på 2 500 steg: granska bildruta för bildruta från första sessionen</td></tr>
     <tr><td>Beteendet skiljer sig mellan träning, driftsättning och RL</td><td>Fält-för-fält-jämförelse av observationer över de tre pipelinerna</td><td>Gripdonets DDS-typ, en upp-och-nedvänd kamera, initialisering av handposition, indexering av huvudposition → åtgärdslista med 9 punkter</td></tr>
-    <tr><td>Roboten vrider sig vid episodstart</td><td>Slumpmässig vridning på 6–28° vid start; median av girdrift 31° mellan chunks i rörelse</td><td>Inaktuellt gir-ankare + full omförankring varje chunk → hastighetsgräns på 3°/chunk med tak på 20°; 6 valideringskörningar: förankringsfel 0,0°, vridning första sekunden ≤ 1,6°</td></tr>
+    <tr><td>Roboten vrider sig vid episodstart</td><td>Median av girdrift 31°</td><td>Inaktuellt gir-ankare + full omförankring varje chunk → hastighetsgräns på 3°/chunk med tak på 20°; 6 valideringskörningar: förankringsfel 0,0°, vridning första sekunden ≤ 1,6°</td></tr>
     <tr><td>Inaktuella kamerabilder</td><td>47% dubbletter av på varandra följande bildrutor i 77 av 83 episoder; källa 61 Hz, avkodning 54,9 Hz, effektivt ≈ 10,6 Hz under last</td><td>Lade till observerbarhet för bildrutors färskhet</td></tr>
     <tr><td>”Modellen rör sig inte”</td><td>Träningsklienten blockerad i omförsök</td><td>Actor- och learner-portar stämde inte överens. Lärdom: varje ”modellen rör sig inte” är först en kontroll av kommunikation eller observation, sedan en kontroll av vikterna</td></tr>
   </tbody>

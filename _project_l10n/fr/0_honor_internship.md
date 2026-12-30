@@ -2,7 +2,7 @@
 lang: fr
 project: 0_honor_internship
 title: "Honor Humanoid : RL sur robot réel pour les VLA"
-source_hash: ef752c57d91a
+source_hash: b1ae248d5011
 ---
 
 Travail sur le **robot humanoïde** développé en interne par Honor : collecte de données par téléopération, relecture, entraînement et déploiement sur le robot, ainsi que recherche en algorithmes de **RL sur robot réel** pour les modèles **Vision-Language-Action (VLA)** sur des tâches de manipulation sur mesure.
@@ -14,7 +14,7 @@ Travail sur le **robot humanoïde** développé en interne par Honor : collecte 
     <li><a href="#data-design"><strong>Conception des données hors ligne</strong><span>4 catégories : suivre + récupérer</span></a></li>
     <li><a href="#infra"><strong>Infrastructure d'entraînement avec reprise humaine</strong><span>Reprise · boucle Actor–Learner–Robot · nouvelle tâche ≈ 0 % → 50 %+</span></a></li>
     <li><a href="#algorithms"><strong>Algorithmes de RL sur robot réel</strong><span>RECAP · RAPID · loco-manipulation</span></a></li>
-    <li><a href="#reward"><strong>Récompense et réentraînement hors ligne</strong><span>Classifieur de succès : 98,7 % de précision par image</span></a></li>
+    <li><a href="#rove"><strong>Reproduction de ROVE</strong><span>Succès autonome 40 % → 52 %</span></a></li>
     <li><a href="#debugging"><strong>Débogage sur robot réel</strong><span>6 bugs, chacun trouvé par une sonde</span></a></li>
   </ol>
 </nav>
@@ -159,37 +159,42 @@ Toute la pile (reprise humaine, boucle d'apprentissage sur robot réel, RECAP et
 
 **Sur les métriques, en toute honnêteté :** l'étape de SFT sur robot réel dispose de chiffres complets (55 % / 50 %). Après le passage à la tâche de loco-manipulation, tous les composants ont été implémentés et branchés, mais aucune amélioration mesurable n'a été obtenue : la maturité du matériel corps entier et de la pile de locomotion à l'époque ne permettait pas une évaluation systématique sur robot réel.
 
-## 5. Signal de récompense et réentraînement hors ligne {#reward}
+## 5. Reproduction de ROVE {#rove}
 
-L'apprentissage par renforcement sur robot réel exige un juge pour chaque épisode, et un moyen d'essayer l'algorithme suivant sans mobiliser le robot. J'ai construit les deux.
+**Tâche.** L'humanoïde se tient sur place (pieds fixes, sans marche) et saisit un téléphone avec la main : une manipulation fine où un léger désalignement conduit vite à une reprise humaine.
 
-### 5.1 Le classifieur de succès comme récompense {#reward-classifier}
+ROVE (XPENG, arXiv:2606.17011) conserve le squelette de conditionnement par l'avantage de RECAP (§4.1) et change la manière de noter les reprises humaines. Je l'ai reproduit au-dessus du pipeline RECAP derrière un unique commutateur d'algorithme (le chemin RECAP par défaut reste identique au bit près, vérifié par des auto-tests), et j'ai exécuté l'Algorithme 1 de l'article comme une boucle hors ligne : déployer et collecter → retours sensibles aux étapes → rafraîchissement de la valeur → avantages et étiquettes → SFT conditionnel. Seule la première étape nécessite le robot ; les quatre autres s'exécutent en une seule commande.
 
-Chaque récompense de la boucle ci-dessus provient d'un classifieur à image unique que j'ai entraîné : la bouteille est-elle dans le panier ou non. Les étiquettes sont déduites automatiquement du signal de la pince ; les 572 épisodes n'ont donc demandé aucune annotation manuelle. Sur 52 épisodes réservés, il signale le succès environ 1,5 image après l'événement, et la détection ne se dégrade pas sous neuf types de perturbations d'image.
+### 5.1 Retour sensible aux étapes {#rove-return}
+
+Avec RECAP, un épisode sauvé par un humain compte toujours comme un succès : son retour augmente de un à chaque pas jusqu'à 0, si bien que les actions autonomes qui ont _provoqué_ la reprise ressemblent à une progression régulière. Le seul remède est une règle fixe qui étiquette négatives les 20 images précédant une reprise. ROVE découpe un tel épisode en trois segments (exécution autonome, adaptation, où l'humain ramène encore le robot sur la bonne voie, et récupération) et comptabilise une pénalité d'échec C_fail en t_r, la fin de l'adaptation. Le segment autonome qui a mené à la reprise est désormais noté au niveau de l'échec, tandis que la récupération conserve son retour habituel de temps restant.
+
+{% include svg_figure.liquid name="honor_rove_return" caption="Retour sensible aux étapes (Éq. 2 de l'article) : −1 par pas, C_fail en t_r, images d'inactivité (l'opérateur change de mode) supprimées. t_r retombe à reprise + 40 images (2 s) lorsqu'il n'est pas annoté ; l'ablation de l'article perd 30 pp lorsque t_r est placé au début de la reprise, donc la valeur par défaut penche vers le tard. C_fail doit dépasser le plus long intervalle du pool positif, sinon un épisode échoué obtiendrait un meilleur score qu'une récupération : la borne inférieure mesurée sur ces données est 919, d'où C_fail = 1000 (le 500 de l'article est trop petit ici). Les retours coïncident au bit près avec le calcul manuel sur 38 épisodes archivés." %}
+
+### 5.2 Estimation optimiste de la valeur (OVE) {#rove-ove}
+
+La régression Monte-Carlo simple apprend le retour _moyen_. Dans les états qui finissent souvent par une reprise, la moyenne est déjà basse, de sorte que l'action ayant provoqué la reprise obtient un avantage proche de zéro et n'est jamais étiquetée négative. L'OVE affine la même tête de valeur scalaire, après un pré-entraînement MC, avec une cible TD à 16 pas (issue d'une copie EMA du réseau) et une perte par expectile avec τ = 0,7, qui pénalise davantage les sous-estimations que les surestimations. V estime alors ce que vaut un état _quand tout se passe bien_ : les états précédant une reprise sont valorisés haut, leur retour réel est bas, et l'avantage négatif retombe sur les actions qui ont provoqué la reprise. L'horizon d'avantage est lui aussi de 16 pas (un chunk d'actions, l'unité à laquelle l'étiquette est rattachée), et les 40 % d'images les mieux classées sont étiquetées positives.
+
+Chaque checkpoint de valeur est validé par le ρ de Spearman sur des épisodes mis de côté : l'accord de rang entre V prédit et le retour réel (1 = même ordre). L'étape MC doit atteindre ρ ≥ 0,55 sur le pool complet ; l'étape OVE est jugée sur les seuls épisodes réussis (ρ ≥ 0,70), car l'OVE s'écarte par construction du retour moyen sur les états voués à l'échec, si bien qu'un ρ plus bas sur le pool complet est attendu et ne constitue pas une régression.
+
+{% include svg_figure.liquid name="honor_rove_rho" caption="ρ de Spearman sur épisodes mis de côté dans trois entraînements de la valeur (zone grisée : phase OVE). Déroulés propres : le ρ sur l'ensemble des succès reste à 0,744–0,806 après le passage à l'OVE, tandis que le ρ sur le pool complet passe de 0,735 à 0,69 comme prévu ; le seuil de 0,70 a été fixé à partir de cet essai. Démos + déroulés : le ρ sur l'ensemble des succès glisse de 0,731 à 0,628 ; 85 % de l'ensemble mis de côté sont des démonstrations propres, et l'amorçage optimiste les pousse toutes vers le haut, ce qui comprime le classement. Pool iter0, démarré à chaud directement en OVE : ρ sur le pool complet 0,68–0,71, ρ sur l'ensemble des succès 0,63–0,67, sous le seuil. Les trois pools ont des ensembles mis de côté différents, donc les ρ ne sont pas comparables d'un panneau à l'autre." %}
 
 <figure class="fig">
-  <img src="{{ '/assets/img/honor_reward_stages.jpg' | relative_url }}" alt="Trois étapes de la tâche : avant la saisie, la bouteille déplacée par une personne, la main au-dessus du panier" loading="lazy" width="1464" height="440">
-  <figcaption>Ce que le classifieur doit distinguer : avant la saisie, la bouteille déplacée en cours d'épisode, le lâcher au-dessus du panier. Vue extérieure à titre d'illustration ; le classifieur voit la caméra de tête du robot.</figcaption>
+  <img src="{{ '/assets/img/honor_rove_value_curve.jpg' | relative_url }}" alt="Courbes de valeur sur un épisode de reprise mis de côté : retour réel, valeur MC et valeur OVE, avec les images à avantage négatif marquées" loading="lazy" width="1400" height="653">
+  <figcaption>Reproduction de la Fig. 6 de l'article sur un épisode mis de côté comportant une reprise (x : image, images d'inactivité supprimées ; y : valeur normalisée). Avant t_r, la valeur OVE (bleu) se situe au-dessus de la valeur MC (orange), optimiste dans la distribution, puis bondit en t_r et suit le retour réel pendant la récupération. Les points rouges marquent les images à avantage OVE négatif : elles se concentrent avant la reprise et dans le segment d'adaptation.</figcaption>
 </figure>
 
-<div style="overflow-x: auto; margin: 1em 0;">
-<table>
-  <thead><tr><th>52 épisodes réservés</th><th>Résultat</th></tr></thead>
-  <tbody>
-    <tr><td>Exactitude par image / F1</td><td><strong>98,7 % / 0,976</strong></td></tr>
-    <tr><td>Succès détectés</td><td>47 / 49</td></tr>
-    <tr><td>Échecs et distracteurs rejetés</td><td>3 / 3</td></tr>
-  </tbody>
-</table>
-</div>
+### 5.3 Résultats {#rove-results}
 
-La première séance sur robot réel a ensuite révélé des faux positifs qu'aucun score hors ligne n'avait montrés, d'où l'hystérésis de 20 images (§3.2) et l'audit de la section 6.
+Le succès autonome sur le robot est passé de 40 % (checkpoint de base, n = 77) à **52 %** (ROVE iter0, n = 192) ; les succès assistés par l'humain sont passés de 45 % à 20 % des épisodes, tandis que les échecs sont passés de 14 % à 28 %.
 
-### 5.2 Réentraîner à partir des données enregistrées {#offline-retraining}
+{% include svg_figure.liquid name="honor_rove_robot" caption="Issue de chaque épisode enregistré sur robot réel, par checkpoint, telle que jugée par l'opérateur. Base 64000 : fin août – début septembre ; base 80000 : début – mi-septembre ; ROVE iter0 : 17–23 septembre." %}
 
-Chaque épisode est conservé : un cycle d'entraînement peut donc être relancé sans le robot. La chaîne hors ligne fait passer les épisodes enregistrés par le même canal d'envoi que le robot réel et laisse le cœur du Learner inchangé : l'entraînement en ligne et hors ligne partage le même code.
+L'iter0 a été entraîné avec un passage de la boucle hors ligne : un pool de valeur de 2 068 épisodes (534K images de démonstrations et de déroulés sur robot réel, 207 épisodes mis de côté), des étiquettes à exactement 40,0 % de positifs, et un SFT conditionnel depuis le checkpoint de base à 80K pas pendant 8 000 pas (lr 1e-4) sur un GPU H20 en 18 h 17 min.
 
-La vérification a porté sur 38 épisodes archivés (24 succès, 14 échecs ; 28 625 images). Leur répartition concorde image par image avec les journaux et, après 2 000 pas d'entraînement, le checkpoint exporté est identique bit à bit aux paramètres entraînés. Cela valide la chaîne, pas un gain de la politique : aucun taux de réussite sur robot réel n'a été mesuré pour ce checkpoint. L'intérêt : mener un cycle complet d'expérience sur l'algorithme, l'échantillonnage ou le mélange de données sans temps robot ni opérateurs.
+{% include svg_figure.liquid name="honor_rove_sft" caption="Perte du SFT conditionnel iter0. La moyenne sur 200 pas passe de 0,54 à 0,047 au pas 1 000 puis à 0,025 au pas 8 000." %}
+
+**Sur les métriques, en toute honnêteté :** les trois groupes proviennent de jours, d'opérateurs et de jeux de prompts différents ; il s'agit donc d'une observation et non d'un test A/B : l'évaluation entrelacée face au checkpoint de base et à un bras RECAP reste à faire. La collecte iter0 n'a en outre enregistré aucun segment de reprise, de sorte que la campagne suivante n'aura pas le signal central de ROVE tant que cette journalisation ne sera pas corrigée.
 
 ## 6. Débogage sur robot réel {#debugging}
 
@@ -202,7 +207,7 @@ Aucun de ces problèmes n'aurait pu être trouvé en relisant le code hors ligne
     <tr><td>Généralisation qui se dégrade après l'affinage</td><td>Perte sur ensemble mis de côté 0,0048 → 0,0222 au pas 2000 (×4,6) ; cosinus de direction d'action 0,995 → 0,979 → 0,961</td><td>Le mélangeur de données de base lisait les mp4 en BGR alors que le tour de vision gelé attend du RGB : la moitié du budget de gradient apprenait du bruit ; corrigé en changeant une valeur par défaut. Les ancres ne couvraient que 29 épisodes (5,6 %) → agrandir le buffer de base</td></tr>
     <tr><td>Buffer rempli de faux succès</td><td>Des épisodes ont verrouillé « succès » après 24 et 29 pas ; le learner s'est entraîné dessus pendant plus de 1 000 pas</td><td>Le verrouillage et la réinitialisation partageaient un même seuil de 0,5, sans hystérésis → verrouillage à p &gt; 0,8 × 20 images, réinitialisation à p ≤ 0,3 × 3 images. Plus tard, un objet non réinitialisé a produit 2 536 pas inutiles sur 11 épisodes, juste au-delà du seuil d'entraînement de 2 500 pas : auditer image par image dès la première session</td></tr>
     <tr><td>Comportement différent entre entraînement, déploiement et RL</td><td>Comparaison champ par champ des observations entre les trois pipelines</td><td>Type DDS de la pince, caméra à l'envers, initialisation de la position de la main, indexation de la position de la tête → liste de 9 correctifs</td></tr>
-    <tr><td>Le robot tourne au début de l'épisode</td><td>Rotation aléatoire de 6 à 28° au démarrage ; dérive de lacet médiane de 31° entre chunks en mouvement</td><td>Ancre de lacet périmée + réancrage complet à chaque chunk → limitation de débit à 3°/chunk avec un plafond de 20° ; 6 exécutions de validation : erreur d'ancrage 0,0°, rotation durant la première seconde ≤ 1,6°</td></tr>
+    <tr><td>Le robot tourne au début de l'épisode</td><td>Dérive médiane de lacet de 31°</td><td>Ancre de lacet périmée + réancrage complet à chaque chunk → limitation de débit à 3°/chunk avec un plafond de 20° ; 6 exécutions de validation : erreur d'ancrage 0,0°, rotation durant la première seconde ≤ 1,6°</td></tr>
     <tr><td>Images de caméra périmées</td><td>47 % d'images consécutives dupliquées dans 77 épisodes sur 83 ; source 61 Hz, décodage 54,9 Hz, effectif ≈ 10,6 Hz sous charge</td><td>Ajout d'une observabilité de la fraîcheur des images</td></tr>
     <tr><td>« Le modèle ne bouge pas »</td><td>Client d'entraînement bloqué dans des tentatives répétées</td><td>Ports actor / learner non concordants. Leçon : chaque « le modèle ne bouge pas » est d'abord une vérification de communication ou d'observation, puis une vérification des poids</td></tr>
   </tbody>

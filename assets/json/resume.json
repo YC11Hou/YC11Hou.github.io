@@ -41,7 +41,7 @@
         "Offline data design: four demonstration categories (standard, pick and place perturbations, failure recovery) so the policy re-tracks moving targets and recovers from missed grasps.",
         "Human-takeover training infra: smooth teleoperator takeover, an intervention-driven data pipeline and a distributed Actor–Learner–Robot loop (AGX/NX, x86 Actor, GPU Learner); a mirrored-layout task rose from near 0% to 50% autonomous success in about 140 episodes.",
         "Real-robot RL algorithms: ported RECAP (π0.6) advantage-conditioned training to GR00T; designed RAPID, a DSRL-style noise-space adaptation that reuses human corrections before a new checkpoint lands; extended the stack to loco-manipulation.",
-        "Reward and offline retraining: trained a single-frame success classifier as the RL reward, auto-labelled from gripper signals (98.7% frame accuracy); built a pipeline that retrains on logged robot data without occupying the robot.",
+        "ROVE reproduction: reproduced XPENG's ROVE on fine-grained phone grasping — stage-aware returns plus an optimistic (expectile) value function that pins negative advantage on takeover-causing actions; autonomous success from 40% to 52%.",
         "Real-robot debugging: traced six system-level bugs (colour-space mismatch, classifier hysteresis, yaw drift, stale camera frames) with quantitative probes.",
         "Result: an in-house loop in which the robot learns new tasks from human takeovers — spanning data, systems, RL algorithms and deployment."
       ]
