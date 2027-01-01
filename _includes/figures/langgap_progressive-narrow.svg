@@ -1,0 +1,46 @@
+<svg class="fig-svg narrow" viewBox="0 1.5 340 425.1" role="img" aria-label="Success rate falls from 90.0 to 28.0 to 6.2 as 1, 6 and 16 tasks are trained together; each model is tested on the extended tasks it was trained on" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="langgap_progressive-narrow-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="langgap_progressive-narrow-ahacc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="ah k-acc"/></marker><marker id="langgap_progressive-narrow-ahblue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="ah k-blue"/></marker><marker id="langgap_progressive-narrow-ahmut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="ah k-mut"/></marker></defs>
+<text x="0.0" y="12.0" class="cap">SUCCESS RATE (%) · π0.5 LoRA</text>
+<text x="0.0" y="28.0" class="m">extended = new LangGap tasks · official = LIBERO tasks</text>
+<line x1="26.0" y1="244.0" x2="340.0" y2="244.0" class="axis"/>
+<text x="18.0" y="248.0" class="m" text-anchor="end">0</text>
+<line x1="26.0" y1="196.5" x2="340.0" y2="196.5" class="grid"/>
+<text x="18.0" y="200.5" class="m" text-anchor="end">25</text>
+<line x1="26.0" y1="149.0" x2="340.0" y2="149.0" class="grid"/>
+<text x="18.0" y="153.0" class="m" text-anchor="end">50</text>
+<line x1="26.0" y1="101.5" x2="177.0" y2="101.5" class="grid"/>
+<text x="18.0" y="105.5" class="m" text-anchor="end">75</text>
+<line x1="26.0" y1="54.0" x2="340.0" y2="54.0" class="grid"/>
+<text x="18.0" y="58.0" class="m" text-anchor="end">100</text>
+<path d="M84.3,79.7 L176.4,183.3" class="ln k-acc" style="stroke-width:2" marker-end="url(#langgap_progressive-narrow-ahacc)"/>
+<path d="M191.4,194.1 L278.4,228.5" class="ln k-acc" style="stroke-width:2" marker-end="url(#langgap_progressive-narrow-ahacc)"/>
+<circle cx="78.3" cy="73.0" r="5" class="f-acc"/>
+<text x="92.3" y="78.0" class="t" style="font-size:16px">90.0</text>
+<circle cx="183.0" cy="190.8" r="5" class="f-acc"/>
+<text x="195.0" y="182.8" class="t" style="font-size:16px">28.0</text>
+<circle cx="287.7" cy="232.2" r="5" class="f-acc"/>
+<text x="299.7" y="224.2" class="t" style="font-size:16px">6.2</text>
+<text x="187.0" y="78.0" class="t acc" style="font-size:13.5px">More different tasks</text>
+<text x="187.0" y="97.0" class="t acc" style="font-size:13.5px">trained together,</text>
+<text x="187.0" y="116.0" class="t acc" style="font-size:13.5px">lower success on</text>
+<text x="187.0" y="135.0" class="t acc" style="font-size:13.5px">those same tasks</text>
+<text x="0.0" y="266.0" class="cap">TRAINED ON</text>
+<text x="78.3" y="284.0" class="t" text-anchor="middle">1 task</text>
+<text x="78.3" y="299.0" class="m" text-anchor="middle">1 extended</text>
+<text x="183.0" y="284.0" class="t" text-anchor="middle">6 tasks</text>
+<text x="183.0" y="299.0" class="m" text-anchor="middle">5 extended</text>
+<text x="183.0" y="314.0" class="m" text-anchor="middle">+ 1 official</text>
+<text x="287.7" y="284.0" class="t" text-anchor="middle">16 tasks</text>
+<text x="287.7" y="299.0" class="m" text-anchor="middle">16 extended</text>
+<line x1="0.0" y1="326.0" x2="340.0" y2="326.0" class="grid"/>
+<text x="0.0" y="344.0" class="cap">TESTED ON</text>
+<text x="78.3" y="362.0" class="s" text-anchor="middle">the same</text>
+<text x="78.3" y="377.0" class="s" text-anchor="middle">1 task</text>
+<text x="183.0" y="362.0" class="s" text-anchor="middle">the same 5</text>
+<text x="183.0" y="377.0" class="s" text-anchor="middle">extended tasks</text>
+<text x="287.7" y="362.0" class="s" text-anchor="middle">the same 16</text>
+<text x="287.7" y="377.0" class="s" text-anchor="middle">extended tasks</text>
+<line x1="0.0" y1="387.0" x2="340.0" y2="387.0" class="grid"/>
+<text x="170.0" y="406.0" class="serif" text-anchor="middle">Each point has its own test set:</text>
+<text x="170.0" y="423.0" class="serif" text-anchor="middle">the extended tasks that model was trained on.</text>
+</svg>

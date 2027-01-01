@@ -2,7 +2,7 @@
 lang: de
 project: 1_vla_benchmark
 title: "LangGap: Benchmark zum Sprachverständnis von VLA-Modellen"
-source_hash: 4e173d00cf12
+source_hash: cea3a6d9ab2d
 ---
 
 <p class="project-links">
@@ -111,7 +111,9 @@ Wir entwerfen eine vierdimensionale Diagnose durch semantische Perturbation — 
 
 {% include svg_figure.liquid name="langgap_benchmark" caption="Vollständiger Benchmark: aktuelle VLA-Modelle auf allen vier LIBERO-Suiten, ursprüngliche gegenüber erweiterten Aufgaben. Jedes Modell zeigt eine große Sprachlücke; unser auf 45 Aufgaben feinabgestimmtes π0.5 verbessert die Summe der erweiterten Aufgaben (22,8) und Change Target (0 → 6,2) und behält dabei 89,5 auf den ursprünglichen Aufgaben. Die 43 zurückgehaltenen Aufgaben wurden nie trainiert." %}
 
-{% include svg_figure.liquid name="langgap_progressive" caption="Progressive Validierung mit denselben erweiterten Daten, während die Zahl der Trainingsaufgaben von 1 auf 56 wächst. Das Auswendiglernen einer Einzelaufgabe erreicht 90%, doch die Gewinne brechen ein, sobald semantisch verschiedene Aufgaben gemeinsam gelernt werden; die Beimischung der 40 offiziellen Aufgaben (56 Aufgaben) stellt 27,5% wieder her, während die Sprachlücke bestehen bleibt." %}
+{% include svg_figure.liquid name="langgap_progressive" caption="Je mehr semantisch verschiedene Aufgaben gleichzeitig trainiert werden (1 → 6 → 16), desto niedriger ist der Erfolg auf genau diesen Aufgaben: 90,0% → 28,0% → 6,2%. Jedes Modell wird auf den erweiterten Aufgaben getestet, auf denen es trainiert wurde; der Testsatz ist daher an jedem Punkt ein anderer (1, 5 und 16 Aufgaben; die sechste Trainingsaufgabe ist eine offizielle). Vor diesem Training lag die Einzelaufgabe bei 3,75%; die Ausgangswerte der beiden anderen zeigt die nächste Abbildung." %}
+
+{% include svg_figure.liquid name="langgap_controls" caption="Die Mehraufgaben-Läufe neben ihren Kontrollen, ein Testsatz pro Feld; Zahlen sind zwischen den Feldern nicht vergleichbar. Grau: π0.5, nur auf den 40 offiziellen LIBERO-Aufgaben feinabgestimmt, der Ausgangspunkt. Testsatz 1 (Test set 1): Die 5 erweiterten Aufgaben steigen von 0,0% auf 28,0%, doch die Beimischung aller 40 offiziellen Aufgaben verwässert dies auf 4,0%. Testsatz 2 (Test set 2): Mit Training nur auf den 16 erweiterten Aufgaben fällt der Erfolg auf 6,2%, unter den Ausgangswert von 26,2%; mit den 40 offiziellen Aufgaben werden 27,5% erreicht, etwa eine von 80 Episoden über dem Ausgangswert. Dieser Wert stammt hauptsächlich von erweiterten Aufgaben, die offiziellen ähneln, und die Sprachlücke bleibt bestehen." %}
 
 **6. Langfristiger Wert**
 

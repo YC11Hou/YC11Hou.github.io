@@ -2,7 +2,7 @@
 lang: pl
 project: 1_vla_benchmark
 title: "LangGap: benchmark rozumienia języka przez modele VLA"
-source_hash: 4e173d00cf12
+source_hash: cea3a6d9ab2d
 ---
 
 <p class="project-links">
@@ -111,7 +111,9 @@ Projektujemy czterowymiarową diagnostykę perturbacji semantycznych — Change 
 
 {% include svg_figure.liquid name="langgap_benchmark" caption="Pełny benchmark: najnowsze modele VLA na wszystkich czterech zestawach LIBERO, zadania oryginalne i rozszerzone. Każdy model wykazuje dużą lukę językową; nasz π0.5 dostrojony na 45 zadaniach poprawia sumę dla zadań rozszerzonych (22.8) i Change Target (0 → 6.2), zachowując 89.5 na zadaniach oryginalnych. 43 zadania wstrzymane nigdy nie były używane w treningu." %}
 
-{% include svg_figure.liquid name="langgap_progressive" caption="Walidacja progresywna na tych samych danych rozszerzonych, gdy liczba zadań treningowych rośnie od 1 do 56. Zapamiętanie pojedynczego zadania daje 90%, lecz zyski załamują się, gdy równolegle uczone są zadania semantycznie różne; dodanie 40 oficjalnych zadań (56 zadań) przywraca 27.5%, a luka językowa pozostaje." %}
+{% include svg_figure.liquid name="langgap_progressive" caption="Im więcej semantycznie różnych zadań trenuje się jednocześnie (1 → 6 → 16), tym niższa skuteczność w tych samych zadaniach: 90.0% → 28.0% → 6.2%. Każdy model jest testowany na zadaniach rozszerzonych, na których był trenowany, więc zbiór testowy jest inny w każdym punkcie (1, 5 i 16 zadań; szóste zadanie treningowe jest oficjalne). Przed tym treningiem pojedyncze zadanie osiągało 3.75%; punkty wyjścia dwóch pozostałych pokazuje następny rysunek." %}
+
+{% include svg_figure.liquid name="langgap_controls" caption="Eksperymenty wielozadaniowe obok prób kontrolnych, jeden zbiór testowy na panel; liczb nie można porównywać między panelami. Szary: π0.5 dostrojony wyłącznie na 40 oficjalnych zadaniach LIBERO, punkt wyjścia. Zbiór 1 (Test set 1): skuteczność w 5 zadaniach rozszerzonych rośnie z 0.0% do 28.0%, ale dodanie wszystkich 40 oficjalnych zadań rozcieńcza ten wynik do 4.0%. Zbiór 2 (Test set 2): przy treningu tylko na 16 zadaniach rozszerzonych skuteczność spada do 6.2%, poniżej wyjściowych 26.2%; z 40 oficjalnymi zadaniami osiąga 27.5%, czyli około jednego epizodu na 80 powyżej punktu wyjścia. Wynik ten pochodzi głównie z zadań rozszerzonych podobnych do oficjalnych, a luka językowa pozostaje." %}
 
 **6. Długofalowa wartość**
 

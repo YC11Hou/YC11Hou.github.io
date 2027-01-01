@@ -2,7 +2,7 @@
 lang: zh
 project: 1_vla_benchmark
 title: "LangGap:VLA 语言理解基准"
-source_hash: 4e173d00cf12
+source_hash: cea3a6d9ab2d
 ---
 
 <p class="project-links">
@@ -111,7 +111,9 @@ LangGap 基准共 **99 个任务**:40 个原始 LIBERO 任务 + 59 个扩展的�
 
 {% include svg_figure.liquid name="langgap_benchmark" caption="完整基准:近期 VLA 模型在 LIBERO 全部四个套件上的表现,原始任务与扩展任务对比。所有模型都存在显著的语言鸿沟;我们在 45 个任务上微调的 π0.5 提升了扩展任务总分(22.8)和 Change Target(0 → 6.2),同时在原始任务上保持 89.5。43 个留出任务从未参与训练。" %}
 
-{% include svg_figure.liquid name="langgap_progressive" caption="使用相同的扩展数据,随训练任务数从 1 增加到 56 的渐进式验证。单任务的死记硬背可达到 90%,但随着语义不同的任务一同学习,收益迅速崩塌;混入 40 个官方任务(共 56 个任务)后成功率恢复到 27.5%,但语言鸿沟依然存在。" %}
+{% include svg_figure.liquid name="langgap_progressive" caption="同时训练的语义不同的任务越多(1 → 6 → 16),在这些任务上的成功率越低:90.0% → 28.0% → 6.2%。每个模型都在它训练过的扩展任务上评测,因此三个点的评测集不同(1、5、16 个任务;第 6 个训练任务是官方任务)。训练前,单任务的成功率为 3.75%;另外两组的起点见下一张图。" %}
+
+{% include svg_figure.liquid name="langgap_controls" caption="多任务实验与对照,每个面板只用一个评测集,数值不能跨面板比较。灰色:只在 40 个官方 LIBERO 任务上微调的 π0.5,即起点。评测集 1(Test set 1):5 个扩展任务从 0.0% 升到 28.0%,但混入全部 40 个官方任务后被稀释到 4.0%。评测集 2(Test set 2):只用 16 个扩展任务训练会降到 6.2%,低于起点的 26.2%;加入 40 个官方任务后为 27.5%,只比起点多约 1 个回合(共 80 个回合)。这一得分主要来自与官方任务相似的扩展任务,语言鸿沟依然存在。" %}
 
 **6. 长期价值**
 

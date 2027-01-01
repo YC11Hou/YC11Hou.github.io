@@ -2,7 +2,7 @@
 lang: nl
 project: 1_vla_benchmark
 title: "LangGap: een benchmark voor taalbegrip van VLA-modellen"
-source_hash: 4e173d00cf12
+source_hash: cea3a6d9ab2d
 ---
 
 <p class="project-links">
@@ -111,7 +111,9 @@ We ontwerpen een vierdimensionale diagnostiek met semantische verstoringen — C
 
 {% include svg_figure.liquid name="langgap_benchmark" caption="Volledige benchmark: recente VLA-modellen op alle vier de LIBERO-suites, oorspronkelijke versus uitgebreide taken. Elk model vertoont een grote taalkloof; ons op 45 taken gefinetunede π0.5 verbetert het totaal op de uitgebreide taken (22,8) en Change Target (0 → 6,2) en behoudt 89,5 op de oorspronkelijke taken. Op de 43 achtergehouden taken is nooit getraind." %}
 
-{% include svg_figure.liquid name="langgap_progressive" caption="Progressieve validatie met dezelfde uitgebreide data naarmate het aantal trainingstaken groeit van 1 tot 56. Memorisatie van een enkele taak bereikt 90%, maar de winst stort in zodra semantisch verschillende taken samen worden geleerd; het bijmengen van de 40 officiële taken (56 taken) herstelt 27,5%, terwijl de taalkloof blijft bestaan." %}
+{% include svg_figure.liquid name="langgap_progressive" caption="Hoe meer semantisch verschillende taken tegelijk worden getraind (1 → 6 → 16), hoe lager het succes op diezelfde taken: 90,0% → 28,0% → 6,2%. Elk model wordt getest op de uitgebreide taken waarop het is getraind, dus de testset verschilt per punt (1, 5 en 16 taken; de zesde trainingstaak is een officiële). Vóór deze training haalde de enkele taak 3,75%; de beginwaarden van de andere twee staan in de volgende figuur." %}
+
+{% include svg_figure.liquid name="langgap_controls" caption="De multitaak-runs naast hun controles, één testset per paneel; cijfers zijn niet vergelijkbaar tussen de panelen. Grijs: π0.5, alleen gefinetuned op de 40 officiële LIBERO-taken, het beginpunt. Testset 1 (Test set 1): de 5 uitgebreide taken stijgen van 0,0% naar 28,0%, maar het bijmengen van alle 40 officiële taken verdunt dit tot 4,0%. Testset 2 (Test set 2): bij training op alleen de 16 uitgebreide taken daalt het succes naar 6,2%, onder de beginwaarde van 26,2%; met de 40 officiële taken wordt 27,5% bereikt, ongeveer één episode op 80 boven de beginwaarde. Die score komt vooral van uitgebreide taken die op officiële lijken, en de taalkloof blijft bestaan." %}
 
 **6. Waarde op lange termijn**
 

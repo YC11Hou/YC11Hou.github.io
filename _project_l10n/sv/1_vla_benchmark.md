@@ -2,7 +2,7 @@
 lang: sv
 project: 1_vla_benchmark
 title: "LangGap: Ett benchmark för språkförståelse hos VLA-modeller"
-source_hash: 4e173d00cf12
+source_hash: cea3a6d9ab2d
 ---
 
 <p class="project-links">
@@ -111,7 +111,9 @@ Vi utformar en fyrdimensionell diagnostik med semantiska perturbationer — Chan
 
 {% include svg_figure.liquid name="langgap_benchmark" caption="Fullständigt benchmark: aktuella VLA-modeller på alla fyra LIBERO-sviter, ursprungliga jämfört med utökade uppgifter. Varje modell uppvisar ett stort språkgap; vår π0.5 finjusterad på 45 uppgifter förbättrar det utökade totalresultatet (22,8) och Change Target (0 → 6,2) samtidigt som den behåller 89,5 på de ursprungliga uppgifterna. De 43 undanhållna uppgifterna har aldrig tränats på." %}
 
-{% include svg_figure.liquid name="langgap_progressive" caption="Progressiv validering med samma utökade data när antalet träningsuppgifter växer från 1 till 56. Memorering av en enskild uppgift når 90%, men vinsterna kollapsar när semantiskt olika uppgifter lärs in tillsammans; att blanda in de 40 officiella uppgifterna (56 uppgifter) återställer 27,5% medan språkgapet kvarstår." %}
+{% include svg_figure.liquid name="langgap_progressive" caption="Ju fler semantiskt olika uppgifter som tränas samtidigt (1 → 6 → 16), desto lägre blir framgången på just de uppgifterna: 90,0% → 28,0% → 6,2%. Varje modell testas på de utökade uppgifter den tränades på, så testmängden är olika i varje punkt (1, 5 och 16 uppgifter; den sjätte träningsuppgiften är officiell). Före denna träning låg den enskilda uppgiften på 3,75%; startvärdena för de andra två finns i nästa figur." %}
+
+{% include svg_figure.liquid name="langgap_controls" caption="Fleruppgiftskörningarna bredvid sina kontroller, en testmängd per panel; siffrorna kan inte jämföras mellan panelerna. Grått: π0.5 finjusterad enbart på de 40 officiella LIBERO-uppgifterna, startpunkten. Testmängd 1 (Test set 1): de 5 utökade uppgifterna stiger från 0,0% till 28,0%, men när alla 40 officiella uppgifter blandas in späds detta ut till 4,0%. Testmängd 2 (Test set 2): vid träning på enbart de 16 utökade uppgifterna sjunker framgången till 6,2%, under startvärdet 26,2%; med de 40 officiella uppgifterna nås 27,5%, ungefär en episod av 80 över starten. Det resultatet kommer främst från utökade uppgifter som liknar officiella, och språkgapet kvarstår." %}
 
 **6. Långsiktigt värde**
 

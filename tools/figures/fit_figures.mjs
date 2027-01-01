@@ -57,7 +57,7 @@ for (const d of pages) {
     // Isolate one figure on a blank transparent page with a generous viewBox, then scan the alpha channel per row.
     const svg = html.replace(
       /viewBox="[^"]+"/,
-      `viewBox="0 ${y0 - pad} ${w} ${h + 2 * pad}" style="width:${w}px;min-width:0;height:${h + 2 * pad}px"`
+      `viewBox="0 ${y0 - pad} ${w} ${h + 2 * pad}" style="display:block;width:${w}px;min-width:0;height:${h + 2 * pad}px"`
     );
     await page.setContent(
       `<!doctype html><html style="background:transparent"><head>${css.map((c) => `<link rel="stylesheet" href="${c}">`).join("")}</head>` +

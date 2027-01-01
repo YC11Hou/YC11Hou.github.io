@@ -316,3 +316,18 @@ $fig-words: (
     stroke-width: 1;
   }
 }
+
+// Two drawings of one figure (draw_* in make_figures.py): `narrow` replaces `wide` on phones, so nothing scrolls sideways.
+.fig-svg.narrow {
+  display: none;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .fig-svg.wide {
+    display: none;
+  }
+  .fig-svg.narrow {
+    display: block;
+  }
+}

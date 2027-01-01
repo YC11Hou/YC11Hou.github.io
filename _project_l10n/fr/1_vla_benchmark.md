@@ -2,7 +2,7 @@
 lang: fr
 project: 1_vla_benchmark
 title: "LangGap : un benchmark de compréhension du langage pour les VLA"
-source_hash: 4e173d00cf12
+source_hash: cea3a6d9ab2d
 ---
 
 <p class="project-links">
@@ -111,7 +111,9 @@ Nous concevons un diagnostic par perturbation sémantique à quatre dimensions �
 
 {% include svg_figure.liquid name="langgap_benchmark" caption="Benchmark complet : modèles VLA récents sur les quatre suites LIBERO, tâches d'origine contre tâches étendues. Tous les modèles présentent un écart de langage important ; notre π0.5 fine-tuné sur 45 tâches améliore le total étendu (22,8) et Change Target (0 → 6,2) tout en conservant 89,5 sur les tâches d'origine. Les 43 tâches exclues n'ont jamais servi à l'entraînement." %}
 
-{% include svg_figure.liquid name="langgap_progressive" caption="Validation progressive avec les mêmes données étendues, le nombre de tâches d'entraînement passant de 1 à 56. La mémorisation d'une tâche unique atteint 90 %, mais les gains s'effondrent lorsque des tâches sémantiquement différentes sont apprises ensemble ; l'ajout des 40 tâches officielles (56 tâches) rétablit 27,5 %, alors que l'écart de langage demeure." %}
+{% include svg_figure.liquid name="langgap_progressive" caption="Plus on entraîne simultanément de tâches sémantiquement différentes (1 → 6 → 16), plus le taux de réussite sur ces mêmes tâches baisse : 90,0 % → 28,0 % → 6,2 %. Chaque modèle est évalué sur les tâches étendues de son propre entraînement ; l'ensemble de test diffère donc à chaque point (1, 5 et 16 tâches ; la sixième tâche d'entraînement est officielle). Avant cet entraînement, la tâche unique atteignait 3,75 % ; les points de départ des deux autres figurent dans la figure suivante." %}
+
+{% include svg_figure.liquid name="langgap_controls" caption="Les entraînements multitâches et leurs contrôles, un ensemble de test par panneau ; les chiffres ne se comparent pas d'un panneau à l'autre. Gris : π0.5 fine-tuné uniquement sur les 40 tâches officielles de LIBERO, le point de départ. Ensemble 1 (Test set 1) : les 5 tâches étendues passent de 0,0 % à 28,0 %, mais l'ajout des 40 tâches officielles dilue ce gain à 4,0 %. Ensemble 2 (Test set 2) : avec un entraînement sur les 16 tâches étendues seules, le taux de réussite tombe à 6,2 %, sous le départ de 26,2 % ; avec les 40 tâches officielles, il atteint 27,5 %, soit environ un épisode sur 80 de plus qu'au départ. Ce score provient surtout de tâches étendues proches des tâches officielles, et l'écart de langage demeure." %}
 
 **6. Valeur à long terme**
 

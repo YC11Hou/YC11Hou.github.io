@@ -124,7 +124,9 @@ We design a four-dimensional semantic perturbation diagnostic — Change Object,
 
 {% include svg_figure.liquid name="langgap_benchmark" caption="Full benchmark: recent VLA models on all four LIBERO suites, original versus extended tasks. Every model shows a large language gap; our 45-task fine-tuned π0.5 improves the extended total (22.8) and Change Target (0 → 6.2) while keeping 89.5 on the original tasks. The 43 held-out tasks were never trained on." %}
 
-{% include svg_figure.liquid name="langgap_progressive" caption="Progressive validation with the same extended data as the number of training tasks grows from 1 to 56. Single-task memorization reaches 90%, but gains collapse as semantically different tasks are learned together; mixing in the 40 official tasks (56 tasks) restores 27.5% while the language gap remains." %}
+{% include svg_figure.liquid name="langgap_progressive" caption="Training on a larger number of semantically different tasks at once (1 → 6 → 16) lowers success on those same tasks: 90.0% → 28.0% → 6.2%. Each model is tested on the extended tasks it was trained on, so the test set differs at every point (1, 5 and 16 tasks; the sixth training task is an official one). Before this training the single task scored 3.75%; the starting points of the other two are in the next figure." %}
+
+{% include svg_figure.liquid name="langgap_controls" caption="The multi-task runs beside their controls, one test set per panel; numbers cannot be compared across panels. Grey: π0.5 fine-tuned only on the 40 official LIBERO tasks, the starting point. Test set 1: the 5 extended tasks rise from 0.0% to 28.0%, but mixing in all 40 official tasks dilutes this to 4.0%. Test set 2: training on the 16 extended tasks alone lowers success to 6.2%, below the 26.2% start; with the 40 official tasks it reaches 27.5%, about one episode in 80 above the start. That score comes mainly from extended tasks that resemble official ones, and the language gap remains." %}
 
 **6. Long-Term Value**
 

@@ -1,1 +1,1 @@
-<figure class="fig"><div class="fig-scroll">{% include figures/{{ include.name }}.svg %}</div>{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>
+<figure class="fig"><div class="fig-scroll">{% include figures/{{ include.name }}.svg %}{% assign phone_drawn = "langgap_progressive,langgap_controls" | split: "," %}{% if phone_drawn contains include.name %}{% include figures/{{ include.name }}-narrow.svg %}{% endif %}</div>{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>

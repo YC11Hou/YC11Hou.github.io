@@ -22,8 +22,9 @@ LH = {"t": 16, "s": 15, "m": 14, "cap": 14, "serif": 17}
 
 
 class Fig:
-    def __init__(self, name, h, label):
+    def __init__(self, name, h, label, w=W, cls=""):
         self.name, self.h, self.label, self.els = name, h, label, []
+        self.w, self.cls = w, "fig-svg" + (f" {cls}" if cls else "")
 
     def add(self, el):
         self.els.append(el)
@@ -64,8 +65,8 @@ class Fig:
             for k in ["", "acc", "blue", "mut"])
         body = "\n".join(self.els)
         top, bot = FIT.get(self.name, (0, self.h))
-        vb = f"0 {top - FIT_PAD:g} {W} {bot - top + 2 * FIT_PAD:g}"
-        return (f'<svg class="fig-svg" viewBox="{vb}" role="img" aria-label="{escape(self.label)}" '
+        vb = f"0 {top - FIT_PAD:g} {self.w} {bot - top + 2 * FIT_PAD:g}"
+        return (f'<svg class="{self.cls}" viewBox="{vb}" role="img" aria-label="{escape(self.label)}" '
                 f'xmlns="http://www.w3.org/2000/svg">\n<defs>{defs}</defs>\n{body}\n</svg>\n')
 
     def save(self):
@@ -631,31 +632,137 @@ def langgap_diagnosis():
     f.save()
 
 
+# Success rates of the progressive experiments: paper tab:progressive (test set and training mix beside each number).
 def langgap_progressive():
-    f = Fig("langgap_progressive", 300, "Progressive validation: fine-tuning gains shrink as the number of tasks grows")
-    rows = [("Single task", "1 extended · eval 1 task", 3.75, 90.0), ("6 tasks", "1 + 5 extended · eval 5 ext.", 0.0, 28.0),
-            ("45 tasks", "40 orig. + 5 ext. · eval 5 ext.", 0.0, 4.0), ("16 tasks", "16 extended · eval 16 ext.", 26.2, 6.2),
-            ("56 tasks", "40 orig. + 16 ext. · eval 16 ext.", 26.2, 27.5)]
-    bx, bw = 250, 440
-    X = lambda v: bx + v / 100 * bw
-    cap(f, 0, 12, "success rate (%) on extended tasks · π0.5 LoRA")
-    f.rect(420, 3, 12, 10, "f-rule", 2)
-    f.text(438, 12, "baseline π0.5", "m")
-    f.rect(548, 3, 12, 10, "f-acc", 2)
-    f.text(566, 12, "fine-tuned on LangGap data", "m")
-    y = 32
-    for name, meta, b, o in rows:
-        f.text(0, y + 14, name, "t")
-        f.text(0, y + 29, meta, "m")
-        for dy, v, cls in [(2, b, "f-rule"), (19, o, "f-acc")]:
-            f.rect(bx, y + dy, max(X(v) - bx, 1.5), 14, cls, 2)
-            f.text(X(v) + 6, y + dy + 11, num(v), "m" + (" acc b" if cls == "f-acc" else ""))
-        y += 48
-    f.line(bx, y, bx + bw, y, "axis")
+    draw_progressive("langgap_progressive", False).save()
+    draw_progressive("langgap_progressive-narrow", True).save()    # phone drawing, shown below 640 px
+
+
+def draw_progressive(name, narrow):
+    w = 340 if narrow else W
+    f = Fig(name, 430, "Success rate falls from 90.0 to 28.0 to 6.2 as 1, 6 and 16 tasks are trained together; "
+            "each model is tested on the extended tasks it was trained on", w, "narrow" if narrow else "wide")
+    points = [(90.0, "1 task", ["1 extended"], ["the same", "1 task"]),
+              (28.0, "6 tasks", ["5 extended", "+ 1 official"], ["the same 5", "extended tasks"]),
+              (6.2, "16 tasks", ["16 extended"], ["the same 16", "extended tasks"])]
+    x0, x1 = (26, w) if narrow else (104, w - 4)
+    y1, y0 = (54, 244) if narrow else (36, 246)
+    X = lambda i: x0 + (i + 0.5) / 3 * (x1 - x0)
+    Y = lambda v: y0 - v / 100 * (y0 - y1)
+    cap(f, 0, 12, "success rate (%) · π0.5 LoRA")
+    f.text(0 if narrow else w, 28 if narrow else 12, "extended = new LangGap tasks · official = LIBERO tasks", "m", "start" if narrow else "end")
     for t in [0, 25, 50, 75, 100]:
-        f.line(X(t), y, X(t), y + 4, "axis")
-        f.text(X(t), y + 17, str(t), "m", "middle")
-    f.save()
+        # on phones the conclusion crosses this gridline, so the line stops before the text
+        f.line(x0, Y(t), X(1) - 6 if narrow and t == 75 else x1, Y(t), "axis" if t == 0 else "grid")
+        f.text(x0 - 8, Y(t) + 4, str(t), "m", "end")
+    for i in (0, 1):
+        ax, ay, bx, by = X(i), Y(points[i][0]), X(i + 1), Y(points[i + 1][0])
+        d = math.hypot(bx - ax, by - ay)
+        ux, uy = (bx - ax) / d, (by - ay) / d
+        f.add(f'<path d="M{ax + 9 * ux:.1f},{ay + 9 * uy:.1f} L{bx - 10 * ux:.1f},{by - 10 * uy:.1f}" class="ln k-acc" '
+              f'style="stroke-width:2" marker-end="url(#{name}-ahacc)"/>')
+    for i, (v, *_) in enumerate(points):
+        f.add(f'<circle cx="{X(i):.1f}" cy="{Y(v):.1f}" r="5" class="f-acc"/>')
+        f.text(X(i) + (12 if i else 14), Y(v) - (8 if i else -5), num(v), "t", extra=' style="font-size:16px"')
+    lines = (["More different tasks", "trained together,", "lower success on", "those same tasks"] if narrow
+             else ["More different tasks trained together,", "lower success on those same tasks"])
+    for j, s in enumerate(lines):
+        y = Y(100) + 24 + j * 19 if narrow else Y(75) + 22 + j * 20
+        f.text(X(1) + (4 if narrow else 6), y, s, "t acc", extra=f' style="font-size:{13.5 if narrow else 15}px"')
+
+    def row(y, label, cells):
+        cap(f, 0, y, label)
+        for i, ls in enumerate(cells):
+            for j, (s, c) in enumerate(ls):
+                f.text(X(i), y + (18 if narrow else 0) + j * 15, s, c, "middle")
+        return y + (18 if narrow else 0) + max(map(len, cells)) * 15
+
+    if narrow:
+        train = [[(n, "t")] + [(s, "m") for s in mix] for _, n, mix, _ in points]
+        test = [[(s, "s") for s in ls] for *_, ls in points]
+    else:
+        train = [[(n, "t"), (" ".join(mix), "m")] for _, n, mix, _ in points]
+        test = [[(" ".join(ls), "s")] for *_, ls in points]
+    y = row(y0 + 22, "trained on", train)
+    f.line(0, y - 3, w, y - 3, "grid")
+    y = row(y + 15, "tested on", test)
+    f.line(0, y - 5, w, y - 5, "grid")
+    for s in (["Each point has its own test set:", "the extended tasks that model was trained on."] if narrow
+              else ["Each point has its own test set: the extended tasks that model was trained on."]):
+        f.text(w / 2, y + 14, s, "serif", "middle")
+        y += 17
+    return f
+
+
+GREY = ' fill-opacity="0.55"'
+
+
+def langgap_controls():
+    draw_controls("langgap_controls", False).save()
+    draw_controls("langgap_controls-narrow", True).save()    # phone drawing, shown below 640 px
+
+
+def draw_controls(name, narrow):
+    w = 340 if narrow else W
+    f = Fig(name, 700 if narrow else 372, "Two test sets kept apart. On 5 extended tasks: official data only 0.0, 5 extended plus 1 official 28.0, "
+            "5 extended plus 40 official 4.0. On 16 extended tasks: official data only 26.2, 16 extended only 6.2, "
+            "16 extended plus 40 official 27.5", w, "narrow" if narrow else "wide")
+    cap(f, 0, 12, "success rate (%) · π0.5 LoRA")
+    for i, (cls, s) in enumerate([("f-mut", f"trained on {'' if narrow else 'the '}40 official LIBERO tasks only (start{'' if narrow else 'ing point'})"),
+                              ("f-acc", "trained with LangGap extended tasks")]):
+        lx, ly = (0, 31 + 17 * i) if narrow else (i * 424, 31)
+        f.rect(lx, ly - 9, 12, 10, cls, 2, GREY if cls == "f-mut" else "")
+        f.text(lx + 18, ly, s, "m")
+    gap = 28
+    pw, top = (w, 62) if narrow else ((w - gap) / 2, 46)
+    panels = [
+        ("test set 1", "Tested on the same 5 extended tasks", "5 tasks × 10 episodes = 50",
+         [("40 official tasks only", 0.0), ("5 extended + 1 official", 28.0), ("5 extended + 40 official", 4.0)],
+         (1, 2, ["−24.0 pts"], "acc"), (0, "none resembles an official task"),
+         ["On these 5 tasks, official data dilutes the", "learning: 28.0 → 4.0 once all 40 official", "tasks are mixed in."]),
+        ("test set 2", "Tested on the same 16 extended tasks", "16 tasks × 5 episodes = 80",
+         [("40 official tasks only", 26.2), ("16 extended, no official", 6.2), ("16 extended + 40 official", 27.5)],
+         (0, 2, ["+1.3 pts", "≈ 1 of 80", "episodes"], "mut"), (1, "below the 26.2 start"),
+         ["Adding the 16 new tasks to the official 40", "gains almost nothing: the score comes mainly", "from extended tasks that resemble official ones."]),
+    ]
+    ph = 274
+    for i, (k, title, eps, rows, (ra, rb, diff, kind), side, concl) in enumerate(panels):
+        px, py = (0, top + i * (ph + gap)) if narrow else (i * (pw + gap), top)
+        f.rect(px, py, pw, ph, "box", 6)
+        x, xe = px + 14, px + pw - 14
+        cap(f, x, py + 20, k)
+        f.text(xe, py + 20, eps, "m", "end")
+        f.text(x, py + 40, title, "t", extra=' style="font-size:14px"')
+        f.line(x, py + 50, xe, py + 50, "grid")
+        X = lambda v: x + v * 6.4
+        mid = []
+        for r, (train, v) in enumerate(rows):
+            y = py + 68 + r * 42
+            f.text(x, y, "trained on ", "m")
+            f.text(x + 70, y, train, "s b")
+            f.rect(x, y + 7, max(X(v) - x, 2), 14, "f-acc" if r else "f-mut", 2, "" if r else GREY)
+            f.text(X(v) + 7, y + 19, num(v), "t")
+            mid.append(y + 14)
+        if side:
+            f.text(X(rows[side[0]][1]) + 34, mid[side[0]] + 4, side[1], "m")
+        xa, xb, xr = X(rows[ra][1]) + 38, X(rows[rb][1]) + 38, x + 228
+        f.path(f"M{xa:.1f},{mid[ra]:.1f} L{xr:.1f},{mid[ra]:.1f} L{xr:.1f},{mid[rb]:.1f} L{xb:.1f},{mid[rb]:.1f}", kind, dash=True)
+        yd = (mid[ra] + mid[rb]) / 2 + 4 - (len(diff) - 1) * 7
+        for j, s in enumerate(diff):
+            f.text(xr + 8, yd + j * 14, s, ("t acc" if kind == "acc" else "t") if j == 0 else "m")
+        y = mid[-1] + 14
+        f.line(x, y, X(30), y, "axis")
+        for t in [0, 10, 20, 30]:
+            f.line(X(t), y, X(t), y + 4, "axis")
+            f.text(X(t), y + 16, str(t), "m", "middle")
+        for j, s in enumerate(concl):
+            f.text(x, y + 42 + j * 17, s, "t acc")
+    y = top + (2 * ph + gap if narrow else ph) + 22
+    for s in (["Different test sets: compare within a panel,", "not across (28.0 and 27.5 are not comparable)."] if narrow
+              else ["Different test sets: compare bars within a panel, not across panels (28.0 and 27.5 are not comparable)."]):
+        f.text(w / 2, y, s, "serif", "middle")
+        y += 17
+    return f
 
 
 def heatmap(f, groups, cols, rows, x0, top, cw, rh, lo, hi, sep_before=None, label_w=None):
@@ -1006,7 +1113,7 @@ def vehicle_sites():
 if __name__ == "__main__":
     for fn in [honor_pipeline, honor_chunk, honor_fsm, honor_datapipe, honor_arch, honor_gates, honor_curve,
                honor_recap, honor_value_net, honor_rapid, honor_dsbc_net, honor_rapid_chart, honor_rove_return, honor_rove_rho, honor_rove_robot, honor_rove_sft,
-               langgap_diagnosis, langgap_progressive, langgap_benchmark,
+               langgap_diagnosis, langgap_progressive, langgap_controls, langgap_benchmark,
                aion_thor, aion_isaac, vln_pipeline, vehicle_loop, vehicle_arch, vehicle_modes, vehicle_localize,
                vehicle_area, vehicle_sites]:
         fn()

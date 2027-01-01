@@ -2,7 +2,7 @@
 lang: pt
 project: 1_vla_benchmark
 title: "LangGap: um benchmark de compreensão de linguagem para VLA"
-source_hash: 4e173d00cf12
+source_hash: cea3a6d9ab2d
 ---
 
 <p class="project-links">
@@ -111,7 +111,9 @@ Projetamos um diagnóstico de perturbação semântica em quatro dimensões — 
 
 {% include svg_figure.liquid name="langgap_benchmark" caption="Benchmark completo: modelos VLA recentes nas quatro suítes do LIBERO, tarefas originais versus estendidas. Todos os modelos apresentam uma grande lacuna de linguagem; nosso π0.5 ajustado com 45 tarefas melhora o total estendido (22,8) e o Change Target (0 → 6,2), mantendo 89,5 nas tarefas originais. As 43 tarefas reservadas nunca foram usadas no treinamento." %}
 
-{% include svg_figure.liquid name="langgap_progressive" caption="Validação progressiva com os mesmos dados estendidos, à medida que o número de tarefas de treinamento cresce de 1 para 56. A memorização de uma única tarefa chega a 90%, mas os ganhos desabam quando tarefas semanticamente diferentes são aprendidas em conjunto; incluir as 40 tarefas oficiais (56 tarefas) recupera 27,5%, e a lacuna de linguagem permanece." %}
+{% include svg_figure.liquid name="langgap_progressive" caption="Quanto mais tarefas semanticamente diferentes são treinadas ao mesmo tempo (1 → 6 → 16), menor é o sucesso nessas mesmas tarefas: 90,0% → 28,0% → 6,2%. Cada modelo é avaliado nas tarefas estendidas em que foi treinado, portanto o conjunto de teste muda a cada ponto (1, 5 e 16 tarefas; a sexta tarefa de treinamento é oficial). Antes desse treinamento, a tarefa única obtinha 3,75%; os pontos de partida dos outros dois modelos estão na próxima figura." %}
+
+{% include svg_figure.liquid name="langgap_controls" caption="Os experimentos multitarefa ao lado de seus controles, um conjunto de teste por painel; os números não são comparáveis entre painéis. Cinza: π0.5 ajustado apenas nas 40 tarefas oficiais do LIBERO, o ponto de partida. Conjunto 1 (Test set 1): as 5 tarefas estendidas sobem de 0,0% para 28,0%, mas incluir todas as 40 tarefas oficiais dilui o resultado para 4,0%. Conjunto 2 (Test set 2): ao treinar só nas 16 tarefas estendidas, o sucesso cai para 6,2%, abaixo dos 26,2% iniciais; com as 40 tarefas oficiais chega a 27,5%, cerca de um episódio em 80 acima do início. Esse resultado vem principalmente de tarefas estendidas parecidas com as oficiais, e a lacuna de linguagem permanece." %}
 
 **6. Valor de longo prazo**
 

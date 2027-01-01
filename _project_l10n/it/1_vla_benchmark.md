@@ -2,7 +2,7 @@
 lang: it
 project: 1_vla_benchmark
 title: "LangGap: un benchmark per la comprensione del linguaggio nei VLA"
-source_hash: 4e173d00cf12
+source_hash: cea3a6d9ab2d
 ---
 
 <p class="project-links">
@@ -111,7 +111,9 @@ Abbiamo progettato una diagnostica a quattro dimensioni di perturbazione semanti
 
 {% include svg_figure.liquid name="langgap_benchmark" caption="Benchmark completo: modelli VLA recenti su tutte e quattro le suite LIBERO, task originali contro task estesi. Ogni modello mostra un ampio divario linguistico; il nostro π0.5 sottoposto a fine-tuning su 45 task migliora il totale sui task estesi (22,8) e Change Target (0 → 6,2) mantenendo 89,5 sui task originali. I 43 task esclusi non sono mai stati usati in addestramento." %}
 
-{% include svg_figure.liquid name="langgap_progressive" caption="Validazione progressiva con gli stessi dati estesi, al crescere del numero di task di addestramento da 1 a 56. La memorizzazione di un singolo task raggiunge il 90%, ma i guadagni crollano quando si apprendono insieme task semanticamente diversi; l'aggiunta dei 40 task ufficiali (56 task) riporta il tasso al 27,5%, mentre il divario linguistico resta." %}
+{% include svg_figure.liquid name="langgap_progressive" caption="Più task semanticamente diversi si addestrano insieme (1 → 6 → 16), più basso è il successo su quegli stessi task: 90,0% → 28,0% → 6,2%. Ogni modello è valutato sui task estesi su cui è stato addestrato, quindi l'insieme di test cambia a ogni punto (1, 5 e 16 task; il sesto task di addestramento è ufficiale). Prima di questo addestramento il singolo task otteneva il 3,75%; i punti di partenza degli altri due sono nella figura seguente." %}
+
+{% include svg_figure.liquid name="langgap_controls" caption="Gli esperimenti multi-task accanto ai loro controlli, un insieme di test per pannello; i numeri non sono confrontabili tra i pannelli. Grigio: π0.5 con fine-tuning solo sui 40 task ufficiali di LIBERO, il punto di partenza. Insieme 1 (Test set 1): i 5 task estesi salgono dallo 0,0% al 28,0%, ma l'aggiunta di tutti i 40 task ufficiali diluisce il risultato al 4,0%. Insieme 2 (Test set 2): con l'addestramento sui soli 16 task estesi il successo scende al 6,2%, sotto il 26,2% di partenza; con i 40 task ufficiali raggiunge il 27,5%, circa un episodio su 80 sopra la partenza. Questo punteggio viene soprattutto da task estesi simili a quelli ufficiali, e il divario linguistico resta." %}
 
 **6. Valore a lungo termine**
 

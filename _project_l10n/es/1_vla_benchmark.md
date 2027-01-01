@@ -2,7 +2,7 @@
 lang: es
 project: 1_vla_benchmark
 title: "LangGap: un benchmark de comprensión del lenguaje para VLA"
-source_hash: 4e173d00cf12
+source_hash: cea3a6d9ab2d
 ---
 
 <p class="project-links">
@@ -111,7 +111,9 @@ Diseñamos un diagnóstico de perturbación semántica de cuatro dimensiones (Ch
 
 {% include svg_figure.liquid name="langgap_benchmark" caption="Benchmark completo: modelos VLA recientes en las cuatro suites de LIBERO, tareas originales frente a ampliadas. Todos los modelos muestran una gran brecha del lenguaje; nuestro π0.5 con fine-tuning en 45 tareas mejora el total de las tareas ampliadas (22.8) y Change Target (0 → 6.2), y mantiene 89.5 en las tareas originales. Las 43 tareas reservadas nunca se usaron para entrenar." %}
 
-{% include svg_figure.liquid name="langgap_progressive" caption="Validación progresiva con los mismos datos ampliados a medida que el número de tareas de entrenamiento crece de 1 a 56. La memorización de una sola tarea alcanza el 90%, pero las mejoras se desploman cuando se aprenden conjuntamente tareas semánticamente distintas; al incorporar las 40 tareas oficiales (56 tareas) se recupera un 27.5%, aunque la brecha del lenguaje persiste." %}
+{% include svg_figure.liquid name="langgap_progressive" caption="Cuantas más tareas semánticamente distintas se entrenan a la vez (1 → 6 → 16), menor es el éxito en esas mismas tareas: 90.0% → 28.0% → 6.2%. Cada modelo se evalúa en las tareas ampliadas con las que se entrenó, por lo que el conjunto de evaluación cambia en cada punto (1, 5 y 16 tareas; la sexta tarea de entrenamiento es oficial). Antes de este entrenamiento, la tarea única obtenía un 3.75%; los puntos de partida de los otros dos modelos están en la figura siguiente." %}
+
+{% include svg_figure.liquid name="langgap_controls" caption="Los experimentos multitarea junto a sus controles, con un conjunto de evaluación por panel; las cifras no son comparables entre paneles. Gris: π0.5 con fine-tuning solo en las 40 tareas oficiales de LIBERO, el punto de partida. Conjunto 1 (Test set 1): las 5 tareas ampliadas suben del 0.0% al 28.0%, pero al incorporar las 40 tareas oficiales el resultado se diluye al 4.0%. Conjunto 2 (Test set 2): al entrenar solo con las 16 tareas ampliadas, el éxito baja al 6.2%, por debajo del 26.2% inicial; con las 40 tareas oficiales llega al 27.5%, cerca de un episodio de 80 por encima del inicio. Ese resultado procede sobre todo de tareas ampliadas parecidas a las oficiales, y la brecha del lenguaje persiste." %}
 
 **6. Valor a largo plazo**
 
